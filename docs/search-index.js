@@ -446,7 +446,7 @@ export default [
   {
     "label": "Menu",
     "group": "Components · Overlays",
-    "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer.",
+    "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
     "href": "components/menu.html",
     "keywords": [
       "menu",

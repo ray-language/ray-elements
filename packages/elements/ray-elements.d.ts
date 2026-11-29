@@ -2033,7 +2033,7 @@ export interface RayDrawerEventMap extends HTMLElementEventMap {
 }
 
 // --- Menu (menu)
-/** <ray-menu> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. */
+/** <ray-menu> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. */
 export declare class RayMenu extends Floating {
   /** Shown. */
   open: boolean | undefined;
@@ -2074,7 +2074,7 @@ export interface RayMenuEventMap extends HTMLElementEventMap {
   /** After it closed. */
   "ray-close": CustomEvent<unknown>;
 }
-/** <ray-menu-item> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. */
+/** <ray-menu-item> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. */
 export declare class RayMenuItem extends RayElement {
   /** Reported in ray-select (default: the text). */
   value: string | undefined;
@@ -2115,7 +2115,7 @@ export declare class RayPopover extends Floating {
   matchWidth: boolean | undefined;
   /** Panel padding. */
   padding: "0" | "xs" | "sm" | "md" | "lg";
-  /** Moves focus into the panel when opened and keeps Tab inside it. */
+  /** Moves focus into the panel when opened and keeps Tab inside it. The focus goes to an [autofocus] element, else to the first focusable when it is a field or the popover was opened from the keyboard, else to the panel itself (no focus ring after a tap or a click); never to the trigger. */
   trapFocus: boolean | undefined;
   /** Opens it. */
   show(): void;

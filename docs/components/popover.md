@@ -17,7 +17,7 @@ Properties:
 - `width`: string. Panel width (px number or CSS length). Default: its content.
 - `matchWidth` (attribute `match-width`): boolean. At least as wide as the trigger.
 - `padding`: `0` | `xs` | `sm` | `md` | `lg`, default `md`, reflects. Panel padding.
-- `trapFocus` (attribute `trap-focus`): boolean. Moves focus into the panel when opened and keeps Tab inside it.
+- `trapFocus` (attribute `trap-focus`): boolean. Moves focus into the panel when opened and keeps Tab inside it. The focus goes to an [autofocus] element, else to the first focusable when it is a field or the popover was opened from the keyboard, else to the panel itself (no focus ring after a tap or a click); never to the trigger.
 
 Events:
 

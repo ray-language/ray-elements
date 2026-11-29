@@ -5273,7 +5273,7 @@
     },
     {
       "name": "ray-menu",
-      "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer.",
+      "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
       "attributes": [
         {
           "name": "open",
@@ -5333,7 +5333,7 @@
     },
     {
       "name": "ray-menu-item",
-      "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer.",
+      "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
       "attributes": [
         {
           "name": "value",
@@ -5471,7 +5471,7 @@
         },
         {
           "name": "trap-focus",
-          "description": "Moves focus into the panel when opened and keeps Tab inside it.",
+          "description": "Moves focus into the panel when opened and keeps Tab inside it. The focus goes to an [autofocus] element, else to the first focusable when it is a field or the popover was opened from the keyboard, else to the panel itself (no focus ring after a tap or a click); never to the trigger.",
           "valueSet": "v"
         }
       ]

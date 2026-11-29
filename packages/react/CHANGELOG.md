@@ -7,6 +7,18 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Looks different:** `ray-menu` opened by a tap or a click marked its
+  first item, and a `ray-popover trap-focus` focused its first focusable
+  (often a button, lit with a focus ring on iOS) or even its own trigger.
+  Like `ray-dialog` in 0.27.3: a menu opened by a pointer now focuses its
+  panel and marks no item (the arrows and typeahead then reach the items;
+  typeahead from the panel also finds the first item), and a trap-focus
+  popover focuses its panel unless its first focusable is a field or it
+  has an `[autofocus]` element. From the keyboard both behave as before,
+  and a trap-focus popover never focuses its trigger.
+
 ## [0.27.3] - 2026-11-29
 
 ### Fixed

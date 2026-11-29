@@ -19,9 +19,11 @@ import { Floating, floatingStyles } from "../../core/floating.js";
 import { applyColor } from "../../core/styles.js";
 import { pointRect } from "../../core/position.js";
 import { getHost, hostCan } from "../../core/host.js";
+import { byKeyboard } from "../../core/focus.js";
 
 const menuStyles = css`
   .panel { min-width: 12rem; padding: var(--ray-space-1); }
+  .panel:focus { outline: none; }
   :host([context]) { display: contents; }
 `;
 
@@ -70,7 +72,7 @@ export class RayMenu extends Floating {
         e.preventDefault();
         if (!this._requestOpen(e)) return;
         this._point = pointRect(e.clientX, e.clientY);
-        this._focusOnOpen = "first";
+        this._focusOnOpen = byKeyboard() ? "first" : "panel";
         const openNow = () => {
           if (this.open) this.reposition();
           else this.open = true;
@@ -94,13 +96,13 @@ export class RayMenu extends Floating {
       if (this._native()) {
         if (!this._requestOpen(e)) return;
         this.popupNative().catch(() => {
-          this._focusOnOpen = "first";
+          this._focusOnOpen = byKeyboard() ? "first" : "panel";
           this.open = true;
         });
         return;
       }
       if (!this.open && (this.justClosed() || !this._requestOpen(e))) return;
-      this._focusOnOpen = "first";
+      this._focusOnOpen = byKeyboard() ? "first" : "panel";
       this.toggle();
     });
     t.addEventListener("keydown", (e) => {
@@ -168,9 +170,12 @@ export class RayMenu extends Floating {
     return this.items.filter((i) => !i.disabled);
   }
 
+  // Opened by a tap or a click, the panel takes the focus and no item is
+  // marked (as a system menu opened with the mouse); the arrow keys then
+  // reach the items. Opened from the keyboard, the first (or last) item.
   _focus(which) {
     const items = this._enabled();
-    if (!items.length) {
+    if (!items.length || which === "panel") {
       this.panel.focus();
       return;
     }
@@ -211,8 +216,9 @@ export class RayMenu extends Floating {
     this._typed += e.key.toLowerCase();
     this._typedTimer = setTimeout(() => { this._typed = ""; }, 500);
     const items = this._enabled();
-    const start = Math.max(0, items.indexOf(document.activeElement));
-    const order = [...items.slice(start + (this._typed.length === 1 ? 1 : 0)), ...items.slice(0, start + 1)];
+    const current = items.indexOf(document.activeElement);
+    const start = Math.max(0, current);
+    const order = current < 0 ? items : [...items.slice(start + (this._typed.length === 1 ? 1 : 0)), ...items.slice(0, start + 1)];
     const hit = order.find((i) => i.textContent.trim().toLowerCase().startsWith(this._typed));
     hit?.focus();
   }

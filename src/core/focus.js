@@ -102,11 +102,11 @@ export function entersText(el) {
  * focus after a tap, which focuses nothing). Tab then reaches the content.
  * Returns whether the content got focus.
  */
-export function focusOnOpen(root, panel, { lightOnly = true } = {}) {
+export function focusOnOpen(root, panel, { lightOnly = true, exclude = () => false } = {}) {
   const auto = root.querySelector?.("[autofocus]");
-  const target = auto ?? tabbables(root, { lightOnly })[0];
+  const target = (auto && !exclude(auto) ? auto : null) ?? tabbables(root, { lightOnly }).find((el) => !exclude(el));
   const keyboard = byKeyboard();
-  if (target && (auto || keyboard || entersText(target))) {
+  if (target && (target === auto || keyboard || entersText(target))) {
     target.focus({ preventScroll: true, focusVisible: keyboard });
     return true;
   }

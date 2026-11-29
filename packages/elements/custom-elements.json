@@ -15803,7 +15803,7 @@
           "name": "RayMenu",
           "tagName": "ray-menu",
           "customElement": true,
-          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer.",
+          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
           "superclass": {
             "name": "Floating"
           },
@@ -16013,7 +16013,7 @@
           "name": "RayMenuItem",
           "tagName": "ray-menu-item",
           "customElement": true,
-          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer.",
+          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
           "superclass": {
             "name": "RayElement"
           },
@@ -16326,7 +16326,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Moves focus into the panel when opened and keeps Tab inside it.",
+              "description": "Moves focus into the panel when opened and keeps Tab inside it. The focus goes to an [autofocus] element, else to the first focusable when it is a field or the popover was opened from the keyboard, else to the panel itself (no focus ring after a tap or a click); never to the trigger.",
               "fieldName": "trapFocus"
             }
           ],
@@ -16408,7 +16408,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Moves focus into the panel when opened and keeps Tab inside it.",
+              "description": "Moves focus into the panel when opened and keeps Tab inside it. The focus goes to an [autofocus] element, else to the first focusable when it is a field or the popover was opened from the keyboard, else to the panel itself (no focus ring after a tap or a click); never to the trigger.",
               "attribute": "trap-focus",
               "reflects": false
             },
