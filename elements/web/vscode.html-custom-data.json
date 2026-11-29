@@ -5175,7 +5175,7 @@
     },
     {
       "name": "ray-drawer",
-      "description": "Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue).",
+      "description": "Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them.",
       "attributes": [
         {
           "name": "open",
@@ -5216,7 +5216,7 @@
         },
         {
           "name": "size",
-          "description": "Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length.",
+          "description": "Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length. A top or bottom drawer adds the safe-area padding of its edge to this height.",
           "values": [
             {
               "name": "xs"
@@ -5248,7 +5248,7 @@
         },
         {
           "name": "floating",
-          "description": "Detached from the edge, with rounded corners.",
+          "description": "Detached from the edge (and clear of the safe areas), with rounded corners.",
           "valueSet": "v"
         },
         {

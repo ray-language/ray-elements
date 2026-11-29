@@ -1113,6 +1113,45 @@ T.test("popover: anchor places the panel against a rect, a function or an elemen
   box.remove();
 });
 
+T.test("drawer: clear of the safe areas (finding #516)", async (T) => {
+  await customElements.whenDefined("ray-drawer");
+  // env(safe-area-inset-*) is 0 outside a phone: stand in for it with the insets it feeds.
+  const safe = "--_st: 40px; --_sr: 0px; --_sb: 30px; --_sl: 0px";
+  const box = await mount(`<ray-drawer label="Sheet" position="bottom" size="content" style="${safe}"><div style="height: 5000px"></div></ray-drawer>
+    <ray-drawer label="Side" style="${safe}"><p>x</p></ray-drawer>
+    <ray-drawer label="Floating" position="bottom" floating style="${safe}"><p>x</p></ray-drawer>`);
+  const [sheet, side, floating] = box.querySelectorAll("ray-drawer");
+  const near = (got, want, msg) => T.ok(Math.abs(got - want) <= 1, `${msg}: ${got}, want ${want}`);
+  sheet.show();
+  await T.settle();
+  let r = sheet.dialog.getBoundingClientRect();
+  let cs = getComputedStyle(sheet.dialog);
+  near(r.top, 40, "a tall bottom sheet stops under the status bar");
+  near(r.bottom, window.innerHeight, "and sits on the bottom edge");
+  T.eq(cs.paddingBottom, "30px", "its content clears the home indicator");
+  T.eq(cs.paddingTop, "0px", "no padding at its top");
+  sheet.open = false;
+  await T.settle();
+  side.show();
+  await T.settle();
+  r = side.dialog.getBoundingClientRect();
+  cs = getComputedStyle(side.dialog);
+  near(r.height, window.innerHeight, "a side drawer runs the full height");
+  T.eq(`${cs.paddingTop} ${cs.paddingBottom}`, "40px 30px", "its content clears both bars");
+  side.open = false;
+  await T.settle();
+  floating.show();
+  await T.settle();
+  r = floating.dialog.getBoundingClientRect();
+  cs = getComputedStyle(floating.dialog);
+  const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75;
+  near(window.innerHeight - r.bottom, gap + 30, "a floating drawer keeps its gap above the home indicator");
+  T.eq(cs.paddingBottom, "0px", "and needs no padding");
+  floating.open = false;
+  await T.settle();
+  box.remove();
+});
+
 T.test("drawer: size=content fits a bottom sheet to its content, up to the viewport", async (T) => {
   await customElements.whenDefined("ray-drawer");
   const box = await mount(`<ray-drawer label="Go to a date" position="bottom" size="content"><div style="height: 120px"></div></ray-drawer>

@@ -1852,11 +1852,11 @@ export interface RayDrawerProps {
   description?: string;
   /** The edge it slides from: start/end follow the writing direction; left/right are sides of the screen. */
   position?: "end" | "start" | "right" | "left" | "top" | "bottom";
-  /** Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length. */
+  /** Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length. A top or bottom drawer adds the safe-area padding of its edge to this height. */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "full" | "content" | (string & {});
   /** No backdrop nor scroll lock: the page stays interactive (a side panel). */
   modeless?: boolean;
-  /** Detached from the edge, with rounded corners. */
+  /** Detached from the edge (and clear of the safe areas), with rounded corners. */
   floating?: boolean;
   /** Escape and backdrop clicks do not close it. */
   persistent?: boolean;
