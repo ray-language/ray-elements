@@ -7,6 +7,17 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Looks different:** a `ray-dialog` or `ray-drawer` opened by a tap or a
+  click focused its first focusable, and WebKit (iOS) lit its focus ring:
+  a ring around the first tab or button of every sheet. Opened by a tap or
+  a click, it now focuses its panel (no ring; Tab still reaches the
+  content), unless the first focusable is a field to type into or there is
+  an `[autofocus]` element. Opened from the keyboard, it focuses the first
+  focusable, as before. With no focusable content, the panel takes the
+  focus instead of the close button.
+
 ## [0.27.2] - 2026-11-28
 
 ### Fixed

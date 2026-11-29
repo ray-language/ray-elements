@@ -423,7 +423,7 @@ export default [
   {
     "label": "Dialog (Modal)",
     "group": "Components · Overlays",
-    "description": "ray-elements's modal, on the native <dialog>: top layer, the rest of the page inert, focus trapped and restored, stackable. Title, description, header, body and footer; preset or free sizes. Also exports confirmDialog().",
+    "description": "ray-elements's modal, on the native <dialog>: top layer, the rest of the page inert, focus trapped and restored, stackable. On open the focus goes to the [autofocus] element; else to the first focusable when it is a field or the dialog was opened from the keyboard; else to the panel, so a tap or a click lights no focus ring on a tab or a button (Tab then reaches the content). Title, description, header, body and footer; preset or free sizes. Also exports confirmDialog().",
     "href": "components/dialog.html",
     "keywords": [
       "dialog",

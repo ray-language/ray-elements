@@ -12,7 +12,7 @@
 // <ray-toaster> moves itself there while a dialog is open.
 
 import { RayElement, css, define, getString, defineStrings } from "../../core/core.js";
-import { focusFirst } from "../../core/focus.js";
+import { focusOnOpen } from "../../core/focus.js";
 import { getHost, hostCan } from "../../core/host.js";
 import { overlayStyles, applyOverlayBlur } from "../../core/styles.js";
 import { play, playAll } from "../../core/motion.js";
@@ -34,6 +34,7 @@ const styles = css`
   :host([size="lg"]) { --_w: 38.75rem; }
   :host([size="xl"]) { --_w: 48.75rem; }
   :host([size="full"]) { --_w: 100%; }
+  dialog:focus { outline: none; }
   dialog {
     box-sizing: border-box;
     width: min(var(--_w), calc(100vw - 2rem));
@@ -113,7 +114,7 @@ export class RayDialog extends RayElement {
   };
   static styles = [overlayStyles, styles];
   static template = `
-    <dialog part="dialog" aria-labelledby="title">
+    <dialog part="dialog" aria-labelledby="title" tabindex="-1">
       <header class="header" part="header">
         <div class="heading"><h2 class="title" id="title" part="title"></h2><p class="description" id="description" part="description" hidden></p></div>
         <div class="actions"><slot name="header"></slot><button class="close focus-ring" part="close" type="button"><span data-ray-icon="ui.close" aria-hidden="true"></span></button></div>
@@ -244,11 +245,13 @@ export class RayDialog extends RayElement {
     } else {
       this.dialog.show();
     }
-    // Focus the content's first focusable (or [autofocus]); else the close
-    // button. Content created along with the dialog (confirmDialog) renders
-    // its own focusable parts a microtask later: try again then.
-    const focusContent = () => focusFirst(this, { lightOnly: true });
-    if (!focusContent()) this.$(".close").focus();
+    // Focus the content's [autofocus] element, or its first focusable when
+    // it is a field or the dialog was opened from the keyboard; else the
+    // panel (core/focus.js focusOnOpen). Content created along with the
+    // dialog (confirmDialog) renders its own focusable parts a microtask
+    // later: try again then.
+    const focusContent = () => focusOnOpen(this, this.dialog);
+    focusContent();
     queueMicrotask(() => {
       const inside = this.contains(document.activeElement) && document.activeElement !== this;
       if (this.open && !inside) focusContent();
