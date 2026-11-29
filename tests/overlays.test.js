@@ -310,6 +310,55 @@ T.test("menu: keyboard opens, moves, skips disabled, typeahead, selects", async 
   box.remove();
 });
 
+T.test("menu and trap-focus popover: opened by a tap or a click, no item or button lit", async (T) => {
+  const box = await mount(`<ray-menu>
+    <ray-button slot="trigger">File</ray-button>
+    <ray-menu-item value="new">New</ray-menu-item>
+    <ray-menu-item value="open">Open</ray-menu-item>
+  </ray-menu>
+  <ray-popover trap-focus><ray-button slot="trigger" id="pop-trigger">Share</ray-button><ray-button id="pop-copy">Copy link</ray-button></ray-popover>
+  <ray-popover trap-focus><ray-button slot="trigger">Rename</ray-button><ray-input label="Name"></ray-input></ray-popover>`);
+  const menu = box.querySelector("ray-menu");
+  const items = menu.items;
+  const [share, rename] = box.querySelectorAll("ray-popover");
+  const pointer = () => document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+  pointer();
+  menu.querySelector("ray-button").click();
+  await T.settle();
+  T.eq(menu.open, true, "a click opens");
+  T.eq(deepActive(), menu.panel, "the panel, no item marked");
+  key(menu.panel, "n");
+  T.eq(document.activeElement, items[0], "typeahead from the panel finds the first item too");
+  menu.open = false;
+  await T.settle();
+  menu.open = true; // the same way: the panel again (a click right after closing is ignored)
+  await T.settle();
+  T.eq(deepActive(), menu.panel, "the panel again");
+  key(menu.panel, "ArrowDown");
+  T.eq(document.activeElement, items[0], "ArrowDown reaches the first item");
+  menu.open = false;
+  await T.settle();
+  pointer();
+  share.open = true;
+  await T.settle();
+  T.eq(deepActive(), share.panel, "a trap-focus popover: its panel, not its trigger nor a button");
+  share.open = false;
+  await T.settle();
+  pointer();
+  rename.open = true;
+  await T.settle();
+  T.eq(deepActive()?.tagName, "INPUT", "a field first is focused");
+  rename.open = false;
+  await T.settle();
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  share.open = true;
+  await T.settle();
+  T.eq(document.activeElement, box.querySelector("#pop-copy"), "from the keyboard, the first button (not the trigger)");
+  share.open = false;
+  await T.settle();
+  box.remove();
+});
+
 T.test("menu: checkbox and radio items", async (T) => {
   const box = await mount(`<ray-menu keep-open>
     <ray-button slot="trigger">View</ray-button>

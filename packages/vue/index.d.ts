@@ -1951,7 +1951,7 @@ export interface RayPopoverProps {
   matchWidth?: boolean;
   /** Panel padding. */
   padding?: "0" | "xs" | "sm" | "md" | "lg";
-  /** Moves focus into the panel when opened and keeps Tab inside it. */
+  /** Moves focus into the panel when opened and keeps Tab inside it. The focus goes to an [autofocus] element, else to the first focusable when it is a field or the popover was opened from the keyboard, else to the panel itself (no focus ring after a tap or a click); never to the trigger. */
   trapFocus?: boolean;
   /** v-model: the element's `open`. */
   modelValue?: boolean;

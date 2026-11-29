@@ -3,12 +3,13 @@
 
 import { css, define } from "../../core/core.js";
 import { Floating, floatingStyles } from "../../core/floating.js";
-import { focusFirst, tabbables } from "../../core/focus.js";
+import { focusOnOpen, tabbables } from "../../core/focus.js";
 
 const styles = css`
   /* Defaults on the host, so an ancestor's private --_p / --_width do not leak in. */
   :host { --_p: var(--ray-space-md); --_width: max-content; }
   .panel { padding: var(--_p); width: var(--_width); }
+  .panel:focus { outline: none; }
   :host([padding="0"]) { --_p: 0; }
   :host([padding="xs"]) { --_p: var(--ray-space-xs); }
   :host([padding="sm"]) { --_p: var(--ray-space-sm); }
@@ -47,7 +48,11 @@ export class RayPopover extends Floating {
 
   toggled(open) {
     if (open) {
-      if (this.trapFocus) focusFirst(this, { lightOnly: true });
+      // As a dialog (core/focus.js focusOnOpen): never the trigger itself.
+      if (this.trapFocus) {
+        this.panel.tabIndex = -1;
+        focusOnOpen(this, this.panel, { exclude: (el) => this._isTrigger(el) });
+      }
       this._onKey = (e) => this._keydown(e);
       this.panel.addEventListener("keydown", this._onKey);
     } else {
@@ -57,16 +62,23 @@ export class RayPopover extends Floating {
     }
   }
 
+  // The trigger or a part of it, also inside its shadow root.
+  _isTrigger(el) {
+    const t = this.trigger;
+    for (let n = el; t && n; n = n.parentNode ?? n.host) if (n === t) return true;
+    return false;
+  }
+
   // With trap-focus, Tab cycles inside the panel.
   _keydown(e) {
     if (e.key !== "Tab" || !this.trapFocus) return;
-    const items = tabbables(this, { lightOnly: true }).filter((el) => el !== this.trigger && !this.trigger?.contains(el));
+    const items = tabbables(this, { lightOnly: true }).filter((el) => !this._isTrigger(el));
     if (!items.length) return;
     const active = deepActive();
     const first = items[0];
     const last = items[items.length - 1];
     const at = (el) => el === active || el.shadowRoot?.contains(active) || el.contains(active);
-    if (e.shiftKey && at(first)) {
+    if (e.shiftKey && (at(first) || active === this.panel)) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && at(last)) {
