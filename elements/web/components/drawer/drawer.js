@@ -35,6 +35,7 @@ const styles = css`
     --_it: calc(var(--ray-space-3) + var(--_st)); --_ir: calc(var(--ray-space-3) + var(--_sr));
     --_ib: calc(var(--ray-space-3) + var(--_sb)); --_il: calc(var(--ray-space-3) + var(--_sl));
   }
+  dialog:focus { outline: none; }
   dialog {
     position: fixed;
     box-sizing: border-box;
@@ -165,7 +166,7 @@ export class RayDrawer extends RayDialog {
   };
   static styles = [overlayStyles, styles];
   static template = `
-    <dialog part="drawer" aria-labelledby="title">
+    <dialog part="drawer" aria-labelledby="title" tabindex="-1">
       <header class="header" part="header">
         <div class="heading"><h2 class="title" id="title" part="title"></h2><p class="description" id="description" part="description" hidden></p></div>
         <div class="actions"><slot name="header"></slot><button class="close focus-ring" part="close" type="button"><span data-ray-icon="ui.close" aria-hidden="true"></span></button></div>

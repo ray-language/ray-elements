@@ -26,6 +26,33 @@ const deepActive = () => {
 
 // --- dialog -----------------------------------------------------------------
 
+T.test("dialog: opened by a tap or a click, focus lights no ring on a button or a tab", async (T) => {
+  const box = await mount(`<ray-dialog label="Help"><ray-button>One</ray-button><ray-button>Two</ray-button></ray-dialog>
+    <ray-drawer label="New" position="bottom"><ray-button>Kind</ray-button><ray-input label="Title"></ray-input></ray-drawer>
+    <ray-dialog label="Form"><ray-input label="Name"></ray-input><ray-button>Save</ray-button></ray-dialog>`);
+  const [help, form] = box.querySelectorAll("ray-dialog");
+  const drawer = box.querySelector("ray-drawer");
+  const open = async (d) => { d.show(); await T.settle(); await T.settle(); };
+  const close = async (d) => { d.open = false; await T.settle(); };
+  // A pointer: the panel takes the focus (still inside, so Tab reaches the content).
+  document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+  await open(help);
+  T.eq(deepActive(), help.dialog, "the panel, not the first button");
+  await close(help);
+  await open(drawer);
+  T.eq(deepActive(), drawer.dialog, "a drawer's panel too");
+  await close(drawer);
+  await open(form);
+  T.eq(deepActive()?.tagName, "INPUT", "a field first is still focused");
+  await close(form);
+  // The keyboard: the first focusable, as before.
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  await open(help);
+  T.eq(document.activeElement, help.querySelector("ray-button"), "from the keyboard, the first button");
+  await close(help);
+  box.remove();
+});
+
 T.test("dialog: opens modal, focuses content, locks scroll, restores focus", async (T) => {
   const box = await mount(`<button id="opener">open</button><ray-dialog label="Rename"><input id="name" autofocus><ray-button data-dialog-close="save">Save</ray-button></ray-dialog>`);
   const d = box.querySelector("ray-dialog");
@@ -101,7 +128,7 @@ T.test("dialog: Escape closes; persistent and preventDefault keep it open", asyn
   const escape = () => d.dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
   d.show();
   await T.settle();
-  T.eq(deepActive()?.classList.contains("close"), true, "no focusable content: close button focused");
+  T.eq(deepActive(), d.dialog, "no focusable content: the panel focused (Tab reaches the close button)");
   escape();
   await T.settle();
   T.eq(d.open, false, "Escape closes");
