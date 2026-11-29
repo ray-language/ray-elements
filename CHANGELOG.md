@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.27.4] - 2026-11-29
+
 ### Fixed
 
 - **Looks different:** `ray-menu` opened by a tap or a click marked its
