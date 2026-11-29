@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.27.3] - 2026-11-29
+
 ### Fixed
 
 - **Looks different:** a `ray-dialog` or `ray-drawer` opened by a tap or a

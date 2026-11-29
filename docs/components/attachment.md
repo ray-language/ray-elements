@@ -58,7 +58,7 @@ Texts (`setStrings`; English):
 - `attachment.progress`: Uploading {name}
 - `attachment.failed`: Upload failed
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.27.2.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.27.3.
 
 ## Example
 
