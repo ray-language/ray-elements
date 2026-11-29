@@ -1988,7 +1988,7 @@ export interface RayDialogEventMap extends HTMLElementEventMap {
 }
 
 // --- Drawer (drawer)
-/** <ray-drawer> Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). */
+/** <ray-drawer> Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them. */
 export declare class RayDrawer extends RayElement {
   /** Shown. */
   open: boolean | undefined;
@@ -1998,11 +1998,11 @@ export declare class RayDrawer extends RayElement {
   description: string | undefined;
   /** The edge it slides from: start/end follow the writing direction; left/right are sides of the screen. */
   position: "end" | "start" | "right" | "left" | "top" | "bottom";
-  /** Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length. */
+  /** Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length. A top or bottom drawer adds the safe-area padding of its edge to this height. */
   size: "xs" | "sm" | "md" | "lg" | "xl" | "full" | "content" | (string & {});
   /** No backdrop nor scroll lock: the page stays interactive (a side panel). */
   modeless: boolean | undefined;
-  /** Detached from the edge, with rounded corners. */
+  /** Detached from the edge (and clear of the safe areas), with rounded corners. */
   floating: boolean | undefined;
   /** Escape and backdrop clicks do not close it. */
   persistent: boolean | undefined;

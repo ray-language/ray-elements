@@ -12,7 +12,7 @@ class = "RayDrawer"
 # dialog's, which TypeScript would reject in a subclass, so the declared
 # parent is RayElement and the dialog API is listed below.
 extends = "RayElement"
-summary = "Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue)."
+summary = "Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them."
 
 [ray-drawer.properties.open]
 type = "boolean"
@@ -39,7 +39,7 @@ type = "string"
 default = "md"
 reflect = true
 ts = '"xs" | "sm" | "md" | "lg" | "xl" | "full" | "content" | (string & {})'
-description = "Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length."
+description = "Width (left/right) or height (top/bottom): xs…xl, full, content (as big as what it holds, up to the viewport: a bottom sheet) or any CSS length. A top or bottom drawer adds the safe-area padding of its edge to this height."
 
 [ray-drawer.properties.modeless]
 type = "boolean"
@@ -49,7 +49,7 @@ description = "No backdrop nor scroll lock: the page stays interactive (a side p
 [ray-drawer.properties.floating]
 type = "boolean"
 reflect = true
-description = "Detached from the edge, with rounded corners."
+description = "Detached from the edge (and clear of the safe areas), with rounded corners."
 
 [ray-drawer.properties.persistent]
 type = "boolean"

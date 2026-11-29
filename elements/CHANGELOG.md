@@ -7,6 +7,17 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Looks different:** on a phone with `viewport-fit=cover`, `ray-drawer`
+  kept clear of no safe area: a bottom drawer that grew to the full height
+  (`size="content"` or `"full"`) put its header under the status bar, and
+  the others ran under the notch and the home indicator. A drawer now pads
+  the screen edges it touches by `env(safe-area-inset-*)` (its background
+  still runs under the bars), a bottom drawer stops under the status bar,
+  and a floating drawer keeps its gap from them. Off a phone the insets are
+  0 and nothing changes (finding #516).
+
 ## [0.27.2] - 2026-11-28
 
 ### Fixed
