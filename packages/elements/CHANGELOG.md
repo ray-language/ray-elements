@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-11-30
+
 ### Added
 
 - `ray-bottom-nav overlay`: in a `ray-app-shell`, the bar floats over the
