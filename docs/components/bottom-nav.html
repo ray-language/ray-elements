@@ -49,12 +49,14 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/components/icon-button/icon-button.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/segmented-control/segmented-control.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/select/select.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/switch/switch.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/bottom-nav/bottom-nav.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/avatar/avatar.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/icon/icon.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/app-bar/app-bar.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/app-shell/app-shell.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/center/center.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/group/group.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/stack/stack.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/theme-toggle/theme-toggle.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/core.js" fetchpriority="low">
@@ -65,13 +67,14 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/core/position.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/dismiss.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/motion.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/checkbox/checkbox.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/scroll.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/host.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/icons.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/strings.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/color.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/taper.js" fetchpriority="low">
-<script type="module" blocking="render">import "../../src/components/icon-button/icon-button.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/avatar/avatar.js"; import "../../src/components/icon/icon.js"; import "../../src/components/app-bar/app-bar.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/center/center.js"; import "../../src/components/stack/stack.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
+<script type="module" blocking="render">import "../../src/components/icon-button/icon-button.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/switch/switch.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/avatar/avatar.js"; import "../../src/components/icon/icon.js"; import "../../src/components/app-bar/app-bar.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/center/center.js"; import "../../src/components/group/group.js"; import "../../src/components/stack/stack.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
 <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"href_matches": "*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
@@ -322,7 +325,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <h1 class="page-title">Bottom nav</h1>
 <p class="page-intro">The bottom navigation of a phone app (Material's navigation bar, the iOS tab bar): three to five destinations with an icon, a label and a badge, the current one marked by a pill. Links or a value; an action button in the middle; hides on scroll.</p>
 <p class="page-source"><a href="https://github.com/ray-language/ray-elements/tree/main/src/components/bottom-nav">Source on GitHub</a></p>
-<div class="example"><div class="demo-caption">Patterns (tap the destinations; scroll the last one)</div>
+<div class="example"><div class="demo-caption">Patterns (tap the destinations; scroll the last two)</div>
 <div class="demo-phones">
   <figure class="demo-phone-fig">
     <div class="demo-phone">
@@ -385,6 +388,62 @@ if (location.protocol === "file:") window.__rayServeHint();
     </div>
     <figcaption>hide-on-scroll (with an app bar that hides too)</figcaption>
   </figure>
+
+  <figure class="demo-phone-fig">
+    <div class="demo-phone">
+      <ray-app-shell style="height: 100%">
+        <ul class="demo-tiles" data-bn-tiles></ul>
+        <ray-bottom-nav slot="bottom" value="photos" variant="floating" indicator="bubble" overlay glass minimize-on-scroll>
+          <ray-bottom-nav-item value="photos" label="Photos" icon="image"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="albums" label="Albums" icon="folder"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="saved" label="Saved" icon="star" badge="2"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="search" label="Search" icon="search"></ray-bottom-nav-item>
+        </ray-bottom-nav>
+      </ray-app-shell>
+    </div>
+    <figcaption>The iOS 26 tab bar: floating, indicator="bubble", overlay, glass, minimize-on-scroll. Press and hold an item; scroll down and back up.</figcaption>
+  </figure>
+</div>
+
+<div class="demo-caption">Try the options</div>
+<ray-stack gap="3" class="demo-device-bar" id="demo-bn-options">
+  <ray-group gap="md">
+    <ray-segmented-control size="xs" data-attr="indicator" value="bubble" aria-label="indicator">
+      <option value="pill">pill</option>
+      <option value="line">line</option>
+      <option value="bubble">bubble</option>
+      <option value="none">none</option>
+    </ray-segmented-control>
+    <ray-segmented-control size="xs" data-attr="labels" value="always" aria-label="labels">
+      <option value="always">always</option>
+      <option value="active">active</option>
+      <option value="never">never</option>
+    </ray-segmented-control>
+  </ray-group>
+  <ray-group gap="md">
+    <ray-switch size="xs" data-attr="variant" label="floating" checked></ray-switch>
+    <ray-switch size="xs" data-attr="overlay" label="overlay" checked></ray-switch>
+    <ray-switch size="xs" data-attr="glass" label="glass" checked></ray-switch>
+    <ray-switch size="xs" data-attr="hide-on-scroll" label="hide-on-scroll"></ray-switch>
+    <ray-switch size="xs" data-attr="minimize-on-scroll" label="minimize-on-scroll"></ray-switch>
+  </ray-group>
+</ray-stack>
+<div class="demo-phones">
+  <figure class="demo-phone-fig">
+    <div class="demo-phone">
+      <ray-app-shell style="height: 100%">
+        <ul class="demo-tiles" data-bn-tiles></ul>
+        <ray-bottom-nav slot="bottom" id="demo-bn-try" value="home">
+          <ray-bottom-nav-item value="home" label="Home" icon="home"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="search" label="Search" icon="search"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="new" label="New" icon="plus" action></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="chats" label="Chats" icon="message-circle" badge="3"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="profile" label="Profile" icon="user" dot></ray-bottom-nav-item>
+        </ray-bottom-nav>
+      </ray-app-shell>
+    </div>
+    <figcaption><code id="demo-bn-try-code"></code></figcaption>
+  </figure>
 </div>
 
 <script type="module">
@@ -406,6 +465,40 @@ if (location.protocol === "file:") window.__rayServeHint();
     li.innerHTML = `<b>${["Design system.pdf", "Release notes.md", "Roadmap.key", "Screenshots", "Invoices", "Contracts"][i % 6]}</b><small>${(i * 1.7 + 0.4).toFixed(1)} MB</small>`;
     feed.append(li);
   }
+
+  // Colored tiles to scroll under a glass bar.
+  const hues = ["blue", "violet", "pink", "orange", "teal", "green", "red", "cyan"];
+  for (const list of document.querySelectorAll("[data-bn-tiles]")) {
+    for (let i = 0; i < 16; i++) {
+      const li = document.createElement("li");
+      li.style.background = `linear-gradient(135deg, var(--ray-${hues[i % hues.length]}-filled), var(--ray-${hues[(i + 3) % hues.length]}-light))`;
+      list.append(li);
+    }
+  }
+
+  // The options: each control sets one attribute of the bar; the markup
+  // below the phone shows the result.
+  const nav = document.getElementById("demo-bn-try");
+  const controls = [...document.querySelectorAll("#demo-bn-options [data-attr]")];
+  const code = document.getElementById("demo-bn-try-code");
+  const minimize = controls.find((c) => c.dataset.attr === "minimize-on-scroll");
+  const apply = () => {
+    const floating = controls.find((c) => c.dataset.attr === "variant").checked;
+    minimize.disabled = !floating;
+    for (const c of controls) {
+      const name = c.dataset.attr;
+      if (c.localName === "ray-segmented-control") nav.setAttribute(name, c.value);
+      else if (name === "variant") nav.setAttribute("variant", floating ? "floating" : "default");
+      else nav.toggleAttribute(name, c.checked && !c.disabled);
+    }
+    const attrs = ["variant", "indicator", "labels"]
+      .filter((a) => nav.getAttribute(a) !== { variant: "default", indicator: "pill", labels: "always" }[a])
+      .map((a) => `${a}="${nav.getAttribute(a)}"`)
+      .concat(["overlay", "glass", "hide-on-scroll", "minimize-on-scroll"].filter((a) => nav.hasAttribute(a)));
+    code.textContent = `<ray-bottom-nav${attrs.map((a) => " " + a).join("")}>`;
+  };
+  for (const c of controls) c.addEventListener("change", apply);
+  apply();
 </script>
 </div>
 <details class="source" data-code-src="code/bottom-nav.html"><summary>Code</summary>

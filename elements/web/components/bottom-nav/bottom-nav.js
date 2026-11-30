@@ -15,7 +15,8 @@
 // destination while the content scrolls down; a tap or scrolling up brings
 // it back). indicator="bubble" marks the current destination with a capsule
 // behind its icon and label that slides to the new one, and packs the items
-// tighter (the iOS 26 tab bar).
+// tighter (the iOS 26 tab bar). Pressing an item swells the bar a little and
+// the bubble more, past the bar's edges, as a glass lens.
 // hide-on-scroll slides it away while the content scrolls down (the
 // scroller of its ray-app-shell, `scroll-target` or the window); `fixed`
 // pins it to the bottom of the window. Clear of the home indicator
@@ -78,16 +79,37 @@ const navStyles = css`
     height: var(--_bh, 0px);
     translate: var(--_bx, 0px) var(--_by, 0px);
     border-radius: var(--ray-radius-full);
-    background: var(--ray-bottom-nav-bubble, color-mix(in srgb, var(--ray-foreground) 8%, transparent));
+    background-color: var(--ray-bottom-nav-bubble, color-mix(in srgb, var(--ray-foreground) 8%, transparent));
     opacity: 0;
     pointer-events: none;
     transition:
       opacity var(--ray-duration-fast),
       translate var(--ray-duration-slow) cubic-bezier(0.3, 1.25, 0.5, 1),
       width var(--ray-duration-slow) cubic-bezier(0.3, 1.25, 0.5, 1),
-      height var(--ray-duration-slow) var(--ray-easing-standard);
+      height var(--ray-duration-slow) var(--ray-easing-standard),
+      scale var(--ray-duration-base) cubic-bezier(0.3, 1.4, 0.5, 1),
+      background-color var(--ray-duration-fast),
+      box-shadow var(--ray-duration-fast);
   }
   :host([indicator="bubble"]:not([data-minimized])) .bubble[data-on] { opacity: 1; }
+  /* Pressed (data-pressed): the bar swells a little; the bubble swells
+     past its edges and turns into a lens, clear with a soft rim, a barely
+     there rainbow fringe and a shadow under it. */
+  nav { transition: scale var(--ray-duration-base) cubic-bezier(0.3, 1.4, 0.5, 1); }
+  :host([data-pressed]) nav { scale: 1.03; }
+  :host([data-pressed]) .bubble {
+    scale: 1.14 1.3;
+    background-color: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06));
+    -webkit-backdrop-filter: blur(1px) saturate(1.6) brightness(1.06);
+    backdrop-filter: blur(1px) saturate(1.6) brightness(1.06);
+    box-shadow:
+      inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1)),
+      inset 3px 1px 4px light-dark(rgb(255 70 170 / 0.07), rgb(255 70 170 / 0.05)),
+      inset -3px -1px 4px light-dark(rgb(40 200 255 / 0.08), rgb(40 200 255 / 0.05)),
+      inset 0 -2px 5px light-dark(rgb(255 220 60 / 0.05), rgb(255 220 60 / 0.03)),
+      0 6px 16px rgb(0 0 0 / 0.16),
+      0 1px 3px rgb(0 0 0 / 0.1);
+  }
   /* glass: the iOS Liquid Glass. Translucent, blurred and saturated, so what
      scrolls under it shows through as soft shapes; a light edge on top and a
      sheen. --ray-bottom-nav-glass-tint (24%) and -blur (9px) tune it. */
@@ -123,7 +145,7 @@ const navStyles = css`
   /* minimize-on-scroll: a pill with the current destination. */
   :host([data-minimized]) nav { width: max-content; grid-auto-columns: auto; padding-bottom: 0; }
   :host([data-minimized]) ::slotted(ray-bottom-nav-item:not([active])) { display: none; }
-  @media (prefers-reduced-motion: reduce) { :host, .bubble { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { :host, nav, .bubble { transition: none; } }
 `;
 
 const itemStyles = css`
@@ -312,11 +334,31 @@ export class RayBottomNav extends RayElement {
   #lock = 0;
   #morph = null;
   #placed = null;
+  #pressed = null;
 
   constructor() {
     super();
     // A new size moves the bubble at once (no slide).
     new ResizeObserver(() => this.#place(false)).observe(this.$("nav"));
+    // A press swells the bar and the bubble, which goes to the pressed item;
+    // the release (a click after it) or a cancel brings them back.
+    this.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || this.indicator !== "bubble" || this.hasAttribute("data-minimized")) return;
+      const item = e.target.closest?.("ray-bottom-nav-item");
+      if (!item || item.parentElement !== this || item.disabled || item.action) return;
+      this.#pressed = item;
+      this.setAttribute("data-pressed", "");
+      this.#place(true);
+      const release = () => {
+        removeEventListener("pointerup", release, true);
+        removeEventListener("pointercancel", release, true);
+        this.#pressed = null;
+        this.removeAttribute("data-pressed");
+        this.#place(true);
+      };
+      addEventListener("pointerup", release, true);
+      addEventListener("pointercancel", release, true);
+    });
     this.$("slot").addEventListener("slotchange", () => this._sync());
     this.addEventListener("click", (e) => {
       // Minimized, a tap brings the whole bar back first.
@@ -384,11 +426,11 @@ export class RayBottomNav extends RayElement {
     this.#place(true);
   }
 
-  // Puts the bubble behind the current item: sliding there from the last
-  // one (`slide`), at once otherwise.
+  // Puts the bubble behind the pressed item, else the current one: sliding
+  // there from the last one (`slide`), at once otherwise.
   #place(slide) {
     const bubble = this.$(".bubble");
-    const item = this.indicator === "bubble" && !this.hasAttribute("data-minimized") ? this.items.find((i) => i.active) : null;
+    const item = this.indicator === "bubble" && !this.hasAttribute("data-minimized") ? (this.#pressed ?? this.items.find((i) => i.active)) : null;
     if (!item) {
       bubble.removeAttribute("data-on");
       this.#placed = null;
@@ -397,13 +439,16 @@ export class RayBottomNav extends RayElement {
     const nav = this.$("nav");
     const n = nav.getBoundingClientRect();
     const r = item.getBoundingClientRect();
-    if (!r.width) return;
+    if (!r.width || !nav.offsetWidth) return;
+    // Measured in the bar's own pixels, before its press scale.
+    const kx = n.width / nav.offsetWidth;
+    const ky = n.height / nav.offsetHeight;
     const move = slide && this.#placed && this.#placed !== item && motionAllowed(this, "slow");
     if (!move) bubble.style.transition = "none";
-    bubble.style.setProperty("--_bx", `${r.left - n.left - nav.clientLeft}px`);
-    bubble.style.setProperty("--_by", `${r.top - n.top - nav.clientTop}px`);
-    bubble.style.setProperty("--_bw", `${r.width}px`);
-    bubble.style.setProperty("--_bh", `${r.height}px`);
+    bubble.style.setProperty("--_bx", `${(r.left - n.left) / kx - nav.clientLeft}px`);
+    bubble.style.setProperty("--_by", `${(r.top - n.top) / ky - nav.clientTop}px`);
+    bubble.style.setProperty("--_bw", `${r.width / kx}px`);
+    bubble.style.setProperty("--_bh", `${r.height / ky}px`);
     bubble.setAttribute("data-on", "");
     if (!move) {
       bubble.getBoundingClientRect();

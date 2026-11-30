@@ -228,6 +228,14 @@ T.test("bottom-nav overlay in a shell: over the content, which ends above it; mi
   await T.settle();
   await new Promise((r) => setTimeout(r, 400));
   T.ok(behind(next), "it moves to the new one");
+  // A press swells the bar and the bubble, which goes to the pressed item;
+  // the release brings them back.
+  const third = nav.items.find((i) => !i.active && !i.action && i !== next) ?? nav.items[0];
+  third.shadowRoot.querySelector(".item").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true, button: 0 }));
+  T.ok(nav.hasAttribute("data-pressed"), "pressed");
+  T.ok(getComputedStyle(bubble).scale !== "none" && getComputedStyle(bubble).scale !== "1", `the bubble swells (${getComputedStyle(bubble).scale})`);
+  dispatchEvent(new PointerEvent("pointerup", { button: 0 }));
+  T.eq(nav.hasAttribute("data-pressed"), false, "released");
   nav.value = nav.items[0].value;
   await T.settle();
   nav.overlay = true;
