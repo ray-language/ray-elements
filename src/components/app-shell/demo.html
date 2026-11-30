@@ -13,6 +13,7 @@
   try {
     var outer = window.parent !== window ? window.parent.document.documentElement : null;
     if (!outer) return;
+    document.documentElement.setAttribute("data-framed", "");
     var copy = function () {
       var root = document.documentElement;
       for (var a of ["data-theme", "data-primary", "style"]) {
@@ -31,6 +32,12 @@
 <style>
   html, body { height: 100%; margin: 0; }
   body { background: var(--ray-background); }
+  /* The frame's height, not the viewport's: 100dvh in an iframe on iOS
+     Safari is not the iframe's height, and the bottom nav fell below it. */
+  ray-app-shell { height: 100%; }
+  /* In the docs' phone frame there is no safe area: stand in for the home
+     indicator's, so the bottom nav's labels clear the rounded corners. */
+  html[data-framed] ray-app-shell[data-mobile] ray-bottom-nav::part(nav) { padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); }
   ray-app-shell[data-mobile] .wide-only { display: none; }
   /* In the docs' device frame: the backdrops follow its rounded corners. */
   ray-drawer::part(drawer)::backdrop { border-radius: var(--ray-radius-xl); }
