@@ -36,7 +36,7 @@ const STRINGS = {
 defineStrings(STRINGS);
 
 // How long a press shows at least (a quick tap swells the bubble too), ms.
-const PRESS_MS = 260;
+const PRESS_MS = 450;
 
 // An item's value: its own, else its href, else its label.
 const valueOf = (item) => item.value ?? item.href ?? item.label;
