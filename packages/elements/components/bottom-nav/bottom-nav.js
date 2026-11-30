@@ -92,7 +92,13 @@ const navStyles = css`
       height calc(var(--ray-duration-slow) * 1.5) var(--ray-easing-standard),
       scale calc(var(--ray-duration-slow) * 1.3) cubic-bezier(0.3, 1.4, 0.5, 1),
       background-color var(--ray-duration-base),
-      box-shadow var(--ray-duration-base);
+      box-shadow var(--ray-duration-base),
+      -webkit-backdrop-filter var(--ray-duration-base),
+      backdrop-filter var(--ray-duration-base);
+    /* The same filter list as pressed, at rest, so the lens fades in and
+       out instead of switching. */
+    -webkit-backdrop-filter: blur(0) saturate(1) brightness(1);
+    backdrop-filter: blur(0) saturate(1) brightness(1);
   }
   :host([indicator="bubble"]:not([data-minimized])) .bubble[data-on] { opacity: 1; }
   /* Pressed (data-pressed): the bar swells a little; the bubble swells
@@ -452,13 +458,22 @@ export class RayBottomNav extends RayElement {
     // Measured in the bar's own pixels, before its press scale.
     const kx = n.width / nav.offsetWidth;
     const ky = n.height / nav.offsetHeight;
+    const box = {
+      "--_bx": (r.left - n.left) / kx - nav.clientLeft,
+      "--_by": (r.top - n.top) / ky - nav.clientTop,
+      "--_bw": r.width / kx,
+      "--_bh": r.height / ky,
+    };
+    bubble.setAttribute("data-on", "");
+    // Already there: nothing to place, and its other transitions (the
+    // press swell) keep running.
+    if (Object.entries(box).every(([k, v]) => Math.abs(parseFloat(bubble.style.getPropertyValue(k)) - v) < 0.5)) {
+      this.#placed = item;
+      return;
+    }
     const move = slide && this.#placed && this.#placed !== item && motionAllowed(this, "slow");
     if (!move) bubble.style.transition = "none";
-    bubble.style.setProperty("--_bx", `${(r.left - n.left) / kx - nav.clientLeft}px`);
-    bubble.style.setProperty("--_by", `${(r.top - n.top) / ky - nav.clientTop}px`);
-    bubble.style.setProperty("--_bw", `${r.width / kx}px`);
-    bubble.style.setProperty("--_bh", `${r.height / ky}px`);
-    bubble.setAttribute("data-on", "");
+    for (const [k, v] of Object.entries(box)) bubble.style.setProperty(k, `${v}px`);
     if (!move) {
       bubble.getBoundingClientRect();
       bubble.style.transition = "";
