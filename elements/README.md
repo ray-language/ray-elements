@@ -20,7 +20,7 @@ or, pinning the tag without the index:
 
 ```toml
 [dependencies]
-elements = "git+https://github.com/ray-language/elements@v0.30.0"
+elements = "git+https://github.com/ray-language/elements@v0.31.0"
 ```
 
 ## Use

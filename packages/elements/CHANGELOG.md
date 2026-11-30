@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-11-30
+
 ### Added
 
 - `ray-bottom-nav indicator="bubble"`: pressing an item swells the bar a

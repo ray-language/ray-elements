@@ -76,7 +76,7 @@ Texts (`setStrings`; English):
 - `bottom-nav.badge`: {label}, {badge}
 - `bottom-nav.dot`: {label}, new
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.30.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.31.0.
 
 ## Example
 
