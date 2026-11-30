@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-11-30
+
 ### Added
 
 - `ray-bottom-nav minimize-on-scroll` (floating only): while the content
