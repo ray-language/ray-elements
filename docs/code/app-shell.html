@@ -46,6 +46,8 @@
     <span class="tk-keyword">if</span> (!nav) <span class="tk-keyword">return</span>;
     <span class="tk-keyword">if</span> (on(<span class="tk-string">&quot;floating&quot;</span>)) nav.setAttribute(<span class="tk-string">&quot;variant&quot;</span>, <span class="tk-string">&quot;floating&quot;</span>);
     <span class="tk-keyword">else</span> nav.removeAttribute(<span class="tk-string">&quot;variant&quot;</span>);
+    <span class="tk-comment">// Floating, it takes the iOS tab bar's sliding bubble.</span>
+    nav.setAttribute(<span class="tk-string">&quot;indicator&quot;</span>, on(<span class="tk-string">&quot;floating&quot;</span>) ? <span class="tk-string">&quot;bubble&quot;</span> : <span class="tk-string">&quot;pill&quot;</span>);
     nav.toggleAttribute(<span class="tk-string">&quot;overlay&quot;</span>, on(<span class="tk-string">&quot;overlay&quot;</span>));
     nav.toggleAttribute(<span class="tk-string">&quot;glass&quot;</span>, on(<span class="tk-string">&quot;glass&quot;</span>));
     nav.toggleAttribute(<span class="tk-string">&quot;hide-on-scroll&quot;</span>, on(<span class="tk-string">&quot;hide-on-scroll&quot;</span>));

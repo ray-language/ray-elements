@@ -109,6 +109,8 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     if (!nav) return;
     if (on("floating")) nav.setAttribute("variant", "floating");
     else nav.removeAttribute("variant");
+    // Floating, it takes the iOS tab bar's sliding bubble.
+    nav.setAttribute("indicator", on("floating") ? "bubble" : "pill");
     nav.toggleAttribute("overlay", on("overlay"));
     nav.toggleAttribute("glass", on("glass"));
     nav.toggleAttribute("hide-on-scroll", on("hide-on-scroll"));
