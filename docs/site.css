@@ -1354,6 +1354,12 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 .demo-phone-screen { height: 100%; }
 .demo-phone-big { font-size: var(--ray-font-size-xl); font-weight: 700; }
 .demo-feed { display: grid; margin: 0; padding: 0; list-style: none; }
+.demo-options { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--ray-space-3) var(--ray-space-4); align-items: center; justify-items: start; }
+.demo-options-label { display: grid; font-size: var(--ray-font-size-sm); font-weight: 500; }
+.demo-options-label small { font-family: var(--ray-font-mono); font-size: var(--ray-font-size-xs); font-weight: 400; color: var(--ray-muted-foreground); }
+@media (max-width: 40rem) { .demo-options { grid-template-columns: minmax(0, 1fr); gap: var(--ray-space-1); } .demo-options-label:not(:first-child) { margin-top: var(--ray-space-2); } }
+.demo-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ray-space-2); margin: 0; padding: var(--ray-space-3); list-style: none; }
+.demo-tiles li { aspect-ratio: 1; border-radius: var(--ray-radius-lg); }
 .demo-feed li { display: flex; justify-content: space-between; gap: var(--ray-space-2); padding: var(--ray-space-3) var(--ray-space-4); font-size: var(--ray-font-size-sm); border-bottom: 1px solid var(--ray-border); }
 .demo-feed li b { font-weight: 500; }
 .demo-feed small { color: var(--ray-muted-foreground); font-family: var(--ray-font-mono); font-size: var(--ray-font-size-xs); }

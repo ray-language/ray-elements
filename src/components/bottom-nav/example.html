@@ -1,4 +1,4 @@
-<div class="demo-caption">Patterns (tap the destinations; scroll the last one)</div>
+<div class="demo-caption">Patterns (tap the destinations; scroll the last two)</div>
 <div class="demo-phones">
   <figure class="demo-phone-fig">
     <div class="demo-phone">
@@ -61,6 +61,66 @@
     </div>
     <figcaption>hide-on-scroll (with an app bar that hides too)</figcaption>
   </figure>
+
+  <figure class="demo-phone-fig">
+    <div class="demo-phone">
+      <ray-app-shell style="height: 100%">
+        <ul class="demo-tiles" data-bn-tiles></ul>
+        <ray-bottom-nav slot="bottom" value="photos" variant="floating" indicator="bubble" overlay glass minimize-on-scroll>
+          <ray-bottom-nav-item value="photos" label="Photos" icon="image"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="albums" label="Albums" icon="folder"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="saved" label="Saved" icon="star" badge="2"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="search" label="Search" icon="search"></ray-bottom-nav-item>
+        </ray-bottom-nav>
+      </ray-app-shell>
+    </div>
+    <figcaption>The iOS 26 tab bar: floating, indicator="bubble", overlay, glass, minimize-on-scroll. Press and hold an item; scroll down and back up.</figcaption>
+  </figure>
+</div>
+
+<div class="demo-caption">Try the options</div>
+<div class="demo-options demo-device-bar" id="demo-bn-options">
+  <span class="demo-options-label" id="demo-bn-opt-indicator">Current item<small>indicator</small></span>
+  <ray-segmented-control size="xs" data-attr="indicator" value="bubble" aria-labelledby="demo-bn-opt-indicator">
+    <option value="pill">Pill</option>
+    <option value="line">Line</option>
+    <option value="bubble">Bubble</option>
+    <option value="none">None</option>
+  </ray-segmented-control>
+  <span class="demo-options-label" id="demo-bn-opt-labels">Labels shown<small>labels</small></span>
+  <ray-segmented-control size="xs" data-attr="labels" value="always" aria-labelledby="demo-bn-opt-labels">
+    <option value="always">All</option>
+    <option value="active">Current only</option>
+    <option value="never">None</option>
+  </ray-segmented-control>
+  <span class="demo-options-label" id="demo-bn-opt-look">Bar<small>variant · overlay · glass</small></span>
+  <ray-group gap="md" role="group" aria-labelledby="demo-bn-opt-look">
+    <ray-switch size="xs" data-attr="variant" label="Floating capsule" checked></ray-switch>
+    <ray-switch size="xs" data-attr="overlay" label="Over the content" checked></ray-switch>
+    <ray-switch size="xs" data-attr="glass" label="Glass" checked></ray-switch>
+  </ray-group>
+  <span class="demo-options-label" id="demo-bn-opt-scroll">Scrolling down<small>hide- · minimize-on-scroll</small></span>
+  <ray-group gap="md" role="group" aria-labelledby="demo-bn-opt-scroll">
+    <ray-switch size="xs" data-attr="hide-on-scroll" label="Hides"></ray-switch>
+    <ray-switch size="xs" data-attr="minimize-on-scroll" label="Shrinks to a pill (floating only)"></ray-switch>
+  </ray-group>
+</div>
+<div class="demo-phones">
+  <figure class="demo-phone-fig">
+    <div class="demo-phone">
+      <ray-app-shell style="height: 100%">
+        <ul class="demo-tiles" data-bn-tiles></ul>
+        <ray-bottom-nav slot="bottom" id="demo-bn-try" value="home">
+          <ray-bottom-nav-item value="home" label="Home" icon="home"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="search" label="Search" icon="search"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="new" label="New" icon="plus" action></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="chats" label="Chats" icon="message-circle" badge="3"></ray-bottom-nav-item>
+          <ray-bottom-nav-item value="profile" label="Profile" icon="user" dot></ray-bottom-nav-item>
+        </ray-bottom-nav>
+      </ray-app-shell>
+    </div>
+    <figcaption><code id="demo-bn-try-code"></code></figcaption>
+  </figure>
 </div>
 
 <script type="module">
@@ -82,4 +142,38 @@
     li.innerHTML = `<b>${["Design system.pdf", "Release notes.md", "Roadmap.key", "Screenshots", "Invoices", "Contracts"][i % 6]}</b><small>${(i * 1.7 + 0.4).toFixed(1)} MB</small>`;
     feed.append(li);
   }
+
+  // Colored tiles to scroll under a glass bar.
+  const hues = ["blue", "violet", "pink", "orange", "teal", "green", "red", "cyan"];
+  for (const list of document.querySelectorAll("[data-bn-tiles]")) {
+    for (let i = 0; i < 16; i++) {
+      const li = document.createElement("li");
+      li.style.background = `linear-gradient(135deg, var(--ray-${hues[i % hues.length]}-filled), var(--ray-${hues[(i + 3) % hues.length]}-light))`;
+      list.append(li);
+    }
+  }
+
+  // The options: each control sets one attribute of the bar; the markup
+  // below the phone shows the result.
+  const nav = document.getElementById("demo-bn-try");
+  const controls = [...document.querySelectorAll("#demo-bn-options [data-attr]")];
+  const code = document.getElementById("demo-bn-try-code");
+  const minimize = controls.find((c) => c.dataset.attr === "minimize-on-scroll");
+  const apply = () => {
+    const floating = controls.find((c) => c.dataset.attr === "variant").checked;
+    minimize.disabled = !floating;
+    for (const c of controls) {
+      const name = c.dataset.attr;
+      if (c.localName === "ray-segmented-control") nav.setAttribute(name, c.value);
+      else if (name === "variant") nav.setAttribute("variant", floating ? "floating" : "default");
+      else nav.toggleAttribute(name, c.checked && !c.disabled);
+    }
+    const attrs = ["variant", "indicator", "labels"]
+      .filter((a) => nav.getAttribute(a) !== { variant: "default", indicator: "pill", labels: "always" }[a])
+      .map((a) => `${a}="${nav.getAttribute(a)}"`)
+      .concat(["overlay", "glass", "hide-on-scroll", "minimize-on-scroll"].filter((a) => nav.hasAttribute(a)));
+    code.textContent = `<ray-bottom-nav${attrs.map((a) => " " + a).join("")}>`;
+  };
+  for (const c of controls) c.addEventListener("change", apply);
+  apply();
 </script>

@@ -7,6 +7,20 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-bottom-nav indicator="bubble"`: pressing an item swells the bar a
+  little and the bubble past its edges, as a glass lens with a soft rim
+  and a faint rainbow fringe; the bubble goes to the pressed item, and the
+  release (or a cancelled touch) brings them back. A quick tap shows it
+  too: the swell lasts at least 450 ms, and the bubble slides in 450 ms.
+
+### Docs
+
+- The `ray-bottom-nav` examples add the iOS 26 tab bar (floating,
+  bubble, overlay, glass, minimize-on-scroll over colored tiles) and a
+  phone with every option to try, showing the resulting markup.
+
 ## [0.30.0] - 2026-11-30
 
 ### Added
