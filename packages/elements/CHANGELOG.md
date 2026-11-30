@@ -7,6 +7,22 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-bottom-nav minimize-on-scroll` (floating only): while the content
+  scrolls down the bar shrinks to a pill with the current destination, as
+  the iOS tab bar does, instead of hiding; a tap on the pill or scrolling
+  up brings the whole bar back.
+
+### Changed
+
+- **Looks different:** a floating `ray-bottom-nav` (`variant="floating"`)
+  is translucent, and in a `ray-app-shell` it floats over the main content,
+  which scrolls under it and ends above it (the shell leaves the bar's
+  height at the end), instead of taking a row of its own. With
+  `hide-on-scroll` it slides away there rather than folding, so the content
+  keeps its size. Taps beside the bar reach the content.
+
 ## [0.27.5] - 2026-11-30
 
 ### Fixed

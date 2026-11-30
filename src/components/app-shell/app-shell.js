@@ -8,7 +8,9 @@
 // aside take no room (a ray-sidebar there still opens as a drawer).
 //
 // The main content scrolls, the bars stay: `scroller` is the element that
-// scrolls (ray-app-bar and ray-bottom-nav find it on their own).
+// scrolls (ray-app-bar and ray-bottom-nav find it on their own). A floating
+// ray-bottom-nav (variant="floating") floats over the main content instead
+// of taking a row; the content ends above it.
 //
 // Under a transparent title bar (a std/ui full_content window with
 // core/raylang.js; see titlebar() in core/host.js) the header is the title
@@ -76,6 +78,14 @@ const styles = css`
     overflow: hidden;
   }
   :host([data-mobile]) .bottom[data-filled] { display: block; }
+  /* A floating bottom nav floats over the main content, which scrolls under
+     it; the content ends above it (--_bottom-h: its height). */
+  :host([data-mobile][data-bottom-overlay]) .shell { position: relative; }
+  :host([data-mobile][data-bottom-overlay]) .bottom { position: absolute; inset: auto 0 0 0; z-index: 2; pointer-events: none; }
+  :host([data-mobile][data-bottom-overlay]) .main {
+    padding-bottom: calc(var(--_p, 0px) + var(--_bottom-h, 0px));
+    scroll-padding-bottom: var(--_bottom-h, 0px);
+  }
 
   /* Under a transparent title bar (data-titlebar, from the host). */
   :host([data-titlebar]) .header { min-height: var(--ray-titlebar-height, 0px); }
@@ -116,6 +126,10 @@ export class RayAppShell extends RayElement {
 
   #ro = null;
   #syncs = [];
+  /** The bottom bar, and what watches its look and size. */
+  #bottom = null;
+  #bottomMo = null;
+  #bottomRo = null;
   #stopHost = null;
   /** @type {Map<Element, () => void>} */
   #drags = new Map();
@@ -127,10 +141,37 @@ export class RayAppShell extends RayElement {
       const sync = () => {
         slot.parentElement.toggleAttribute("data-filled", slot.assignedNodes().length > 0);
         if (name === "header") this.#chrome();
+        if (name === "bottom") this.#watchBottom(slot.assignedElements()[0] ?? null);
       };
       slot.addEventListener("slotchange", sync);
       this.#syncs.push(sync);
     }
+  }
+
+  // A floating bottom bar floats over the content: the shell marks it
+  // (data-bottom-overlay) and keeps its full height in --_bottom-h, the
+  // room the content leaves at its end (not while it is away or minimized).
+  #watchBottom(el) {
+    if (el === this.#bottom) return;
+    this.#bottomMo?.disconnect();
+    this.#bottomRo?.disconnect();
+    this.#bottom = el;
+    if (!el) {
+      this.removeAttribute("data-bottom-overlay");
+      return;
+    }
+    const look = () => {
+      const floating = el.getAttribute("variant") === "floating";
+      this.toggleAttribute("data-bottom-overlay", floating);
+      if (!floating || el.hasAttribute("data-minimized") || el.hasAttribute("data-concealed")) return;
+      const h = el.getBoundingClientRect().height;
+      if (h > 0) this.style.setProperty("--_bottom-h", `${Math.ceil(h)}px`);
+    };
+    this.#bottomMo = new MutationObserver(look);
+    this.#bottomMo.observe(el, { attributes: true, attributeFilter: ["variant", "data-minimized", "data-concealed"] });
+    this.#bottomRo = new ResizeObserver(look);
+    this.#bottomRo.observe(el);
+    look();
   }
 
   // The title bar: the shell's attributes, and the header elements as drag handles.

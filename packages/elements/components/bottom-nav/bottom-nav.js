@@ -8,6 +8,10 @@
 // (a prominent "New" in the middle): it fires ray-select, it is not a
 // destination.
 //
+// variant="floating" in a ray-app-shell floats over the content, which
+// scrolls under it (translucent). minimize-on-scroll (floating only) shrinks
+// it to a pill with the current destination while the content scrolls down,
+// instead of hiding it; a tap or scrolling up brings it back.
 // hide-on-scroll slides it away while the content scrolls down (the
 // scroller of its ray-app-shell, `scroll-target` or the window); `fixed`
 // pins it to the bottom of the window. Clear of the home indicator
@@ -54,7 +58,24 @@ const navStyles = css`
   }
   :host([variant="floating"]) { padding: 0 var(--ray-space-3) max(var(--ray-space-3), env(safe-area-inset-bottom, 0px)); }
   :host([variant="floating"][data-concealed="flow"]) { padding-bottom: 0; }
-  :host([variant="floating"]) nav { padding-bottom: var(--ray-space-1); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-xl); box-shadow: var(--ray-shadow-lg); overflow: visible; }
+  :host([variant="floating"]) nav {
+    padding-bottom: var(--ray-space-1);
+    border: 1px solid var(--ray-border);
+    border-radius: var(--ray-radius-xl);
+    box-shadow: var(--ray-shadow-lg);
+    overflow: visible;
+    /* Translucent: the content shows through when it scrolls under the bar. */
+    background: color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) 80%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+  }
+  /* Over the content of a ray-app-shell: the gaps around the bar let taps
+     through to the content. */
+  :host([data-overlay]) { pointer-events: none; }
+  :host([data-overlay]) nav { pointer-events: auto; }
+  /* minimize-on-scroll: a pill with the current destination. */
+  :host([data-minimized]) nav { width: max-content; grid-auto-columns: auto; padding-bottom: 0; }
+  :host([data-minimized]) ::slotted(ray-bottom-nav-item:not([active])) { display: none; }
   @media (prefers-reduced-motion: reduce) { :host { transition: none; } }
 `;
 
@@ -226,6 +247,7 @@ export class RayBottomNav extends RayElement {
     color: { type: String, reflect: true },
     variant: { type: String, reflect: true, default: "default" },
     hideOnScroll: { type: Boolean, reflect: true, attribute: "hide-on-scroll" },
+    minimizeOnScroll: { type: Boolean, reflect: true, attribute: "minimize-on-scroll" },
     fixed: { type: Boolean, reflect: true },
     scrollTarget: { type: String, attribute: "scroll-target" },
   };
@@ -240,6 +262,13 @@ export class RayBottomNav extends RayElement {
     super();
     this.$("slot").addEventListener("slotchange", () => this._sync());
     this.addEventListener("click", (e) => {
+      // Minimized, a tap brings the whole bar back first.
+      if (this.hasAttribute("data-minimized")) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.#minimize(false);
+        return;
+      }
       const item = e.target.closest?.("ray-bottom-nav-item");
       if (!item || item.parentElement !== this || item.disabled) return;
       if (item.action) {
@@ -273,7 +302,7 @@ export class RayBottomNav extends RayElement {
   update(changed) {
     this.$("nav").setAttribute("aria-label", this.label || this.t("bottom-nav.label"));
     this._sync();
-    if (changed.has("hideOnScroll") || changed.has("scrollTarget") || changed.has("fixed")) this._watch();
+    if (["hideOnScroll", "minimizeOnScroll", "scrollTarget", "fixed", "variant"].some((k) => changed.has(k))) this._watch();
   }
 
   // Marks the current item. Without a value: the link to this page, or
@@ -291,26 +320,47 @@ export class RayBottomNav extends RayElement {
     }
     for (const item of items) {
       item.active = !item.action && valueOf(item) !== undefined && valueOf(item) === this.value;
-      item.setAttribute("data-labels", this.labels || "always");
+      item.setAttribute("data-labels", this.hasAttribute("data-minimized") ? "never" : this.labels || "always");
       item.setAttribute("data-indicator", this.indicator || "pill");
       applyColor(item, this.color);
     }
+  }
+
+  /** Whether it floats over the content of its ray-app-shell. */
+  get overlay() {
+    return this.variant === "floating" && this.parentElement?.localName === "ray-app-shell";
+  }
+
+  #minimize(on) {
+    if (on === this.hasAttribute("data-minimized")) return;
+    this.toggleAttribute("data-minimized", on);
+    this._sync();
   }
 
   _watch() {
     this.#stop?.();
     this.#stop = null;
     this.removeAttribute("data-concealed");
-    if (!this.isConnected || !this.hideOnScroll) return;
+    this.#minimize(false);
+    this.toggleAttribute("data-overlay", this.overlay);
+    const minimize = Boolean(this.minimizeOnScroll) && this.variant === "floating";
+    if (!this.isConnected || !(this.hideOnScroll || minimize)) return;
     const scroller = scrollerOf(this, this.scrollTarget);
-    const mode = this.fixed || scroller === window ? "over" : "flow";
+    // Over the content (fixed, the window's, or floating in a shell) it
+    // slides away; in the flow it folds, giving its room to the content.
+    const mode = this.fixed || scroller === window || this.overlay ? "over" : "flow";
+    const away = () => (minimize ? this.hasAttribute("data-minimized") : this.hasAttribute("data-concealed"));
+    const set = (on) => {
+      if (minimize) this.#minimize(on);
+      else if (on) this.setAttribute("data-concealed", mode);
+      else this.removeAttribute("data-concealed");
+    };
     this.#stop = watchScroll(scroller, ({ y, direction }) => {
       const on = direction === "down" && y > 24;
-      if (y <= 0) { this.removeAttribute("data-concealed"); return; }
-      if (on === this.hasAttribute("data-concealed") || performance.now() < this.#lock) return;
+      if (y <= 0) { set(false); return; }
+      if (on === away() || performance.now() < this.#lock) return;
       this.#lock = performance.now() + 400;
-      if (on) this.setAttribute("data-concealed", mode);
-      else this.removeAttribute("data-concealed");
+      set(on);
     });
   }
 }

@@ -352,13 +352,15 @@ if (location.protocol === "file:") window.__rayServeHint();
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
-  // The bottom nav: on the bottom edge, or a floating bar (variant="floating"); both hide while scrolling down.
+  // The bottom nav: on the bottom edge, or a floating bar over the content (variant="floating").
   const floating = document.getElementById("demo-shell-floating");
   const style = () => {
     const nav = frame.contentDocument?.querySelector("ray-bottom-nav");
     if (!nav) return;
     if (floating.checked) nav.setAttribute("variant", "floating");
     else nav.removeAttribute("variant");
+    // Floating, it shrinks to a pill while scrolling down (as the iOS tab bar); at the edge, it hides.
+    nav.toggleAttribute("minimize-on-scroll", floating.checked);
   };
   floating.addEventListener("change", style);
   frame.addEventListener("load", style);
@@ -384,7 +386,7 @@ o.kind = <span class="tk-string">&quot;full_content&quot;</span>;
 <div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>layout</code></td><td><code>layout</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>alt</code></td><td><code>default</code></td><td>default: the header across the top; alt: the navbar full height, the header beside it.</td></tr><tr><td><code>breakpoint</code></td><td><code>breakpoint</code></td><td>string</td><td><code>48em</code></td><td>Width (px, em or rem) below which it takes the phone layout.</td></tr><tr><td><code>padding</code></td><td><code>padding</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Padding of the main area: xs…xl, a number (px) or a CSS length.</td></tr></tbody></table></div>
 
 <div class="api"><table><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td><code>ray-breakpoint</code></td><td>It switched between the wide and the phone layout.</td></tr></tbody></table></div>
-<div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>The main content (it scrolls).</td></tr><tr><td><code>header</code></td><td>Top bar: a ray-app-bar or a header of your own.</td></tr><tr><td><code>navbar</code></td><td>Side navigation (a ray-sidebar). Wide screens only.</td></tr><tr><td><code>aside</code></td><td>A panel on the other side (details, an inspector). Wide screens only.</td></tr><tr><td><code>footer</code></td><td>Under the main content.</td></tr><tr><td><code>bottom</code></td><td>Phones only: a ray-bottom-nav.</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>The main content (it scrolls).</td></tr><tr><td><code>header</code></td><td>Top bar: a ray-app-bar or a header of your own.</td></tr><tr><td><code>navbar</code></td><td>Side navigation (a ray-sidebar). Wide screens only.</td></tr><tr><td><code>aside</code></td><td>A panel on the other side (details, an inspector). Wide screens only.</td></tr><tr><td><code>footer</code></td><td>Under the main content.</td></tr><tr><td><code>bottom</code></td><td>Phones only: a ray-bottom-nav. A floating one (variant=&quot;floating&quot;) floats over the main content, which scrolls under it and ends above it.</td></tr></tbody></table></div>
 <div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>shell</code></td><td>The grid.</td></tr><tr><td><code>header</code></td><td>The header area.</td></tr><tr><td><code>navbar</code></td><td>The navbar area.</td></tr><tr><td><code>main</code></td><td>The scrolling main area.</td></tr><tr><td><code>aside</code></td><td>The aside area.</td></tr><tr><td><code>footer</code></td><td>The footer area.</td></tr><tr><td><code>bottom</code></td><td>The bottom bar area.</td></tr></tbody></table></div>
 </section>
 <nav class="pager" aria-label="Components"><a class="pager-prev" href="app-bar.html"><small>Previous</small>App bar</a><a class="pager-next" href="aspect-ratio.html"><small>Next</small>Aspect ratio</a></nav>

@@ -48,7 +48,7 @@ description = "A panel on the other side (details, an inspector). Wide screens o
 description = "Under the main content."
 
 [ray-app-shell.slots.bottom]
-description = "Phones only: a ray-bottom-nav."
+description = "Phones only: a ray-bottom-nav. A floating one (variant=\"floating\") floats over the main content, which scrolls under it and ends above it."
 
 [ray-app-shell.parts.shell]
 description = "The grid."
