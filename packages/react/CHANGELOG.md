@@ -14,13 +14,17 @@ change the API.
   border's own color: about 1.15:1 on the page and on a card, the step the
   light theme has (1.11:1), instead of 1.36:1. Menu items, nav links,
   close buttons, table sort headers and the pill tabs take it; the default
-  `ray-tabs` and `ray-accordion` hovers and the `ray-doc-tab` hover take it
-  in dark instead of `--ray-muted`. The light theme does not change.
+  `ray-tabs` and `ray-accordion` hovers take it in dark instead of
+  `--ray-muted`. The light theme does not change.
 - `ray-doc-tab` in dark: the open tab is `--ray-muted` with a lighter
-  border, so a hovered tab no longer outshines it. (Both came from Ray
-  Request's own overrides.)
-- `ray-carousel`: a hovered arrow layers the accent on its own surface, so
-  the dark veil does not let the slide show through it.
+  border and a hovered one half of that muted, so a hovered tab no longer
+  outshines the open one (as Ray Request had it in its own CSS).
+- `ray-accordion` in dark: an open item (contained, filled) and the cards
+  of separated are 35 % of muted instead of muted, the border's own gray,
+  which made a light slab that swallowed the border; the hover is a step
+  above that surface instead of below it.
+- `ray-carousel` in dark: a hovered arrow turns a step darker than at rest
+  (it read as a lighter blot over the slide).
 
 ## [0.31.0] - 2026-11-30
 

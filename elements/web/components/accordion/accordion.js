@@ -87,11 +87,15 @@ const itemStyles = css`
   :host { display: block; border-bottom: 1px solid var(--ray-border); }
   :host([data-variant="contained"]) { border-bottom: 1px solid var(--ray-border); }
   :host([data-variant="contained"][data-last]) { border-bottom: 0; }
-  :host([data-variant="contained"][data-open]) { background: var(--ray-muted); }
-  :host([data-variant="separated"]) { border: 1px solid transparent; border-radius: var(--ray-radius-default); background: var(--ray-muted); }
+  /* An item's own surface (open, or each card of separated). Dark mixes
+     less of muted, which there is the border's own gray: a light slab that
+     swallowed the border. The hover stays a step above it. */
+  :host { --_surface: light-dark(var(--ray-muted), color-mix(in srgb, var(--ray-muted) 35%, transparent)); }
+  :host([data-variant="contained"][data-open]) { background: var(--_surface); }
+  :host([data-variant="separated"]) { border: 1px solid transparent; border-radius: var(--ray-radius-default); background: var(--_surface); }
   :host([data-variant="separated"][data-open]) { border-color: var(--ray-border); background: var(--ray-background); }
   :host([data-variant="filled"]) { border: 0; border-radius: var(--ray-radius-default); }
-  :host([data-variant="filled"][data-open]) { background: var(--ray-muted); }
+  :host([data-variant="filled"][data-open]) { background: var(--_surface); }
   h3 { margin: 0; font: inherit; }
   .control {
     display: flex;
