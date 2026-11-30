@@ -13,7 +13,9 @@
 // it), glass (translucent and blurred, as the iOS Liquid Glass) and
 // minimize-on-scroll (floating only: it shrinks to a pill with the current
 // destination while the content scrolls down; a tap or scrolling up brings
-// it back).
+// it back). indicator="bubble" marks the current destination with a capsule
+// behind its icon and label that slides to the new one, and packs the items
+// tighter (the iOS 26 tab bar).
 // hide-on-scroll slides it away while the content scrolls down (the
 // scroller of its ray-app-shell, `scroll-target` or the window); `fixed`
 // pins it to the bottom of the window. Clear of the home indicator
@@ -51,6 +53,7 @@ const navStyles = css`
   .fold { min-height: 0; }
   nav {
     box-sizing: border-box;
+    position: relative;
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
@@ -61,7 +64,30 @@ const navStyles = css`
   }
   :host([variant="floating"]) { padding: 0 var(--ray-space-3) max(var(--ray-space-3), env(safe-area-inset-bottom, 0px)); }
   :host([variant="floating"][data-concealed="flow"]) { padding-bottom: 0; }
-  :host([variant="floating"]) nav { --_shadow: var(--ray-shadow-lg); padding-bottom: var(--ray-space-1); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-xl); box-shadow: var(--_shadow); overflow: visible; }
+  :host([variant="floating"]) nav { --_shadow: var(--ray-shadow-lg); padding-bottom: var(--ray-space-1); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-full); box-shadow: var(--_shadow); overflow: visible; }
+  /* The items paint over the bubble. */
+  ::slotted(ray-bottom-nav-item) { position: relative; }
+  /* indicator="bubble": one capsule behind the current item, placed from the
+     bar's edge (--_bx/--_by/--_bw/--_bh, set by #place) and sliding, with a
+     slight overshoot, to the next. */
+  .bubble {
+    position: absolute;
+    top: 0;
+    left: 0; /* physical */
+    width: var(--_bw, 0px);
+    height: var(--_bh, 0px);
+    translate: var(--_bx, 0px) var(--_by, 0px);
+    border-radius: var(--ray-radius-full);
+    background: var(--ray-bottom-nav-bubble, color-mix(in srgb, var(--ray-foreground) 8%, transparent));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--ray-duration-fast),
+      translate var(--ray-duration-slow) cubic-bezier(0.3, 1.25, 0.5, 1),
+      width var(--ray-duration-slow) cubic-bezier(0.3, 1.25, 0.5, 1),
+      height var(--ray-duration-slow) var(--ray-easing-standard);
+  }
+  :host([indicator="bubble"]:not([data-minimized])) .bubble[data-on] { opacity: 1; }
   /* glass: the iOS Liquid Glass. Translucent, blurred and saturated, so what
      scrolls under it shows through as soft shapes; a light edge on top and a
      sheen. --ray-bottom-nav-glass-tint (24%) and -blur (9px) tune it. */
@@ -97,7 +123,7 @@ const navStyles = css`
   /* minimize-on-scroll: a pill with the current destination. */
   :host([data-minimized]) nav { width: max-content; grid-auto-columns: auto; padding-bottom: 0; }
   :host([data-minimized]) ::slotted(ray-bottom-nav-item:not([active])) { display: none; }
-  @media (prefers-reduced-motion: reduce) { :host { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { :host, .bubble { transition: none; } }
 `;
 
 const itemStyles = css`
@@ -154,6 +180,10 @@ const itemStyles = css`
   :host([active]) .pill { opacity: 1; scale: 1; }
   :host([data-indicator="none"]) .pill { display: none; }
   :host([data-indicator="line"]) .pill { inset: auto 1rem -0.25rem; height: 0.1875rem; background: var(--_filled); }
+  /* bubble: the bar draws it; the items pack tighter. */
+  :host([data-indicator="bubble"]) .pill { display: none; }
+  :host([data-indicator="bubble"]) .item { min-height: 3.25rem; gap: 0.125rem; padding: 0.25rem; border-radius: var(--ray-radius-full); }
+  :host([data-indicator="bubble"]) .icon-wrap { width: 2.5rem; height: 1.75rem; }
   .icon, ::slotted([slot="icon"]) { position: relative; }
   .icon:empty { display: none; }
   .badge {
@@ -276,14 +306,17 @@ export class RayBottomNav extends RayElement {
   };
   static styles = [navStyles];
   // The row that closes is .fold (no padding, no border: it can reach 0).
-  static template = `<div class="fold"><nav part="nav"><slot></slot></nav></div>`;
+  static template = `<div class="fold"><nav part="nav"><span class="bubble" part="bubble"></span><slot></slot></nav></div>`;
 
   #stop = null;
   #lock = 0;
   #morph = null;
+  #placed = null;
 
   constructor() {
     super();
+    // A new size moves the bubble at once (no slide).
+    new ResizeObserver(() => this.#place(false)).observe(this.$("nav"));
     this.$("slot").addEventListener("slotchange", () => this._sync());
     this.addEventListener("click", (e) => {
       // Minimized, a tap brings the whole bar back first.
@@ -348,6 +381,35 @@ export class RayBottomNav extends RayElement {
       item.setAttribute("data-indicator", this.indicator || "pill");
       applyColor(item, this.color);
     }
+    this.#place(true);
+  }
+
+  // Puts the bubble behind the current item: sliding there from the last
+  // one (`slide`), at once otherwise.
+  #place(slide) {
+    const bubble = this.$(".bubble");
+    const item = this.indicator === "bubble" && !this.hasAttribute("data-minimized") ? this.items.find((i) => i.active) : null;
+    if (!item) {
+      bubble.removeAttribute("data-on");
+      this.#placed = null;
+      return;
+    }
+    const nav = this.$("nav");
+    const n = nav.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    if (!r.width) return;
+    const move = slide && this.#placed && this.#placed !== item && motionAllowed(this, "slow");
+    if (!move) bubble.style.transition = "none";
+    bubble.style.setProperty("--_bx", `${r.left - n.left - nav.clientLeft}px`);
+    bubble.style.setProperty("--_by", `${r.top - n.top - nav.clientTop}px`);
+    bubble.style.setProperty("--_bw", `${r.width}px`);
+    bubble.style.setProperty("--_bh", `${r.height}px`);
+    bubble.setAttribute("data-on", "");
+    if (!move) {
+      bubble.getBoundingClientRect();
+      bubble.style.transition = "";
+    }
+    this.#placed = item;
   }
 
   /** Whether it floats over the content of its ray-app-shell (overlay). */

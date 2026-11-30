@@ -210,6 +210,26 @@ T.test("bottom-nav overlay in a shell: over the content, which ends above it; mi
   await new Promise((r) => setTimeout(r, 50));
   T.eq(shell.hasAttribute("data-bottom-overlay"), false, "floating alone takes its own row");
   T.eq(getComputedStyle(nav.shadowRoot.querySelector("nav")).backdropFilter || "none", "none", "and is not glass");
+  // indicator="bubble": one capsule behind the current item, moved to the next.
+  const bubble = nav.shadowRoot.querySelector(".bubble");
+  T.eq(getComputedStyle(bubble).opacity, "0", "no bubble with the pill indicator");
+  nav.indicator = "bubble";
+  await T.settle();
+  await new Promise((r) => setTimeout(r, 50));
+  const behind = (item) => {
+    const b = rect(bubble), i = rect(item);
+    return Math.abs(b.left - i.left) <= 1 && Math.abs(b.width - i.width) <= 1 && Math.abs(b.top - i.top) <= 1;
+  };
+  T.eq(getComputedStyle(bubble).opacity, "1", "the bubble shows");
+  T.ok(behind(nav.items.find((i) => i.active)), "behind the current item");
+  T.eq(getComputedStyle(nav.items[0].shadowRoot.querySelector(".pill")).display, "none", "instead of the item's pill");
+  const next = nav.items.find((i) => !i.active && !i.action);
+  next.shadowRoot.querySelector(".item").click();
+  await T.settle();
+  await new Promise((r) => setTimeout(r, 400));
+  T.ok(behind(next), "it moves to the new one");
+  nav.value = nav.items[0].value;
+  await T.settle();
   nav.overlay = true;
   nav.glass = true;
   await T.settle();

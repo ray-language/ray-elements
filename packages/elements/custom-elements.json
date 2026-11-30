@@ -12047,9 +12047,9 @@
             {
               "name": "indicator",
               "type": {
-                "text": "\"pill\" | \"line\" | \"none\""
+                "text": "\"pill\" | \"line\" | \"bubble\" | \"none\""
               },
-              "description": "How the current destination is marked besides its color.",
+              "description": "How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (the iOS 26 tab bar; pair it with variant=\"floating\" and glass). Tint the bubble with --ray-bottom-nav-bubble.",
               "fieldName": "indicator",
               "default": "pill"
             },
@@ -12066,7 +12066,7 @@
               "type": {
                 "text": "\"default\" | \"floating\""
               },
-              "description": "default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll.",
+              "description": "default: a bar across the bottom; floating: a capsule off the edges. Combine with overlay, glass and minimize-on-scroll.",
               "fieldName": "variant",
               "default": "default"
             },
@@ -12156,9 +12156,9 @@
               "kind": "field",
               "name": "indicator",
               "type": {
-                "text": "\"pill\" | \"line\" | \"none\""
+                "text": "\"pill\" | \"line\" | \"bubble\" | \"none\""
               },
-              "description": "How the current destination is marked besides its color.",
+              "description": "How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (the iOS 26 tab bar; pair it with variant=\"floating\" and glass). Tint the bubble with --ray-bottom-nav-bubble.",
               "attribute": "indicator",
               "reflects": true,
               "default": "pill"
@@ -12179,7 +12179,7 @@
               "type": {
                 "text": "\"default\" | \"floating\""
               },
-              "description": "default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll.",
+              "description": "default: a bar across the bottom; floating: a capsule off the edges. Combine with overlay, glass and minimize-on-scroll.",
               "attribute": "variant",
               "reflects": true,
               "default": "default"
@@ -12276,6 +12276,10 @@
             {
               "name": "nav",
               "description": "The <nav>."
+            },
+            {
+              "name": "bubble",
+              "description": "The capsule behind the current item (indicator=\"bubble\")."
             }
           ]
         },

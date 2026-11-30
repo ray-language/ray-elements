@@ -13,9 +13,9 @@ Properties:
 - `value`: string, reflects. The current destination (an item's value, else its href, else its label).
 - `label`: string, default `Main` (text `bottom-nav.label`). Accessible name of the navigation.
 - `labels`: `always` | `active` | `never`, default `always`, reflects. Which labels show (the others stay for assistive technology).
-- `indicator`: `pill` | `line` | `none`, default `pill`, reflects. How the current destination is marked besides its color.
+- `indicator`: `pill` | `line` | `bubble` | `none`, default `pill`, reflects. How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (the iOS 26 tab bar; pair it with variant="floating" and glass). Tint the bubble with --ray-bottom-nav-bubble.
 - `color`: string, reflects. A palette color or any CSS color for the current item and the action (default: primary).
-- `variant`: `default` | `floating`, default `default`, reflects. default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll.
+- `variant`: `default` | `floating`, default `default`, reflects. default: a bar across the bottom; floating: a capsule off the edges. Combine with overlay, glass and minimize-on-scroll.
 - `hideOnScroll` (attribute `hide-on-scroll`): boolean, reflects. Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or overlay in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content.
 - `minimizeOnScroll` (attribute `minimize-on-scroll`): boolean, reflects. Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll. The bar morphs to the pill and back (no motion with prefers-reduced-motion).
 - `overlay`: boolean, reflects. In a ray-app-shell: floats over the main content, which scrolls under it and ends above it (the shell leaves the bar's height at the end), instead of taking a row. Taps beside the bar reach the content. Pair it with glass to see the content through the bar.
@@ -35,6 +35,7 @@ Slots:
 Parts (`::part()`):
 
 - `nav`: The <nav>.
+- `bubble`: The capsule behind the current item (indicator="bubble").
 
 Methods and properties:
 

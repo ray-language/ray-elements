@@ -7,6 +7,18 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-bottom-nav indicator="bubble"`: the iOS 26 tab bar's mark, a capsule
+  behind the current item's icon and label that slides, with a slight
+  overshoot, to the next one; the items pack tighter. Tint it with
+  `--ray-bottom-nav-bubble`; the `bubble` part styles it.
+
+### Changed
+
+- `ray-bottom-nav variant="floating"` is a capsule (fully rounded ends)
+  instead of a rounded rectangle, as the iOS 26 tab bar.
+
 ## [0.29.0] - 2026-11-30
 
 ### Added

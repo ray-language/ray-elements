@@ -1472,11 +1472,11 @@ export interface RayBottomNavProps {
   label?: string;
   /** Which labels show (the others stay for assistive technology). */
   labels?: "always" | "active" | "never";
-  /** How the current destination is marked besides its color. */
-  indicator?: "pill" | "line" | "none";
+  /** How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (the iOS 26 tab bar; pair it with variant="floating" and glass). Tint the bubble with --ray-bottom-nav-bubble. */
+  indicator?: "pill" | "line" | "bubble" | "none";
   /** A palette color or any CSS color for the current item and the action (default: primary). */
   color?: string;
-  /** default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll. */
+  /** default: a bar across the bottom; floating: a capsule off the edges. Combine with overlay, glass and minimize-on-scroll. */
   variant?: "default" | "floating";
   /** Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or overlay in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content. */
   hideOnScroll?: boolean;
