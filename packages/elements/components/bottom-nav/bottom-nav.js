@@ -35,6 +35,9 @@ const STRINGS = {
 };
 defineStrings(STRINGS);
 
+// How long a press shows at least (a quick tap swells the bubble too), ms.
+const PRESS_MS = 260;
+
 // An item's value: its own, else its href, else its label.
 const valueOf = (item) => item.value ?? item.href ?? item.label;
 
@@ -84,18 +87,18 @@ const navStyles = css`
     pointer-events: none;
     transition:
       opacity var(--ray-duration-fast),
-      translate var(--ray-duration-slow) cubic-bezier(0.3, 1.25, 0.5, 1),
-      width var(--ray-duration-slow) cubic-bezier(0.3, 1.25, 0.5, 1),
-      height var(--ray-duration-slow) var(--ray-easing-standard),
-      scale var(--ray-duration-base) cubic-bezier(0.3, 1.4, 0.5, 1),
-      background-color var(--ray-duration-fast),
-      box-shadow var(--ray-duration-fast);
+      translate calc(var(--ray-duration-slow) * 1.5) cubic-bezier(0.3, 1.25, 0.5, 1),
+      width calc(var(--ray-duration-slow) * 1.5) cubic-bezier(0.3, 1.25, 0.5, 1),
+      height calc(var(--ray-duration-slow) * 1.5) var(--ray-easing-standard),
+      scale calc(var(--ray-duration-slow) * 1.3) cubic-bezier(0.3, 1.4, 0.5, 1),
+      background-color var(--ray-duration-base),
+      box-shadow var(--ray-duration-base);
   }
   :host([indicator="bubble"]:not([data-minimized])) .bubble[data-on] { opacity: 1; }
   /* Pressed (data-pressed): the bar swells a little; the bubble swells
      past its edges and turns into a lens, clear with a soft rim, a barely
      there rainbow fringe and a shadow under it. */
-  nav { transition: scale var(--ray-duration-base) cubic-bezier(0.3, 1.4, 0.5, 1); }
+  nav { transition: scale calc(var(--ray-duration-slow) * 1.3) cubic-bezier(0.3, 1.4, 0.5, 1); }
   :host([data-pressed]) nav { scale: 1.03; }
   :host([data-pressed]) .bubble {
     scale: 1.14 1.3;
@@ -335,6 +338,7 @@ export class RayBottomNav extends RayElement {
   #morph = null;
   #placed = null;
   #pressed = null;
+  #unpress = 0;
 
   constructor() {
     super();
@@ -346,15 +350,20 @@ export class RayBottomNav extends RayElement {
       if (e.button !== 0 || this.indicator !== "bubble" || this.hasAttribute("data-minimized")) return;
       const item = e.target.closest?.("ray-bottom-nav-item");
       if (!item || item.parentElement !== this || item.disabled || item.action) return;
+      clearTimeout(this.#unpress);
       this.#pressed = item;
       this.setAttribute("data-pressed", "");
       this.#place(true);
+      const start = performance.now();
+      // A quick tap still shows the swell: it lasts at least PRESS_MS.
       const release = () => {
         removeEventListener("pointerup", release, true);
         removeEventListener("pointercancel", release, true);
-        this.#pressed = null;
-        this.removeAttribute("data-pressed");
-        this.#place(true);
+        this.#unpress = setTimeout(() => {
+          this.#pressed = null;
+          this.removeAttribute("data-pressed");
+          this.#place(true);
+        }, Math.max(0, PRESS_MS - (performance.now() - start)));
       };
       addEventListener("pointerup", release, true);
       addEventListener("pointercancel", release, true);

@@ -235,7 +235,9 @@ T.test("bottom-nav overlay in a shell: over the content, which ends above it; mi
   T.ok(nav.hasAttribute("data-pressed"), "pressed");
   T.ok(getComputedStyle(bubble).scale !== "none" && getComputedStyle(bubble).scale !== "1", `the bubble swells (${getComputedStyle(bubble).scale})`);
   dispatchEvent(new PointerEvent("pointerup", { button: 0 }));
-  T.eq(nav.hasAttribute("data-pressed"), false, "released");
+  T.ok(nav.hasAttribute("data-pressed"), "a quick tap still shows the swell");
+  for (let i = 0; i < 40 && nav.hasAttribute("data-pressed"); i++) await new Promise((r) => setTimeout(r, 50));
+  T.eq(nav.hasAttribute("data-pressed"), false, "then it is released");
   nav.value = nav.items[0].value;
   await T.settle();
   nav.overlay = true;

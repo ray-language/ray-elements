@@ -12,7 +12,8 @@ change the API.
 - `ray-bottom-nav indicator="bubble"`: pressing an item swells the bar a
   little and the bubble past its edges, as a glass lens with a soft rim
   and a faint rainbow fringe; the bubble goes to the pressed item, and the
-  release (or a cancelled touch) brings them back.
+  release (or a cancelled touch) brings them back. A quick tap shows it
+  too: the swell lasts at least 260 ms, and the bubble slides in 450 ms.
 
 ### Docs
 
