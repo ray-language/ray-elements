@@ -37,7 +37,8 @@
   ray-app-shell { height: 100%; }
   /* In the docs' phone frame there is no safe area: stand in for the home
      indicator's, so the bottom nav's labels clear the rounded corners. */
-  html[data-framed] ray-app-shell[data-mobile] ray-bottom-nav::part(nav) { padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); }
+  html[data-framed] ray-app-shell[data-mobile] ray-bottom-nav:not([variant="floating"])::part(nav) { padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); }
+  html[data-framed] ray-app-shell[data-mobile] ray-bottom-nav[variant="floating"]:not([data-concealed]) { padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); }
   ray-app-shell[data-mobile] .wide-only { display: none; }
   /* In the docs' device frame: the backdrops follow its rounded corners. */
   ray-drawer::part(drawer)::backdrop { border-radius: var(--ray-radius-xl); }

@@ -7,6 +7,15 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-bottom-nav hide-on-scroll` (and `ray-app-bar scroll-behavior="hide"`)
+  came back by itself at the end of the content, then hid and came back
+  again: folding away grew the scroller, the browser moved the content back
+  to keep the end in range, and that read as a scroll up. A move the layout
+  makes is no longer a change of direction, and the rubber band past either
+  end (iOS) is ignored.
+
 ## [0.27.4] - 2026-11-29
 
 ### Fixed
