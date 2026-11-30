@@ -12066,7 +12066,7 @@
               "type": {
                 "text": "\"default\" | \"floating\""
               },
-              "description": "default: a bar across the bottom; floating: a rounded, translucent bar off the edges. In a ray-app-shell a floating bar floats over the main content, which scrolls under it and ends above it.",
+              "description": "default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll.",
               "fieldName": "variant",
               "default": "default"
             },
@@ -12075,7 +12075,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or floating in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content.",
+              "description": "Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or overlay in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content.",
               "fieldName": "hideOnScroll"
             },
             {
@@ -12083,8 +12083,24 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll.",
+              "description": "Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll. The bar morphs to the pill and back (no motion with prefers-reduced-motion).",
               "fieldName": "minimizeOnScroll"
+            },
+            {
+              "name": "overlay",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "In a ray-app-shell: floats over the main content, which scrolls under it and ends above it (the shell leaves the bar's height at the end), instead of taking a row. Taps beside the bar reach the content. Pair it with glass to see the content through the bar.",
+              "fieldName": "overlay"
+            },
+            {
+              "name": "glass",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead.",
+              "fieldName": "glass"
             },
             {
               "name": "fixed",
@@ -12163,7 +12179,7 @@
               "type": {
                 "text": "\"default\" | \"floating\""
               },
-              "description": "default: a bar across the bottom; floating: a rounded, translucent bar off the edges. In a ray-app-shell a floating bar floats over the main content, which scrolls under it and ends above it.",
+              "description": "default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll.",
               "attribute": "variant",
               "reflects": true,
               "default": "default"
@@ -12174,7 +12190,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or floating in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content.",
+              "description": "Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or overlay in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content.",
               "attribute": "hide-on-scroll",
               "reflects": true
             },
@@ -12184,8 +12200,28 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll.",
+              "description": "Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll. The bar morphs to the pill and back (no motion with prefers-reduced-motion).",
               "attribute": "minimize-on-scroll",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "In a ray-app-shell: floats over the main content, which scrolls under it and ends above it (the shell leaves the bar's height at the end), instead of taking a row. Taps beside the bar reach the content. Pair it with glass to see the content through the bar.",
+              "attribute": "overlay",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "glass",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead.",
+              "attribute": "glass",
               "reflects": true
             },
             {
@@ -22794,7 +22830,7 @@
             },
             {
               "name": "bottom",
-              "description": "Phones only: a ray-bottom-nav. A floating one (variant=\"floating\") floats over the main content, which scrolls under it and ends above it."
+              "description": "Phones only: a ray-bottom-nav. With overlay it floats over the main content, which scrolls under it and ends above it."
             }
           ],
           "cssParts": [

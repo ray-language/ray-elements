@@ -8,9 +8,9 @@
 // aside take no room (a ray-sidebar there still opens as a drawer).
 //
 // The main content scrolls, the bars stay: `scroller` is the element that
-// scrolls (ray-app-bar and ray-bottom-nav find it on their own). A floating
-// ray-bottom-nav (variant="floating") floats over the main content instead
-// of taking a row; the content ends above it.
+// scrolls (ray-app-bar and ray-bottom-nav find it on their own). A
+// ray-bottom-nav with overlay floats over the main content instead of taking
+// a row; the content ends above it.
 //
 // Under a transparent title bar (a std/ui full_content window with
 // core/raylang.js; see titlebar() in core/host.js) the header is the title
@@ -78,8 +78,8 @@ const styles = css`
     overflow: hidden;
   }
   :host([data-mobile]) .bottom[data-filled] { display: block; }
-  /* A floating bottom nav floats over the main content, which scrolls under
-     it; the content ends above it (--_bottom-h: its height). */
+  /* A bottom nav with overlay floats over the main content, which scrolls
+     under it; the content ends above it (--_bottom-h: its height). */
   :host([data-mobile][data-bottom-overlay]) .shell { position: relative; }
   :host([data-mobile][data-bottom-overlay]) .bottom { position: absolute; inset: auto 0 0 0; z-index: 2; pointer-events: none; }
   :host([data-mobile][data-bottom-overlay]) .main {
@@ -148,7 +148,7 @@ export class RayAppShell extends RayElement {
     }
   }
 
-  // A floating bottom bar floats over the content: the shell marks it
+  // A bottom bar with overlay floats over the content: the shell marks it
   // (data-bottom-overlay) and keeps its full height in --_bottom-h, the
   // room the content leaves at its end (not while it is away or minimized).
   #watchBottom(el) {
@@ -161,14 +161,14 @@ export class RayAppShell extends RayElement {
       return;
     }
     const look = () => {
-      const floating = el.getAttribute("variant") === "floating";
-      this.toggleAttribute("data-bottom-overlay", floating);
-      if (!floating || el.hasAttribute("data-minimized") || el.hasAttribute("data-concealed")) return;
+      const over = el.hasAttribute("overlay");
+      this.toggleAttribute("data-bottom-overlay", over);
+      if (!over || el.hasAttribute("data-minimized") || el.hasAttribute("data-concealed")) return;
       const h = el.getBoundingClientRect().height;
       if (h > 0) this.style.setProperty("--_bottom-h", `${Math.ceil(h)}px`);
     };
     this.#bottomMo = new MutationObserver(look);
-    this.#bottomMo.observe(el, { attributes: true, attributeFilter: ["variant", "data-minimized", "data-concealed"] });
+    this.#bottomMo.observe(el, { attributes: true, attributeFilter: ["overlay", "data-minimized", "data-concealed"] });
     this.#bottomRo = new ResizeObserver(look);
     this.#bottomRo.observe(el);
     look();

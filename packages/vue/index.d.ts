@@ -1476,12 +1476,16 @@ export interface RayBottomNavProps {
   indicator?: "pill" | "line" | "none";
   /** A palette color or any CSS color for the current item and the action (default: primary). */
   color?: string;
-  /** default: a bar across the bottom; floating: a rounded, translucent bar off the edges. In a ray-app-shell a floating bar floats over the main content, which scrolls under it and ends above it. */
+  /** default: a bar across the bottom; floating: a rounded bar off the edges. Combine with overlay, glass and minimize-on-scroll. */
   variant?: "default" | "floating";
-  /** Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or floating in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content. */
+  /** Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or overlay in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content. */
   hideOnScroll?: boolean;
-  /** Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll. */
+  /** Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll. The bar morphs to the pill and back (no motion with prefers-reduced-motion). */
   minimizeOnScroll?: boolean;
+  /** In a ray-app-shell: floats over the main content, which scrolls under it and ends above it (the shell leaves the bar's height at the end), instead of taking a row. Taps beside the bar reach the content. Pair it with glass to see the content through the bar. */
+  overlay?: boolean;
+  /** The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead. */
+  glass?: boolean;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed?: boolean;
   /** A selector of the element whose scrolling it follows (default: its shell's, else the window). */

@@ -25,7 +25,7 @@ Slots:
 - `navbar`: Side navigation (a ray-sidebar). Wide screens only.
 - `aside`: A panel on the other side (details, an inspector). Wide screens only.
 - `footer`: Under the main content.
-- `bottom`: Phones only: a ray-bottom-nav. A floating one (variant="floating") floats over the main content, which scrolls under it and ends above it.
+- `bottom`: Phones only: a ray-bottom-nav. With overlay it floats over the main content, which scrolls under it and ends above it.
 
 Parts (`::part()`):
 
@@ -68,7 +68,12 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     <option value="tablet">Tablet · 820</option>
     <option value="desktop">Desktop · full</option>
   </ray-segmented-control>
-  <ray-switch id="demo-shell-floating" size="xs" label="Floating nav"></ray-switch>
+</ray-group>
+<ray-group gap="md" class="demo-device-bar" id="demo-shell-nav-options" aria-label="Bottom nav">
+  <ray-switch size="xs" data-option="floating" label="Floating"></ray-switch>
+  <ray-switch size="xs" data-option="overlay" label="Over the content"></ray-switch>
+  <ray-switch size="xs" data-option="glass" label="Glass"></ray-switch>
+  <ray-switch size="xs" data-option="minimize-on-scroll" label="Minimize on scroll" disabled></ray-switch>
 </ray-group>
 <span class="demo-muted" id="demo-shell-mode">phone layout: app bar, content, bottom nav</span>
 <div class="demo-device" id="demo-device" data-size="phone">
@@ -91,17 +96,22 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
-  // The bottom nav: on the bottom edge, or a floating bar over the content (variant="floating").
-  const floating = document.getElementById("demo-shell-floating");
+  // The bottom nav's options: variant="floating", overlay, glass and
+  // minimize-on-scroll (floating only; it takes over from hide-on-scroll).
+  const options = [...document.querySelectorAll("#demo-shell-nav-options ray-switch")];
+  const on = (name) => options.find((o) => o.dataset.option === name).checked;
   const style = () => {
     const nav = frame.contentDocument?.querySelector("ray-bottom-nav");
+    const minimize = options.find((o) => o.dataset.option === "minimize-on-scroll");
+    minimize.disabled = !on("floating");
     if (!nav) return;
-    if (floating.checked) nav.setAttribute("variant", "floating");
+    if (on("floating")) nav.setAttribute("variant", "floating");
     else nav.removeAttribute("variant");
-    // Floating, it shrinks to a pill while scrolling down (as the iOS tab bar); at the edge, it hides.
-    nav.toggleAttribute("minimize-on-scroll", floating.checked);
+    nav.toggleAttribute("overlay", on("overlay"));
+    nav.toggleAttribute("glass", on("glass"));
+    nav.toggleAttribute("minimize-on-scroll", on("floating") && on("minimize-on-scroll"));
   };
-  floating.addEventListener("change", style);
+  for (const o of options) o.addEventListener("change", style);
   frame.addEventListener("load", style);
   frame.addEventListener("load", watch);
   if (frame.contentDocument?.readyState === "complete") watch();
