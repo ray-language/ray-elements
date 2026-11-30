@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-11-30
+
 ### Added
 
 - `ray-bottom-nav indicator="bubble"`: the iOS 26 tab bar's mark, a capsule
