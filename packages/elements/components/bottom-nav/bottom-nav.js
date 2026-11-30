@@ -8,10 +8,12 @@
 // (a prominent "New" in the middle): it fires ray-select, it is not a
 // destination.
 //
-// variant="floating" in a ray-app-shell floats over the content, which
-// scrolls under it (translucent). minimize-on-scroll (floating only) shrinks
-// it to a pill with the current destination while the content scrolls down,
-// instead of hiding it; a tap or scrolling up brings it back.
+// Options, together or apart: variant="floating" (a rounded bar off the
+// edges), overlay (in a ray-app-shell, over the content, which scrolls under
+// it), glass (translucent and blurred, as the iOS Liquid Glass) and
+// minimize-on-scroll (floating only: it shrinks to a pill with the current
+// destination while the content scrolls down; a tap or scrolling up brings
+// it back).
 // hide-on-scroll slides it away while the content scrolls down (the
 // scroller of its ray-app-shell, `scroll-target` or the window); `fixed`
 // pins it to the bottom of the window. Clear of the home indicator
@@ -20,6 +22,7 @@
 import { RayElement, css, define, defineStrings } from "../../core/core.js";
 import { applyColor } from "../../core/styles.js";
 import { scrollerOf, watchScroll } from "../../core/scroll.js";
+import { duration, easing, motionAllowed } from "../../core/motion.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
 const STRINGS = {
@@ -58,19 +61,23 @@ const navStyles = css`
   }
   :host([variant="floating"]) { padding: 0 var(--ray-space-3) max(var(--ray-space-3), env(safe-area-inset-bottom, 0px)); }
   :host([variant="floating"][data-concealed="flow"]) { padding-bottom: 0; }
-  :host([variant="floating"]) nav {
-    padding-bottom: var(--ray-space-1);
-    border: 1px solid var(--ray-border);
-    border-radius: var(--ray-radius-xl);
-    box-shadow: var(--ray-shadow-lg);
-    overflow: visible;
-    /* Translucent: the content shows through when it scrolls under the bar. */
-    background: color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) 80%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
+  :host([variant="floating"]) nav { --_shadow: var(--ray-shadow-lg); padding-bottom: var(--ray-space-1); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-xl); box-shadow: var(--_shadow); overflow: visible; }
+  /* glass: the iOS Liquid Glass. Translucent, blurred and saturated, so what
+     scrolls under it shows through; a light edge on top and a sheen. */
+  :host([glass]) nav {
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--ray-white) 14%, transparent), transparent 60%),
+      color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) 58%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    backdrop-filter: blur(20px) saturate(1.8);
+    border-color: color-mix(in srgb, var(--ray-foreground) 12%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ray-white) 40%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--ray-foreground) 6%, transparent),
+      var(--_shadow, 0 0 #0000);
   }
-  /* Over the content of a ray-app-shell: the gaps around the bar let taps
-     through to the content. */
+  /* overlay, over the content of a ray-app-shell: the gaps around the bar
+     let taps through to the content. */
   :host([data-overlay]) { pointer-events: none; }
   :host([data-overlay]) nav { pointer-events: auto; }
   /* minimize-on-scroll: a pill with the current destination. */
@@ -248,6 +255,8 @@ export class RayBottomNav extends RayElement {
     variant: { type: String, reflect: true, default: "default" },
     hideOnScroll: { type: Boolean, reflect: true, attribute: "hide-on-scroll" },
     minimizeOnScroll: { type: Boolean, reflect: true, attribute: "minimize-on-scroll" },
+    overlay: { type: Boolean, reflect: true },
+    glass: { type: Boolean, reflect: true },
     fixed: { type: Boolean, reflect: true },
     scrollTarget: { type: String, attribute: "scroll-target" },
   };
@@ -257,6 +266,7 @@ export class RayBottomNav extends RayElement {
 
   #stop = null;
   #lock = 0;
+  #morph = null;
 
   constructor() {
     super();
@@ -302,7 +312,7 @@ export class RayBottomNav extends RayElement {
   update(changed) {
     this.$("nav").setAttribute("aria-label", this.label || this.t("bottom-nav.label"));
     this._sync();
-    if (["hideOnScroll", "minimizeOnScroll", "scrollTarget", "fixed", "variant"].some((k) => changed.has(k))) this._watch();
+    if (["hideOnScroll", "minimizeOnScroll", "scrollTarget", "fixed", "variant", "overlay"].some((k) => changed.has(k))) this._watch();
   }
 
   // Marks the current item. Without a value: the link to this page, or
@@ -326,15 +336,34 @@ export class RayBottomNav extends RayElement {
     }
   }
 
-  /** Whether it floats over the content of its ray-app-shell. */
-  get overlay() {
-    return this.variant === "floating" && this.parentElement?.localName === "ray-app-shell";
+  /** Whether it floats over the content of its ray-app-shell (overlay). */
+  #over() {
+    return Boolean(this.overlay) && this.parentElement?.localName === "ray-app-shell";
   }
 
+  // To the pill and back: the bar's width and height morph from what they
+  // were, and the destinations that come back fade in as it opens.
   #minimize(on) {
     if (on === this.hasAttribute("data-minimized")) return;
+    const nav = this.$("nav");
+    const from = nav.getBoundingClientRect();
     this.toggleAttribute("data-minimized", on);
     this._sync();
+    if (!this.isConnected || !motionAllowed(this, "slow")) return;
+    const to = nav.getBoundingClientRect();
+    if (!from.width || !to.width) return;
+    const ms = duration(this, "slow");
+    const ease = easing(this, "standard");
+    this.#morph?.cancel();
+    this.#morph = nav.animate(
+      [{ width: `${from.width}px`, height: `${from.height}px` }, { width: `${to.width}px`, height: `${to.height}px` }],
+      { duration: ms, easing: ease },
+    );
+    if (!on) {
+      for (const item of this.items) {
+        if (!item.active) item.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: ms, easing: "ease-out" });
+      }
+    }
   }
 
   _watch() {
@@ -342,13 +371,13 @@ export class RayBottomNav extends RayElement {
     this.#stop = null;
     this.removeAttribute("data-concealed");
     this.#minimize(false);
-    this.toggleAttribute("data-overlay", this.overlay);
+    this.toggleAttribute("data-overlay", this.#over());
     const minimize = Boolean(this.minimizeOnScroll) && this.variant === "floating";
     if (!this.isConnected || !(this.hideOnScroll || minimize)) return;
     const scroller = scrollerOf(this, this.scrollTarget);
     // Over the content (fixed, the window's, or floating in a shell) it
     // slides away; in the flow it folds, giving its room to the content.
-    const mode = this.fixed || scroller === window || this.overlay ? "over" : "flow";
+    const mode = this.fixed || scroller === window || this.#over() ? "over" : "flow";
     const away = () => (minimize ? this.hasAttribute("data-minimized") : this.hasAttribute("data-concealed"));
     const set = (on) => {
       if (minimize) this.#minimize(on);

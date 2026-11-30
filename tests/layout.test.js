@@ -199,7 +199,7 @@ T.test("bottom-nav: at the end, folding away does not bring it back", async (T) 
   box.remove();
 });
 
-T.test("bottom-nav floating in a shell: over the content, which ends above it; minimize-on-scroll", async (T) => {
+T.test("bottom-nav overlay in a shell: over the content, which ends above it; minimize-on-scroll", async (T) => {
   const box = await mount(shellHtml, "390px");
   const shell = box.firstElementChild;
   const nav = shell.querySelector("ray-bottom-nav");
@@ -208,6 +208,13 @@ T.test("bottom-nav floating in a shell: over the content, which ends above it; m
   nav.variant = "floating";
   await T.settle();
   await new Promise((r) => setTimeout(r, 50));
+  T.eq(shell.hasAttribute("data-bottom-overlay"), false, "floating alone takes its own row");
+  T.eq(getComputedStyle(nav.shadowRoot.querySelector("nav")).backdropFilter || "none", "none", "and is not glass");
+  nav.overlay = true;
+  nav.glass = true;
+  await T.settle();
+  await new Promise((r) => setTimeout(r, 50));
+  T.ok(getComputedStyle(nav.shadowRoot.querySelector("nav")).backdropFilter.includes("blur"), "glass blurs what is under it");
   T.ok(shell.hasAttribute("data-bottom-overlay"), "the shell marks it");
   T.ok(nav.hasAttribute("data-overlay"), "the bar knows it floats");
   const shellRect = rect(shell), main = rect(sc), bar = rect(nav);

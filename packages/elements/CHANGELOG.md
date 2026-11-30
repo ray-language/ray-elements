@@ -7,6 +7,26 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-bottom-nav overlay`: in a `ray-app-shell`, the bar floats over the
+  main content, which scrolls under it and ends above it; with
+  `hide-on-scroll` it slides away instead of folding. Any variant.
+- `ray-bottom-nav glass`: the iOS Liquid Glass look, translucent, blurred
+  and saturated with a light top edge and a sheen, so what scrolls under
+  the bar shows through. Pair it with `overlay` (or `fixed`).
+- `minimize-on-scroll` now morphs: the bar's width and height ease to the
+  pill and back, and the destinations fade in as it opens (no motion with
+  `prefers-reduced-motion`).
+
+### Changed
+
+- **Looks different:** `variant="floating"` is again only a rounded bar off
+  the edges, opaque and in a row of its own, as before 0.28.0. Floating
+  over the content and the translucent look are now their own options,
+  `overlay` and `glass`: for the 0.28.0 look, use
+  `variant="floating" overlay glass`.
+
 ## [0.28.0] - 2026-11-30
 
 ### Added
