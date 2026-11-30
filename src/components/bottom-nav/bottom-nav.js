@@ -77,6 +77,19 @@ const navStyles = css`
       inset 0 -1px 0 color-mix(in srgb, var(--ray-foreground) 6%, transparent),
       var(--_shadow, 0 0 #0000);
   }
+  /* Where WebKit exposes Apple's own material (-apple-visual-effect, private:
+     a WKWebView whose app turns on the system appearance), the real Liquid
+     Glass, refraction included, replaces the approximation above. Elsewhere
+     this rule does not apply. */
+  @supports (-apple-visual-effect: -apple-system-glass-material) {
+    :host([glass]) nav {
+      -apple-visual-effect: -apple-system-glass-material;
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: var(--_shadow, none);
+    }
+  }
   /* overlay, over the content of a ray-app-shell: the gaps around the bar
      let taps through to the content. */
   :host([data-overlay]) { pointer-events: none; }

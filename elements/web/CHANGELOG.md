@@ -16,7 +16,10 @@ change the API.
   and saturated with a light top edge and a sheen, so what scrolls under
   the bar shows through as soft shapes. Pair it with `overlay` (or
   `fixed`); tune it with `--ray-bottom-nav-glass-tint` (24%) and
-  `--ray-bottom-nav-glass-blur` (9px).
+  `--ray-bottom-nav-glass-blur` (9px). Where WebKit exposes Apple's own
+  material (the private `-apple-visual-effect`, in a `WKWebView` whose app
+  turns on the system appearance), the bar uses the real Liquid Glass
+  instead; elsewhere nothing changes.
 - `minimize-on-scroll` now morphs: the bar's width and height ease to the
   pill and back, and the destinations fade in as it opens (no motion with
   `prefers-reduced-motion`).
