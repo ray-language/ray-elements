@@ -12099,7 +12099,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen. Shows what is under the bar: use it with overlay or fixed.",
+              "description": "The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px).",
               "fieldName": "glass"
             },
             {
@@ -12220,7 +12220,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen. Shows what is under the bar: use it with overlay or fixed.",
+              "description": "The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px).",
               "attribute": "glass",
               "reflects": true
             },

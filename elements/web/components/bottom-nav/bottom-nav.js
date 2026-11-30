@@ -63,13 +63,14 @@ const navStyles = css`
   :host([variant="floating"][data-concealed="flow"]) { padding-bottom: 0; }
   :host([variant="floating"]) nav { --_shadow: var(--ray-shadow-lg); padding-bottom: var(--ray-space-1); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-xl); box-shadow: var(--_shadow); overflow: visible; }
   /* glass: the iOS Liquid Glass. Translucent, blurred and saturated, so what
-     scrolls under it shows through; a light edge on top and a sheen. */
+     scrolls under it shows through as soft shapes; a light edge on top and a
+     sheen. --ray-bottom-nav-glass-tint (24%) and -blur (9px) tune it. */
   :host([glass]) nav {
     background:
       linear-gradient(to bottom, color-mix(in srgb, var(--ray-white) 14%, transparent), transparent 60%),
-      color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) 58%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    backdrop-filter: blur(20px) saturate(1.8);
+      color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) var(--ray-bottom-nav-glass-tint, 24%), transparent);
+    -webkit-backdrop-filter: blur(var(--ray-bottom-nav-glass-blur, 9px)) saturate(1.8);
+    backdrop-filter: blur(var(--ray-bottom-nav-glass-blur, 9px)) saturate(1.8);
     border-color: color-mix(in srgb, var(--ray-foreground) 12%, transparent);
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, var(--ray-white) 40%, transparent),

@@ -14,7 +14,9 @@ change the API.
   `hide-on-scroll` it slides away instead of folding. Any variant.
 - `ray-bottom-nav glass`: the iOS Liquid Glass look, translucent, blurred
   and saturated with a light top edge and a sheen, so what scrolls under
-  the bar shows through. Pair it with `overlay` (or `fixed`).
+  the bar shows through as soft shapes. Pair it with `overlay` (or
+  `fixed`); tune it with `--ray-bottom-nav-glass-tint` (24%) and
+  `--ray-bottom-nav-glass-blur` (9px).
 - `minimize-on-scroll` now morphs: the bar's width and height ease to the
   pill and back, and the destinations fade in as it opens (no motion with
   `prefers-reduced-motion`).
