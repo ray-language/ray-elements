@@ -1569,10 +1569,12 @@ export declare class RayBottomNav extends RayElement {
   indicator: "pill" | "line" | "none";
   /** A palette color or any CSS color for the current item and the action (default: primary). */
   color: string | undefined;
-  /** default: a bar across the bottom; floating: a rounded bar off the edges. */
+  /** default: a bar across the bottom; floating: a rounded, translucent bar off the edges. In a ray-app-shell a floating bar floats over the main content, which scrolls under it and ends above it. */
   variant: "default" | "floating";
-  /** Slides away while the content scrolls down, back on the way up. */
+  /** Slides away while the content scrolls down, back on the way up. Over the content (fixed, the window's scroll, or floating in a ray-app-shell) it slides down; in the flow it folds and gives its room to the content. */
   hideOnScroll: boolean | undefined;
+  /** Floating only: while the content scrolls down it shrinks to a pill with the current destination (no labels) instead of hiding; a tap on the pill or scrolling up brings the whole bar back. Takes precedence over hide-on-scroll. */
+  minimizeOnScroll: boolean | undefined;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed: boolean | undefined;
   /** A selector of the element whose scrolling it follows (default: its shell's, else the window). */

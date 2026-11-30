@@ -199,6 +199,49 @@ T.test("bottom-nav: at the end, folding away does not bring it back", async (T) 
   box.remove();
 });
 
+T.test("bottom-nav floating in a shell: over the content, which ends above it; minimize-on-scroll", async (T) => {
+  const box = await mount(shellHtml, "390px");
+  const shell = box.firstElementChild;
+  const nav = shell.querySelector("ray-bottom-nav");
+  const sc = shell.scroller;
+  nav.removeAttribute("hide-on-scroll");
+  nav.variant = "floating";
+  await T.settle();
+  await new Promise((r) => setTimeout(r, 50));
+  T.ok(shell.hasAttribute("data-bottom-overlay"), "the shell marks it");
+  T.ok(nav.hasAttribute("data-overlay"), "the bar knows it floats");
+  const shellRect = rect(shell), main = rect(sc), bar = rect(nav);
+  T.ok(Math.abs(main.bottom - shellRect.bottom) <= 1, `the content runs under the bar (${main.bottom} vs ${shellRect.bottom})`);
+  T.ok(bar.top < main.bottom, "the bar is over the content");
+  const pad = parseFloat(getComputedStyle(sc).paddingBottom);
+  T.ok(Math.abs(pad - bar.height) <= 1, `the content ends above it (${pad} ~ ${bar.height})`);
+  T.eq(getComputedStyle(nav).pointerEvents, "none", "taps beside the bar reach the content");
+  // minimize-on-scroll: a pill with the current destination going down.
+  nav.minimizeOnScroll = true;
+  await T.settle();
+  await scrollTo(sc, 400);
+  T.ok(nav.hasAttribute("data-minimized"), "minimized going down");
+  T.eq(nav.hasAttribute("data-concealed"), false, "not hidden");
+  const shown = nav.items.filter((i) => getComputedStyle(i).display !== "none");
+  T.eq(shown.map((i) => i.value).join(), "a", "only the current destination");
+  T.eq(shown[0].getAttribute("data-labels"), "never", "no label");
+  T.ok(Math.abs(parseFloat(getComputedStyle(sc).paddingBottom) - pad) <= 1, "the content keeps the room of the whole bar");
+  nav.items[0].shadowRoot.querySelector(".item").click();
+  await T.settle();
+  T.eq(nav.hasAttribute("data-minimized"), false, "a tap brings the whole bar back");
+  T.eq(nav.items[0].getAttribute("data-labels"), "always");
+  // hide-on-scroll: over the content it slides away, the content keeps its size.
+  nav.minimizeOnScroll = false;
+  nav.hideOnScroll = true;
+  await T.settle();
+  const height = sc.clientHeight;
+  await new Promise((r) => setTimeout(r, 450));
+  await scrollTo(sc, 900);
+  T.eq(nav.getAttribute("data-concealed"), "over", "slides away, does not fold");
+  T.eq(sc.clientHeight, height, "the content keeps its size");
+  box.remove();
+});
+
 T.test("app-bar: title, subtitle, slots", async (T) => {
   const box = await mount(`<ray-app-bar label="Inbox" description="3 unread"><button slot="start">‹</button><button slot="end">⋯</button></ray-app-bar>`, "390px");
   const bar = box.firstElementChild;

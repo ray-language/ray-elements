@@ -4,8 +4,8 @@ import "@raylang/elements/bottom-nav";
 import { createComponent } from "../create.js";
 
 export const RayBottomNav = /*#__PURE__*/ createComponent("RayBottomNav", "ray-bottom-nav", {
-  properties: ["value", "label", "labels", "indicator", "color", "variant", "hideOnScroll", "fixed", "scrollTarget"],
-  booleans: ["hideOnScroll", "fixed"],
+  properties: ["value", "label", "labels", "indicator", "color", "variant", "hideOnScroll", "minimizeOnScroll", "fixed", "scrollTarget"],
+  booleans: ["hideOnScroll", "minimizeOnScroll", "fixed"],
   model: { prop: "value", events: ["change"] },
 });
 export const RayBottomNavItem = /*#__PURE__*/ createComponent("RayBottomNavItem", "ray-bottom-nav-item", {

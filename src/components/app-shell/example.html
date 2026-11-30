@@ -28,13 +28,15 @@
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
-  // The bottom nav: on the bottom edge, or a floating bar (variant="floating"); both hide while scrolling down.
+  // The bottom nav: on the bottom edge, or a floating bar over the content (variant="floating").
   const floating = document.getElementById("demo-shell-floating");
   const style = () => {
     const nav = frame.contentDocument?.querySelector("ray-bottom-nav");
     if (!nav) return;
     if (floating.checked) nav.setAttribute("variant", "floating");
     else nav.removeAttribute("variant");
+    // Floating, it shrinks to a pill while scrolling down (as the iOS tab bar); at the edge, it hides.
+    nav.toggleAttribute("minimize-on-scroll", floating.checked);
   };
   floating.addEventListener("change", style);
   frame.addEventListener("load", style);

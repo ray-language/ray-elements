@@ -28,13 +28,15 @@
     shell.addEventListener(<span class="tk-string">&quot;ray-breakpoint&quot;</span>, mode);
     frame.contentWindow.customElements.whenDefined(<span class="tk-string">&quot;ray-app-shell&quot;</span>).then(mode);
   };
-  <span class="tk-comment">// The bottom nav: on the bottom edge, or a floating bar (variant=&quot;floating&quot;); both hide while scrolling down.</span>
+  <span class="tk-comment">// The bottom nav: on the bottom edge, or a floating bar over the content (variant=&quot;floating&quot;).</span>
   <span class="tk-keyword">const</span> floating = document.getElementById(<span class="tk-string">&quot;demo-shell-floating&quot;</span>);
   <span class="tk-keyword">const</span> style = () =&gt; {
     <span class="tk-keyword">const</span> nav = frame.contentDocument?.querySelector(<span class="tk-string">&quot;ray-bottom-nav&quot;</span>);
     <span class="tk-keyword">if</span> (!nav) <span class="tk-keyword">return</span>;
     <span class="tk-keyword">if</span> (floating.checked) nav.setAttribute(<span class="tk-string">&quot;variant&quot;</span>, <span class="tk-string">&quot;floating&quot;</span>);
     <span class="tk-keyword">else</span> nav.removeAttribute(<span class="tk-string">&quot;variant&quot;</span>);
+    <span class="tk-comment">// Floating, it shrinks to a pill while scrolling down (as the iOS tab bar); at the edge, it hides.</span>
+    nav.toggleAttribute(<span class="tk-string">&quot;minimize-on-scroll&quot;</span>, floating.checked);
   };
   floating.addEventListener(<span class="tk-string">&quot;change&quot;</span>, style);
   frame.addEventListener(<span class="tk-string">&quot;load&quot;</span>, style);

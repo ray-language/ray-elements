@@ -25,7 +25,7 @@ Slots:
 - `navbar`: Side navigation (a ray-sidebar). Wide screens only.
 - `aside`: A panel on the other side (details, an inspector). Wide screens only.
 - `footer`: Under the main content.
-- `bottom`: Phones only: a ray-bottom-nav.
+- `bottom`: Phones only: a ray-bottom-nav. A floating one (variant="floating") floats over the main content, which scrolls under it and ends above it.
 
 Parts (`::part()`):
 
@@ -91,13 +91,15 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
-  // The bottom nav: on the bottom edge, or a floating bar (variant="floating"); both hide while scrolling down.
+  // The bottom nav: on the bottom edge, or a floating bar over the content (variant="floating").
   const floating = document.getElementById("demo-shell-floating");
   const style = () => {
     const nav = frame.contentDocument?.querySelector("ray-bottom-nav");
     if (!nav) return;
     if (floating.checked) nav.setAttribute("variant", "floating");
     else nav.removeAttribute("variant");
+    // Floating, it shrinks to a pill while scrolling down (as the iOS tab bar); at the edge, it hides.
+    nav.toggleAttribute("minimize-on-scroll", floating.checked);
   };
   floating.addEventListener("change", style);
   frame.addEventListener("load", style);
