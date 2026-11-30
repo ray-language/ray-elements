@@ -164,28 +164,32 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
 </div>
 
 <div class="demo-caption">Try the options</div>
-<ray-stack gap="3" class="demo-device-bar" id="demo-bn-options">
-  <ray-group gap="md">
-    <ray-segmented-control size="xs" data-attr="indicator" value="bubble" aria-label="indicator">
-      <option value="pill">pill</option>
-      <option value="line">line</option>
-      <option value="bubble">bubble</option>
-      <option value="none">none</option>
-    </ray-segmented-control>
-    <ray-segmented-control size="xs" data-attr="labels" value="always" aria-label="labels">
-      <option value="always">always</option>
-      <option value="active">active</option>
-      <option value="never">never</option>
-    </ray-segmented-control>
+<div class="demo-options demo-device-bar" id="demo-bn-options">
+  <span class="demo-options-label" id="demo-bn-opt-indicator">Current item<small>indicator</small></span>
+  <ray-segmented-control size="xs" data-attr="indicator" value="bubble" aria-labelledby="demo-bn-opt-indicator">
+    <option value="pill">Pill</option>
+    <option value="line">Line</option>
+    <option value="bubble">Bubble</option>
+    <option value="none">None</option>
+  </ray-segmented-control>
+  <span class="demo-options-label" id="demo-bn-opt-labels">Labels shown<small>labels</small></span>
+  <ray-segmented-control size="xs" data-attr="labels" value="always" aria-labelledby="demo-bn-opt-labels">
+    <option value="always">All</option>
+    <option value="active">Current only</option>
+    <option value="never">None</option>
+  </ray-segmented-control>
+  <span class="demo-options-label" id="demo-bn-opt-look">Bar<small>variant · overlay · glass</small></span>
+  <ray-group gap="md" role="group" aria-labelledby="demo-bn-opt-look">
+    <ray-switch size="xs" data-attr="variant" label="Floating capsule" checked></ray-switch>
+    <ray-switch size="xs" data-attr="overlay" label="Over the content" checked></ray-switch>
+    <ray-switch size="xs" data-attr="glass" label="Glass" checked></ray-switch>
   </ray-group>
-  <ray-group gap="md">
-    <ray-switch size="xs" data-attr="variant" label="floating" checked></ray-switch>
-    <ray-switch size="xs" data-attr="overlay" label="overlay" checked></ray-switch>
-    <ray-switch size="xs" data-attr="glass" label="glass" checked></ray-switch>
-    <ray-switch size="xs" data-attr="hide-on-scroll" label="hide-on-scroll"></ray-switch>
-    <ray-switch size="xs" data-attr="minimize-on-scroll" label="minimize-on-scroll"></ray-switch>
+  <span class="demo-options-label" id="demo-bn-opt-scroll">Scrolling down<small>hide- · minimize-on-scroll</small></span>
+  <ray-group gap="md" role="group" aria-labelledby="demo-bn-opt-scroll">
+    <ray-switch size="xs" data-attr="hide-on-scroll" label="Hides"></ray-switch>
+    <ray-switch size="xs" data-attr="minimize-on-scroll" label="Shrinks to a pill (floating only)"></ray-switch>
   </ray-group>
-</ray-stack>
+</div>
 <div class="demo-phones">
   <figure class="demo-phone-fig">
     <div class="demo-phone">
