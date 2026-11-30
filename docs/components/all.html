@@ -5558,6 +5558,7 @@ setHighlighter((code, lang) => codeToHtml(code, { lang, theme }));
   <ray-switch size="xs" data-option="floating" label="Floating"></ray-switch>
   <ray-switch size="xs" data-option="overlay" label="Over the content"></ray-switch>
   <ray-switch size="xs" data-option="glass" label="Glass"></ray-switch>
+  <ray-switch size="xs" data-option="hide-on-scroll" label="Hide on scroll" checked></ray-switch>
   <ray-switch size="xs" data-option="minimize-on-scroll" label="Minimize on scroll" disabled></ray-switch>
 </ray-group>
 <span class="demo-muted" id="demo-shell-mode">phone layout: app bar, content, bottom nav</span>
@@ -5581,8 +5582,9 @@ setHighlighter((code, lang) => codeToHtml(code, { lang, theme }));
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
-  // The bottom nav's options: variant="floating", overlay, glass and
-  // minimize-on-scroll (floating only; it takes over from hide-on-scroll).
+  // The bottom nav's options: variant="floating", overlay, glass,
+  // hide-on-scroll and minimize-on-scroll (floating only; it takes over
+  // from hide-on-scroll).
   const options = [...document.querySelectorAll("#demo-shell-nav-options ray-switch")];
   const on = (name) => options.find((o) => o.dataset.option === name).checked;
   const style = () => {
@@ -5594,6 +5596,7 @@ setHighlighter((code, lang) => codeToHtml(code, { lang, theme }));
     else nav.removeAttribute("variant");
     nav.toggleAttribute("overlay", on("overlay"));
     nav.toggleAttribute("glass", on("glass"));
+    nav.toggleAttribute("hide-on-scroll", on("hide-on-scroll"));
     nav.toggleAttribute("minimize-on-scroll", on("floating") && on("minimize-on-scroll"));
   };
   for (const o of options) o.addEventListener("change", style);
