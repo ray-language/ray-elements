@@ -16,6 +16,9 @@ change the API.
   close buttons, table sort headers and the pill tabs take it; the default
   `ray-tabs` and `ray-accordion` hovers take it in dark instead of
   `--ray-muted`. The light theme does not change.
+- `ray-doc-tab` in dark: the open tab is `--ray-muted` with a lighter
+  border and a hovered one half of that muted, so a hovered tab no longer
+  outshines the open one (as Ray Request had it in its own CSS).
 - `ray-accordion` in dark: an open item (contained, filled) and the cards
   of separated are 35 % of muted instead of muted, the border's own gray,
   which made a light slab that swallowed the border; the hover is a step
