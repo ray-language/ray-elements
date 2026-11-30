@@ -85,7 +85,8 @@ const styles = css`
     transform: translateY(-50%);
     transition: opacity var(--ray-duration-fast) var(--ray-easing-standard), background var(--ray-duration-fast) var(--ray-easing-standard);
   }
-  .control:hover:not(:disabled) { background: var(--ray-accent); }
+  /* Over the slide: the accent (a veil in dark) layered on its own surface. */
+  .control:hover:not(:disabled) { background: linear-gradient(var(--ray-accent), var(--ray-accent)), var(--ray-popover); }
   .control:disabled { opacity: 0; pointer-events: none; }
   .control svg { width: 1rem; height: 1rem; }
   .prev { inset-inline-start: var(--ray-space-2); }

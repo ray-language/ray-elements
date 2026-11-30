@@ -4261,7 +4261,7 @@ semantic:
 - `--ray-muted`: #f8f9fa / #2e2e2e
 - `--ray-sidebar`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
 - `--ray-muted-foreground`: color-mix(in srgb, #495057 50%, #868e96) / color-mix(in srgb, #b8b8b8 75%, #828282)
-- `--ray-accent`: #f1f3f5 / #2e2e2e
+- `--ray-accent`: #f1f3f5 / color-mix(in srgb, #ffffff 6%, transparent)
 - `--ray-accent-foreground`: #212529 / #f1f3f5
 - `--ray-destructive`: #c92a2a
 - `--ray-destructive-hover`: color-mix(in srgb, #c92a2a 85%, #000000)

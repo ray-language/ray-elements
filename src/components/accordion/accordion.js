@@ -111,7 +111,7 @@ const itemStyles = css`
     cursor: pointer;
   }
   .control:hover:not(:disabled) { background: var(--ray-accent); }
-  :host([data-variant="default"]) .control:hover:not(:disabled) { background: var(--ray-muted); }
+  :host([data-variant="default"]) .control:hover:not(:disabled) { background: light-dark(var(--ray-muted), var(--ray-accent)); }
   .control:disabled { color: var(--ray-muted-foreground); cursor: not-allowed; }
   .label { display: grid; flex: 1; gap: 0.125rem; min-width: 0; }
   .description { font-size: var(--ray-font-size-sm); font-weight: var(--ray-font-weight-normal, 400); color: var(--ray-muted-foreground); }

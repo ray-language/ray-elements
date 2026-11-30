@@ -388,9 +388,14 @@ dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"
 light = "color-mix(in srgb, {gray.7} 50%, {gray.6})"
 dark = "color-mix(in srgb, {dark.1} 75%, {dark.2})"
 
+# The hover and focus surface (menu items, nav links, tabs, close buttons):
+# a quiet step from whatever it sits on. Dark is a veil of white, not a
+# solid gray: dark.6 was the border's own color (1.36:1 on the page, as loud
+# as a border), while the veil gives about 1.15:1 on the page and on a card,
+# the step light has (1.11:1).
 [semantic.accent]
 light = "{gray.1}"
-dark = "{dark.6}"
+dark = "{white / 6%}"
 [semantic.accent-foreground]
 light = "{gray.9}"
 dark = "{gray.1}"

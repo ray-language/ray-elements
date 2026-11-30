@@ -190,7 +190,7 @@ const tabStyles = css`
 
   /* default: underline */
   :host([data-variant="default"]) { border-bottom: 2px solid transparent; }
-  :host([data-variant="default"]:hover:not([data-active])) { border-bottom-color: var(--ray-border); background: var(--ray-muted); }
+  :host([data-variant="default"]:hover:not([data-active])) { border-bottom-color: var(--ray-border); background: light-dark(var(--ray-muted), var(--ray-accent)); }
   :host([data-variant="default"][data-active]) { border-bottom-color: var(--_filled, var(--ray-primary)); }
   :host([data-variant="default"][data-vertical]) { margin: 0; margin-inline-end: -2px; justify-content: flex-start; border-bottom: 0; border-inline-end: 2px solid transparent; }
   :host([data-variant="default"][data-vertical][data-active]) { border-inline-end-color: var(--_filled, var(--ray-primary)); }
