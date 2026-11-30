@@ -265,6 +265,7 @@ pre.code code, .prose pre code { font-size: inherit; }
 .tag, .note { margin: var(--ray-space-4) 0 var(--ray-space-2); font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); }
 .example {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the column never grows past the box (a wide demo would scroll it sideways) */
   gap: var(--ray-space-4);
   padding: var(--ray-space-6);
   overflow-x: auto;
