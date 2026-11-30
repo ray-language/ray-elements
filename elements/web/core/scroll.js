@@ -34,14 +34,34 @@ export function scrollerOf(el, target) {
  * @param {(state: { y: number, direction: "up" | "down" }) => void} cb
  */
 export function watchScroll(scroller, cb, { tolerance = 8 } = {}) {
-  const top = () => (scroller === window ? window.scrollY : /** @type {Element} */ (scroller).scrollTop);
+  const win = scroller === window;
+  const top = () => (win ? window.scrollY : /** @type {Element} */ (scroller).scrollTop);
+  const size = () => (win
+    ? `${document.documentElement.scrollHeight}x${window.innerHeight}`
+    : `${/** @type {Element} */ (scroller).scrollHeight}x${/** @type {Element} */ (scroller).clientHeight}`);
+  const max = () => (win
+    ? document.documentElement.scrollHeight - window.innerHeight
+    : /** @type {Element} */ (scroller).scrollHeight - /** @type {Element} */ (scroller).clientHeight);
   let last = top();
+  let lastSize = size();
   let direction = "up";
   let frame = 0;
   const run = () => {
     frame = 0;
-    const y = Math.max(0, top());
-    if (Math.abs(y - last) >= tolerance) {
+    // Within the scrollable range: the rubber band past either end (iOS)
+    // is no change of direction.
+    const end = Math.max(0, max());
+    const y = Math.min(Math.max(0, top()), end);
+    const now = size();
+    const resized = now !== lastSize;
+    lastSize = now;
+    if (resized && y < last && y >= end - 1) {
+      // The scroller or its content changed size (a bar folding away grows
+      // the scroller) and the browser moved the content back to keep the
+      // end in range: the layout moved it, not the user. Start over from
+      // here, same direction.
+      last = y;
+    } else if (Math.abs(y - last) >= tolerance) {
       direction = y > last ? "down" : "up";
       last = y;
     }

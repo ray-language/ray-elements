@@ -49,6 +49,8 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/components/icon-button/icon-button.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/segmented-control/segmented-control.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/select/select.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/switch/switch.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/bottom-nav/bottom-nav.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/icon/icon.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/app-shell/app-shell.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/group/group.js" fetchpriority="low">
@@ -61,13 +63,15 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/core/position.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/dismiss.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/motion.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/checkbox/checkbox.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/core/scroll.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/host.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/stack/stack.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/icons.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/strings.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/color.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/taper.js" fetchpriority="low">
-<script type="module" blocking="render">import "../../src/components/icon-button/icon-button.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/icon/icon.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/group/group.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
+<script type="module" blocking="render">import "../../src/components/icon-button/icon-button.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/switch/switch.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/icon/icon.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/group/group.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
 <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"href_matches": "*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
@@ -325,8 +329,9 @@ if (location.protocol === "file:") window.__rayServeHint();
     <option value="tablet">Tablet · 820</option>
     <option value="desktop">Desktop · full</option>
   </ray-segmented-control>
-  <span class="demo-muted" id="demo-shell-mode">phone layout: app bar, content, bottom nav</span>
+  <ray-switch id="demo-shell-floating" size="xs" label="Floating nav"></ray-switch>
 </ray-group>
+<span class="demo-muted" id="demo-shell-mode">phone layout: app bar, content, bottom nav</span>
 <div class="demo-device" id="demo-device" data-size="phone">
   <iframe id="demo-shell-frame" src="../../src/components/app-shell/demo.html" title="ray-app-shell demo: an app in a device"></iframe>
 </div>
@@ -347,6 +352,16 @@ if (location.protocol === "file:") window.__rayServeHint();
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
+  // The bottom nav: on the bottom edge, or a floating bar (variant="floating"); both hide while scrolling down.
+  const floating = document.getElementById("demo-shell-floating");
+  const style = () => {
+    const nav = frame.contentDocument?.querySelector("ray-bottom-nav");
+    if (!nav) return;
+    if (floating.checked) nav.setAttribute("variant", "floating");
+    else nav.removeAttribute("variant");
+  };
+  floating.addEventListener("change", style);
+  frame.addEventListener("load", style);
   frame.addEventListener("load", watch);
   if (frame.contentDocument?.readyState === "complete") watch();
 </script>

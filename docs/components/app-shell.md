@@ -68,8 +68,9 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     <option value="tablet">Tablet · 820</option>
     <option value="desktop">Desktop · full</option>
   </ray-segmented-control>
-  <span class="demo-muted" id="demo-shell-mode">phone layout: app bar, content, bottom nav</span>
+  <ray-switch id="demo-shell-floating" size="xs" label="Floating nav"></ray-switch>
 </ray-group>
+<span class="demo-muted" id="demo-shell-mode">phone layout: app bar, content, bottom nav</span>
 <div class="demo-device" id="demo-device" data-size="phone">
   <iframe id="demo-shell-frame" src="../src/components/app-shell/demo.html" title="ray-app-shell demo: an app in a device"></iframe>
 </div>
@@ -90,6 +91,16 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     shell.addEventListener("ray-breakpoint", mode);
     frame.contentWindow.customElements.whenDefined("ray-app-shell").then(mode);
   };
+  // The bottom nav: on the bottom edge, or a floating bar (variant="floating"); both hide while scrolling down.
+  const floating = document.getElementById("demo-shell-floating");
+  const style = () => {
+    const nav = frame.contentDocument?.querySelector("ray-bottom-nav");
+    if (!nav) return;
+    if (floating.checked) nav.setAttribute("variant", "floating");
+    else nav.removeAttribute("variant");
+  };
+  floating.addEventListener("change", style);
+  frame.addEventListener("load", style);
   frame.addEventListener("load", watch);
   if (frame.contentDocument?.readyState === "complete") watch();
 </script>

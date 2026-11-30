@@ -174,6 +174,31 @@ T.test("app-bar and bottom-nav: hide while scrolling down, back going up", async
   box.remove();
 });
 
+T.test("bottom-nav: at the end, folding away does not bring it back", async (T) => {
+  const box = await mount(shellHtml, "390px");
+  const shell = box.firstElementChild;
+  const nav = shell.querySelector("ray-bottom-nav");
+  const sc = shell.scroller;
+  await T.settle();
+  // Straight to the end, with the bars still shown.
+  await scrollTo(sc, sc.scrollHeight - sc.clientHeight);
+  T.eq(nav.getAttribute("data-concealed"), "flow", "away going down");
+  // Folded away, it grows the scroller: at the end the browser moves the
+  // content back, a scroll up that the user did not make.
+  const before = sc.scrollTop;
+  await new Promise((r) => setTimeout(r, 450));
+  sc.dispatchEvent(new Event("scroll"));
+  await T.settle();
+  T.ok(sc.scrollTop <= before, `the browser kept the end in range (${before} -> ${sc.scrollTop})`);
+  T.eq(nav.getAttribute("data-concealed"), "flow", "still away at the end");
+  // Any later scroll event at the end (the bounce settling on iOS) keeps it away.
+  await scrollTo(sc, sc.scrollTop);
+  T.eq(nav.getAttribute("data-concealed"), "flow", "a scroll event in place keeps it away");
+  await scrollTo(sc, sc.scrollTop - 200);
+  T.eq(nav.hasAttribute("data-concealed"), false, "a real scroll up brings it back");
+  box.remove();
+});
+
 T.test("app-bar: title, subtitle, slots", async (T) => {
   const box = await mount(`<ray-app-bar label="Inbox" description="3 unread"><button slot="start">‹</button><button slot="end">⋯</button></ray-app-bar>`, "390px");
   const bar = box.firstElementChild;

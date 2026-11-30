@@ -5,8 +5,9 @@
     <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;tablet&quot;</span><span class="tk-punctuation">&gt;</span>Tablet · 820<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
     <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;desktop&quot;</span><span class="tk-punctuation">&gt;</span>Desktop · full<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-segmented-control</span><span class="tk-punctuation">&gt;</span>
-  <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-mode&quot;</span><span class="tk-punctuation">&gt;</span>phone layout: app bar, content, bottom nav<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-switch</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-floating&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Floating nav&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-switch</span><span class="tk-punctuation">&gt;</span>
 <span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-group</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-mode&quot;</span><span class="tk-punctuation">&gt;</span>phone layout: app bar, content, bottom nav<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
 <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-device&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-device&quot;</span> <span class="tk-attr">data-size</span>=<span class="tk-string">&quot;phone&quot;</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">iframe</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-frame&quot;</span> <span class="tk-attr">src</span>=<span class="tk-string">&quot;../src/components/app-shell/demo.html&quot;</span> <span class="tk-attr">title</span>=<span class="tk-string">&quot;ray-app-shell demo: an app in a device&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">iframe</span><span class="tk-punctuation">&gt;</span>
 <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
@@ -27,10 +28,20 @@
     shell.addEventListener(<span class="tk-string">&quot;ray-breakpoint&quot;</span>, mode);
     frame.contentWindow.customElements.whenDefined(<span class="tk-string">&quot;ray-app-shell&quot;</span>).then(mode);
   };
+  <span class="tk-comment">// The bottom nav: on the bottom edge, or a floating bar (variant=&quot;floating&quot;); both hide while scrolling down.</span>
+  <span class="tk-keyword">const</span> floating = document.getElementById(<span class="tk-string">&quot;demo-shell-floating&quot;</span>);
+  <span class="tk-keyword">const</span> style = () =&gt; {
+    <span class="tk-keyword">const</span> nav = frame.contentDocument?.querySelector(<span class="tk-string">&quot;ray-bottom-nav&quot;</span>);
+    <span class="tk-keyword">if</span> (!nav) <span class="tk-keyword">return</span>;
+    <span class="tk-keyword">if</span> (floating.checked) nav.setAttribute(<span class="tk-string">&quot;variant&quot;</span>, <span class="tk-string">&quot;floating&quot;</span>);
+    <span class="tk-keyword">else</span> nav.removeAttribute(<span class="tk-string">&quot;variant&quot;</span>);
+  };
+  floating.addEventListener(<span class="tk-string">&quot;change&quot;</span>, style);
+  frame.addEventListener(<span class="tk-string">&quot;load&quot;</span>, style);
   frame.addEventListener(<span class="tk-string">&quot;load&quot;</span>, watch);
   <span class="tk-keyword">if</span> (frame.contentDocument?.readyState === <span class="tk-string">&quot;complete&quot;</span>) watch();
 <span class="tk-punctuation">&lt;/</span><span class="tk-tag">script</span><span class="tk-punctuation">&gt;</span></code></pre>
-<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> { RayGroup, RaySegmentedControl } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
+<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> { RayGroup, RaySegmentedControl, RaySwitch } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
 
 <span class="tk-comment">// The live example's &lt;script&gt;/&lt;style&gt; is left out: pass data as props</span>
 <span class="tk-comment">// and listen with the on* handlers (onInput, onChange…).</span>
@@ -44,8 +55,9 @@
           &lt;option value=<span class="tk-string">&quot;tablet&quot;</span>&gt;Tablet · <span class="tk-number">820</span>&lt;/option&gt;
           &lt;option value=<span class="tk-string">&quot;desktop&quot;</span>&gt;Desktop · full&lt;/option&gt;
         &lt;/RaySegmentedControl&gt;
-        &lt;span className=<span class="tk-string">&quot;demo-muted&quot;</span> id=<span class="tk-string">&quot;demo-shell-mode&quot;</span>&gt;phone layout: app bar, content, bottom nav&lt;/span&gt;
+        &lt;RaySwitch id=<span class="tk-string">&quot;demo-shell-floating&quot;</span> size=<span class="tk-string">&quot;xs&quot;</span> label=<span class="tk-string">&quot;Floating nav&quot;</span> /&gt;
       &lt;/RayGroup&gt;
+      &lt;span className=<span class="tk-string">&quot;demo-muted&quot;</span> id=<span class="tk-string">&quot;demo-shell-mode&quot;</span>&gt;phone layout: app bar, content, bottom nav&lt;/span&gt;
       &lt;div className=<span class="tk-string">&quot;demo-device&quot;</span> id=<span class="tk-string">&quot;demo-device&quot;</span> data-size=<span class="tk-string">&quot;phone&quot;</span>&gt;
         &lt;iframe id=<span class="tk-string">&quot;demo-shell-frame&quot;</span> src=<span class="tk-string">&quot;../src/components/app-shell/demo.html&quot;</span> title=<span class="tk-string">&quot;ray-app-shell demo: an app in a device&quot;</span> /&gt;
       &lt;/div&gt;
@@ -63,8 +75,9 @@
       <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;tablet&quot;</span><span class="tk-punctuation">&gt;</span>Tablet · 820<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
       <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;desktop&quot;</span><span class="tk-punctuation">&gt;</span>Desktop · full<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
     <span class="tk-punctuation">&lt;/</span><span class="tk-tag">RaySegmentedControl</span><span class="tk-punctuation">&gt;</span>
-    <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-mode&quot;</span><span class="tk-punctuation">&gt;</span>phone layout: app bar, content, bottom nav<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RaySwitch</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-floating&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Floating nav&quot;</span> /<span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayGroup</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-mode&quot;</span><span class="tk-punctuation">&gt;</span>phone layout: app bar, content, bottom nav<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-device&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-device&quot;</span> <span class="tk-attr">data-size</span>=<span class="tk-string">&quot;phone&quot;</span><span class="tk-punctuation">&gt;</span>
     <span class="tk-punctuation">&lt;</span><span class="tk-tag">iframe</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-shell-frame&quot;</span> <span class="tk-attr">src</span>=<span class="tk-string">&quot;../src/components/app-shell/demo.html&quot;</span> <span class="tk-attr">title</span>=<span class="tk-string">&quot;ray-app-shell demo: an app in a device&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">iframe</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
