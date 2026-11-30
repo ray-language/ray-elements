@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.27.5] - 2026-11-30
+
 ### Fixed
 
 - `ray-bottom-nav hide-on-scroll` (and `ray-app-bar scroll-behavior="hide"`)
