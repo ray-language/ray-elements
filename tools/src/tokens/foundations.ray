@@ -37,6 +37,13 @@ pub fn render(m: Model) -> Result<Page, string> {
     );
     body.push(
         section(
+            "Surfaces",
+            "Pick a background by its role, not by how gray it looks: each role keeps its step in both schemes, on the page, a card or a dialog.",
+            surfaces(p)
+        )
+    );
+    body.push(
+        section(
             "Chart palette",
             "Series colors in order, checked in both schemes: 3:1 against the background, apart from each other, and consecutive ones apart with color blindness. SVG uses the variables directly; canvas libraries get them from <code>chartTheme()</code>.",
             chart(m)?
@@ -140,6 +147,38 @@ fn variants(m: Model) -> string {
   <div class="pill" style="color: var(${v}-light-color)">Subtle</div>
 </div>`);
     }
+    join(out, "\n")
+}
+
+// The surface roles: a live sample (a card with its head, a filled field, a
+// nested panel, a chip and a hover) and the rule as a table.
+fn surfaces(p: string) -> string {
+    let rows: [[string]] = [
+        ["background", "The page.", "A panel inside a card (use inset)."],
+        ["card", "Cards, dialogs, drawers, popovers; an example's stage.", "The page itself."],
+        ["subtle", "A quiet step for a large area: a card's head, a band, a panel's footer, an app's frame (header, status bar, doc tab bar). sidebar is the same value, for ray-sidebar.", "Small marks: they vanish on it."],
+        ["inset", "A panel set into a card or a dialog: a settings list, a checkout's steps, a terminal under an editor. Darker than the card in dark, so it reads as nested.", "The page (it is barely a step from it)."],
+        ["field", "A filled field: a search box, a filled input, a segmented track; also stripes and a canvas behind an image. A veil, one step above whatever it sits on.", "Text that must stand out on it."],
+        ["muted", "Small fills that must stand out: tracks, chips, kbd, inline code, disabled marks.", "Large areas: in dark it is the border's gray and swallows the borders."],
+        ["accent", "Hover and focus of rows, menu items, tabs, close buttons.", "A resting surface."],
+        ["raised", "Lighter than its track: the active segment, a chip in a filled field; the tooltip in dark.", "A card (use card)."]
+    ];
+    let out: [string] = [
+        "<div class=\"surfaces-demo\">",
+        "  <div class=\"s-card\">",
+        "    <div class=\"s-head\">Card head <code>subtle</code></div>",
+        "    <div class=\"s-body\">",
+        "      <div class=\"s-field\">Search… <code>field</code></div>",
+        "      <div class=\"s-inset\"><span>Nested panel <code>inset</code></span><span class=\"s-chip\">chip <code>muted</code></span><span class=\"s-hover\">hover <code>accent</code></span></div>",
+        "    </div>",
+        "  </div>",
+        "</div>",
+        "<table class=\"ray-table surfaces-table\"><thead><tr><th>Token</th><th>Use it for</th><th>Not for</th></tr></thead><tbody>"
+    ];
+    for r in rows {
+        out.push("<tr><td><code>--${p}-${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>");
+    }
+    out.push("</tbody></table>");
     join(out, "\n")
 }
 
