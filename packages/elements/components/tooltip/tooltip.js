@@ -12,8 +12,10 @@ const styles = css`
     padding: var(--ray-space-1) var(--ray-space-2);
     font-size: var(--ray-font-size-xs);
     line-height: var(--ray-line-height-sm);
-    color: var(--ray-background);
-    background: var(--ray-foreground);
+    /* Light: the inverted slab. Dark: a raised gray with light text, not a
+       white slab that glares on the dark page (as the system tooltips). */
+    color: light-dark(var(--ray-background), var(--ray-foreground));
+    background: light-dark(var(--ray-foreground), var(--ray-raised));
     border: 0;
     border-radius: var(--ray-radius-sm);
     box-shadow: var(--ray-shadow-sm);

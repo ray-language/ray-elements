@@ -16,6 +16,9 @@ change the API.
   above the field instead of melting into it. The stepper, attachment,
   empty-state and kbd fills stay muted: they are small fills that must
   stand out.
+- `ray-tooltip` in dark: a raised gray (`--ray-raised`) with light text
+  instead of a white slab, which glared on the dark page. Light keeps the
+  inverted slab.
 
 ## [0.33.0] - 2026-11-30
 

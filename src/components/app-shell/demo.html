@@ -45,7 +45,7 @@
   /* The sidebar's rail: the brand shows only its icon. */
   ray-sidebar[collapsed] .brand-name { display: none; }
   ray-sidebar[collapsed] .demo-shell-brand { justify-content: center; padding-inline: 0; }
-  .demo-shell-toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 10; translate: -50% 0; padding: var(--ray-space-2) var(--ray-space-4); font-size: var(--ray-font-size-sm); color: var(--ray-background); background: var(--ray-foreground); border-radius: var(--ray-radius-full); box-shadow: var(--ray-shadow-md); }
+  .demo-shell-toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 10; translate: -50% 0; padding: var(--ray-space-2) var(--ray-space-4); font-size: var(--ray-font-size-sm); color: light-dark(var(--ray-background), var(--ray-foreground)); background: light-dark(var(--ray-foreground), var(--ray-raised)); border-radius: var(--ray-radius-full); box-shadow: var(--ray-shadow-md); }
   ray-app-shell:not([data-mobile]) ~ .demo-shell-toast { bottom: var(--ray-space-6); }
 </style>
 <script type="module">
