@@ -9,6 +9,13 @@ change the API.
 
 ### Changed
 
+- Surfaces by role, second batch: `ray-table striped` and the
+  `ray-image-crop` stage use `--ray-field` (a veil: the stripes now show in
+  light, where 60% of muted was barely there), and the chips of a filled
+  `ray-tags-input` or multiple `ray-combobox` take `--ray-raised`, a step
+  above the field instead of melting into it. The stepper, attachment,
+  empty-state and kbd fills stay muted: they are small fills that must
+  stand out.
 - `ray-tooltip` in dark: a raised gray (`--ray-raised`) with light text
   instead of a white slab, which glared on the dark page. Light keeps the
   inverted slab.

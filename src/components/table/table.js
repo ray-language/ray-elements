@@ -46,7 +46,8 @@ const styles = css`
   :host([sticky-header]) thead th { position: sticky; top: 0; z-index: 1; box-shadow: 0 1px 0 var(--ray-border); }
   [data-align="right"] { text-align: right; } /* physical */
   [data-align="center"] { text-align: center; }
-  :host([striped]) tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ray-muted) 60%, transparent); }
+  /* A veil: the same quiet step on the page, a card or a dialog. */
+  :host([striped]) tbody tr:nth-child(even) td { background: var(--ray-field); }
   tbody tr:hover td { background: var(--ray-default-hover); }
   :host([no-hover]) tbody tr:hover td { background: inherit; }
   tbody tr[aria-selected="true"] td { background: var(--ray-table-selected-background, var(--ray-primary-light)); }

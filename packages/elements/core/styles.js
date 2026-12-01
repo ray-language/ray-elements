@@ -186,6 +186,9 @@ export const chipStyles = css`
     border-radius: var(--ray-radius-sm);
     box-sizing: border-box;
   }
+  /* In a filled field (a gray veil) the chip takes the raised surface, so
+     it stays a step above the field instead of melting into it. */
+  :host([variant="filled"]) .chip { background: var(--ray-raised); }
   .chip .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chip button {
     display: inline-grid;
