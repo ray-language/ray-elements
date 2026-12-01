@@ -9,6 +9,7 @@ Import: `import "@raylang/elements/statusbar";` · Category: Layout
 Properties:
 
 - `variant`: `default` | `accent`, default `default`, reflects. accent: the primary color (e.g. while debugging).
+- `size`: `xs` | `sm` | `md` | `lg`, default `sm`, reflects. The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.
 
 Slots:
 
@@ -51,6 +52,26 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
   <ray-statusbar variant="accent">
     <ray-statusbar-item action>Debugging: server.ray</ray-statusbar-item>
     <ray-statusbar-item slot="right">VM · fibers on</ray-statusbar-item>
+  </ray-statusbar>
+</div>
+
+<div class="demo-caption">Sizes: xs, sm (the default), md, lg</div>
+<div style="display: grid; gap: 0.75rem">
+  <ray-statusbar size="xs">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">xs · 22px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar>
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">sm · 24px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar size="md">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">md · 28px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar size="lg">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">lg · 32px</ray-statusbar-item>
   </ray-statusbar>
 </div>
 ```

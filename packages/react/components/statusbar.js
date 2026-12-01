@@ -5,7 +5,7 @@ import { createComponent } from "../create.js";
 
 export const RayStatusbar = /*#__PURE__*/ createComponent("ray-statusbar", {
   displayName: "RayStatusbar",
-  properties: ["variant"],
+  properties: ["variant", "size"],
   events: {  },
 });
 export const RayStatusbarItem = /*#__PURE__*/ createComponent("ray-statusbar-item", {

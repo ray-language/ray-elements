@@ -2759,6 +2759,8 @@ export declare const RayStack: DefineComponent<RayStackProps>;
 export interface RayStatusbarProps {
   /** accent: the primary color (e.g. while debugging). */
   variant?: "default" | "accent";
+  /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
+  size?: "xs" | "sm" | "md" | "lg";
 }
 /** <ray-statusbar> as a Vue component. */
 export declare const RayStatusbar: DefineComponent<RayStatusbarProps>;

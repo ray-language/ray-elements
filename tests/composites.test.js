@@ -121,6 +121,20 @@ T.test("empty state and status bar", async (T) => {
   box.remove();
 });
 
+T.test("status bar: size sets the height in small steps", async (T) => {
+  const box = await mount(`<ray-statusbar><ray-statusbar-item>Ln 1</ray-statusbar-item></ray-statusbar>`);
+  const bar = box.firstElementChild;
+  const h = () => Math.round(bar.getBoundingClientRect().height);
+  T.eq(bar.size, "sm", "sm by default");
+  T.eq(h(), 24, "24px");
+  for (const [size, px] of [["xs", 22], ["md", 28], ["lg", 32]]) {
+    bar.size = size;
+    await T.settle();
+    T.eq(h(), px, size);
+  }
+  box.remove();
+});
+
 T.test("nav link: link, aria-current, nested toggle", async (T) => {
   const box = await mount(`<ray-nav-link label="Home" href="#home" active></ray-nav-link>
     <ray-nav-link label="Settings"><ray-nav-link label="General" href="#g"></ray-nav-link></ray-nav-link>`);

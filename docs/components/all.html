@@ -6401,12 +6401,32 @@ hello from raylang
     <ray-statusbar-item slot="right">VM · fibers on</ray-statusbar-item>
   </ray-statusbar>
 </div>
+
+<div class="demo-caption">Sizes: xs, sm (the default), md, lg</div>
+<div style="display: grid; gap: 0.75rem">
+  <ray-statusbar size="xs">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">xs · 22px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar>
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">sm · 24px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar size="md">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">md · 28px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar size="lg">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">lg · 32px</ray-statusbar-item>
+  </ray-statusbar>
+</div>
 </div>
 <details class="source" data-code-src="code/statusbar.html"><summary>Code</summary>
 <div class="source-switch"><ray-segmented-control size="xs" aria-label="Language" value="html" data-source-switch><option value="html">HTML</option><option value="react">React</option><option value="vue">Vue</option></ray-segmented-control></div>
 <div class="source-body"><p class="source-status"><a href="../code/statusbar.html">Open the code</a></p></div></details>
 <h3><code>&lt;ray-statusbar&gt;</code></h3>
-<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>accent</code></td><td><code>default</code></td><td>accent: the primary color (e.g. while debugging).</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>accent</code></td><td><code>default</code></td><td>accent: the primary color (e.g. while debugging).</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td><code>xs</code> | <code>sm</code> | <code>md</code> | <code>lg</code></td><td><code>sm</code></td><td>The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.</td></tr></tbody></table></div>
 
 
 <div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>Items on the left.</td></tr><tr><td><code>right</code></td><td>Items on the right.</td></tr></tbody></table></div>
