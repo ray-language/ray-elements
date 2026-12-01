@@ -170,7 +170,8 @@ green a check, red an error, yellow a warning, others info).
   drawers), `--ray-sidebar` (the app's frame: `ray-sidebar`, and your own
   header or status bar), `--ray-subtle` (the same quiet step for any
   surface: a card's head, a band, a panel's footer, a doc tab bar),
-  `--ray-field` (a filled field: a search box, a filled input, a segmented
+  `--ray-inset` (a panel set into a card or dialog: darker than the card
+  in dark, so it reads as nested), `--ray-field` (a filled field: a search box, a filled input, a segmented
   control's track; a veil, one step above whatever it sits on),
   `--ray-muted` (small fills that must stand out: tracks, chips, kbd,
   disabled marks). `ray-dialog`,
@@ -4263,6 +4264,7 @@ semantic:
 - `--ray-default`: #ffffff / color-mix(in srgb, #ffffff 3%, transparent)
 - `--ray-default-hover`: #f1f3f5 / color-mix(in srgb, #ffffff 7%, transparent)
 - `--ray-raised`: #ffffff / #424242
+- `--ray-inset`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #1f1f1f 40%, #141414)
 - `--ray-field`: color-mix(in srgb, #000000 4%, transparent) / color-mix(in srgb, #ffffff 5%, transparent)
 - `--ray-muted`: #f8f9fa / #2e2e2e
 - `--ray-subtle`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)

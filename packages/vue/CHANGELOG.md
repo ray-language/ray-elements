@@ -9,6 +9,10 @@ change the API.
 
 ### Added
 
+- A `--ray-inset` token: a panel set into a card, a dialog or an
+  example (a settings list, a checkout's steps, a sidebar of links), a
+  step darker than the card in dark (#181818 on #1f1f1f) so it reads as
+  nested; the subtle step in light.
 - A `--ray-field` token: the background of a filled field, a veil (4 %
   black in light, 5 % white in dark) so it is one quiet step above
   whatever it sits on: the page, `--ray-subtle`, a card or a dialog.

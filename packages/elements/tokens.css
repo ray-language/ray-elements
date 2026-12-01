@@ -284,6 +284,7 @@
     --ray-default: light-dark(var(--ray-white), color-mix(in srgb, var(--ray-white) 3%, transparent));
     --ray-default-hover: light-dark(var(--ray-gray-1), color-mix(in srgb, var(--ray-white) 7%, transparent));
     --ray-raised: light-dark(var(--ray-white), var(--ray-dark-4));
+    --ray-inset: light-dark(color-mix(in srgb, var(--ray-gray-0) 70%, var(--ray-white)), color-mix(in srgb, var(--ray-dark-8) 40%, var(--ray-dark-9)));
     --ray-field: light-dark(color-mix(in srgb, var(--ray-black) 4%, transparent), color-mix(in srgb, var(--ray-white) 5%, transparent));
     --ray-muted: light-dark(var(--ray-gray-0), var(--ray-dark-6));
     --ray-subtle: light-dark(color-mix(in srgb, var(--ray-gray-0) 70%, var(--ray-white)), color-mix(in srgb, var(--ray-dark-6) 30%, var(--ray-dark-9)));
