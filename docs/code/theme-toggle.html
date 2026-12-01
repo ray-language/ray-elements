@@ -1,26 +1,193 @@
-<pre class="code" data-source="html"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-row&quot;</span><span class="tk-punctuation">&gt;</span>
+<pre class="code" data-source="html"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>Sizes<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-row&quot;</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-theme-toggle</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-theme-toggle</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;md&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-theme-toggle</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;lg&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span>
-<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span></code></pre>
-<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> { RayThemeToggle } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
 
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>In an app's header, beside the other actions<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-header&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>ray-remote<span class="tk-punctuation">&lt;/</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-spacer&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-icon-button</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Notifications&quot;</span> <span class="tk-attr">color</span>=<span class="tk-string">&quot;gray&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-icon</span> <span class="tk-attr">name</span>=<span class="tk-string">&quot;bell&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-icon</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-icon-button</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-icon-button</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Settings&quot;</span> <span class="tk-attr">color</span>=<span class="tk-string">&quot;gray&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-icon</span> <span class="tk-attr">name</span>=<span class="tk-string">&quot;settings&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-icon</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-icon-button</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-theme-toggle</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-quiet&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span><span class="tk-punctuation">&gt;</span>Quiet, without its border: <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>ray-theme-toggle::part(button) { border-color: transparent; }<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>. Each click goes system → light → dark.<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>A settings row: the same choice spelled out, kept in sync<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-setting&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>Appearance<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-readout&quot;</span><span class="tk-punctuation">&gt;</span>Follows the system<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-segmented-control</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-choice&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;sm&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-string">&quot;Appearance&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;system&quot;</span><span class="tk-punctuation">&gt;</span>System<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;light&quot;</span><span class="tk-punctuation">&gt;</span>Light<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;dark&quot;</span><span class="tk-punctuation">&gt;</span>Dark<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-segmented-control</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-theme-toggle</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>setTheme(value)<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span> on change, and <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>onThemeChange()<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span> to follow the toggle (and the system, while it is the choice).<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>A theme for one panel: setTheme(theme, { el })<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-grid&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-panel&quot;</span> <span class="tk-attr">data-theme</span>=<span class="tk-string">&quot;light&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-panel&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-group</span> <span class="tk-attr">justify</span>=<span class="tk-string">&quot;space-between&quot;</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>Preview<span class="tk-punctuation">&lt;/</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-badge</span> <span class="tk-attr">variant</span>=<span class="tk-string">&quot;light&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-panel-badge&quot;</span><span class="tk-punctuation">&gt;</span>light<span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-badge</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-group</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-switch</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Notifications&quot;</span> <span class="tk-attr">checked</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-switch</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-group</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-button</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span><span class="tk-punctuation">&gt;</span>Save<span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-button</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-button</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span> <span class="tk-attr">variant</span>=<span class="tk-string">&quot;default&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-flip&quot;</span><span class="tk-punctuation">&gt;</span>Flip this panel<span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-button</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-group</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span><span class="tk-punctuation">&gt;</span>The panel carries its own <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>data-theme<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>: it keeps its scheme whatever the page shows (an email preview, a print view, a chart exported in light). <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>persist: false<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span> is the default off the document root, so the page's choice is not touched.<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">style</span><span class="tk-punctuation">&gt;</span>
+  .demo-tt-header { <span class="tk-attr">display</span>: flex; <span class="tk-attr">align-items</span>: center; <span class="tk-attr">gap</span>: var(--ray-space-1); <span class="tk-attr">padding</span>: var(--ray-space-2) var(--ray-space-3); <span class="tk-attr">background</span>: var(--ray-subtle); <span class="tk-attr">border</span>: <span class="tk-number">1px</span> solid var(--ray-border); <span class="tk-attr">border-radius</span>: var(--ray-radius-md); }
+  .demo-tt-spacer { <span class="tk-attr">flex</span>: <span class="tk-number">1</span>; }
+  .demo-tt-quiet::part(button) { <span class="tk-attr">border-color</span>: transparent; }
+  .demo-tt-setting { <span class="tk-attr">display</span>: flex; <span class="tk-attr">flex-wrap</span>: wrap; <span class="tk-attr">align-items</span>: center; <span class="tk-attr">gap</span>: var(--ray-space-3); <span class="tk-attr">padding</span>: var(--ray-space-3) var(--ray-space-4); <span class="tk-attr">background</span>: var(--ray-inset); <span class="tk-attr">border</span>: <span class="tk-number">1px</span> solid var(--ray-border); <span class="tk-attr">border-radius</span>: var(--ray-radius-md); }
+  .demo-tt-setting &gt; div:first-child { <span class="tk-attr">flex</span>: <span class="tk-number">1</span>; <span class="tk-attr">display</span>: grid; <span class="tk-attr">gap</span>: <span class="tk-number">0.125rem</span>; <span class="tk-attr">min-width</span>: <span class="tk-number">10rem</span>; }
+  .demo-tt-panel { <span class="tk-attr">display</span>: grid; <span class="tk-attr">gap</span>: var(--ray-space-3); <span class="tk-attr">padding</span>: var(--ray-space-4); <span class="tk-attr">color</span>: var(--ray-foreground); <span class="tk-attr">background</span>: var(--ray-card); <span class="tk-attr">border</span>: <span class="tk-number">1px</span> solid var(--ray-border); <span class="tk-attr">border-radius</span>: var(--ray-radius-md); }
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">style</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;module&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-keyword">import</span> { getTheme, setTheme, resolvedTheme, onThemeChange } <span class="tk-keyword">from</span> <span class="tk-string">&quot;../src/core/core.js&quot;</span>;
+
+  <span class="tk-comment">// The settings row: the segmented control sets the theme; the toggle and</span>
+  <span class="tk-comment">// the system move it back.</span>
+  <span class="tk-keyword">const</span> choice = document.getElementById(<span class="tk-string">&quot;demo-tt-choice&quot;</span>);
+  <span class="tk-keyword">const</span> readout = document.getElementById(<span class="tk-string">&quot;demo-tt-readout&quot;</span>);
+  <span class="tk-keyword">const</span> sync = () =&gt; {
+    <span class="tk-keyword">const</span> theme = getTheme();
+    choice.value = theme;
+    readout.textContent = theme === <span class="tk-string">&quot;system&quot;</span> ? <span class="tk-string">`Follows the system (now ${resolvedTheme()})`</span> : <span class="tk-string">`Always ${theme}`</span>;
+  };
+  choice.addEventListener(<span class="tk-string">&quot;change&quot;</span>, () =&gt; setTheme(choice.value));
+  onThemeChange(sync);
+  sync();
+
+  <span class="tk-comment">// One panel with its own theme.</span>
+  <span class="tk-keyword">const</span> panel = document.getElementById(<span class="tk-string">&quot;demo-tt-panel&quot;</span>);
+  <span class="tk-keyword">const</span> badge = document.getElementById(<span class="tk-string">&quot;demo-tt-panel-badge&quot;</span>);
+  document.getElementById(<span class="tk-string">&quot;demo-tt-flip&quot;</span>).addEventListener(<span class="tk-string">&quot;click&quot;</span>, () =&gt; {
+    <span class="tk-keyword">const</span> next = getTheme(panel) === <span class="tk-string">&quot;dark&quot;</span> ? <span class="tk-string">&quot;light&quot;</span> : <span class="tk-string">&quot;dark&quot;</span>;
+    setTheme(next, { el: panel });
+    badge.textContent = next;
+  });
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">script</span><span class="tk-punctuation">&gt;</span></code></pre>
+<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> { RayThemeToggle, RayIconButton, RayIcon, RaySegmentedControl, RayGroup, RayBadge, RaySwitch, RayButton } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
+
+<span class="tk-comment">// The live example's &lt;script&gt;/&lt;style&gt; is left out: pass data as props</span>
+<span class="tk-comment">// and listen with the on* handlers (onRayThemeChange, onInput, onChange…).</span>
 <span class="tk-keyword">export</span> <span class="tk-keyword">function</span> ThemeToggleExample() {
   <span class="tk-keyword">return</span> (
     &lt;&gt;
+      &lt;div className=<span class="tk-string">&quot;demo-caption&quot;</span>&gt;Sizes&lt;/div&gt;
       &lt;div className=<span class="tk-string">&quot;demo-row&quot;</span>&gt;
         &lt;RayThemeToggle size=<span class="tk-string">&quot;xs&quot;</span> /&gt;
         &lt;RayThemeToggle /&gt;
+        &lt;RayThemeToggle size=<span class="tk-string">&quot;md&quot;</span> /&gt;
         &lt;RayThemeToggle size=<span class="tk-string">&quot;lg&quot;</span> /&gt;
+      &lt;/div&gt;
+
+      &lt;div className=<span class="tk-string">&quot;demo-caption&quot;</span>&gt;In an app<span class="tk-string">'s header, beside the other actions&lt;/div&gt;
+      &lt;div className=&quot;demo-tt-header&quot;&gt;
+        &lt;strong&gt;ray-remote&lt;/strong&gt;
+        &lt;span className=&quot;demo-tt-spacer&quot; /&gt;
+        &lt;RayIconButton label=&quot;Notifications&quot; color=&quot;gray&quot;&gt;&lt;RayIcon name=&quot;bell&quot; /&gt;&lt;/RayIconButton&gt;
+        &lt;RayIconButton label=&quot;Settings&quot; color=&quot;gray&quot;&gt;&lt;RayIcon name=&quot;settings&quot; /&gt;&lt;/RayIconButton&gt;
+        &lt;RayThemeToggle className=&quot;demo-tt-quiet&quot; /&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;demo-muted&quot;&gt;Quiet, without its border: &lt;code&gt;ray-theme-toggle::part(button) {&quot;{&quot;{&quot;}&quot;} border-color: transparent; {&quot;}&quot;}&lt;/code&gt;. Each click goes system → light → dark.&lt;/p&gt;
+
+      &lt;div className=&quot;demo-caption&quot;&gt;A settings row: the same choice spelled out, kept in sync&lt;/div&gt;
+      &lt;div className=&quot;demo-tt-setting&quot;&gt;
+        &lt;div&gt;
+          &lt;div&gt;Appearance&lt;/div&gt;
+          &lt;span className=&quot;demo-muted&quot; id=&quot;demo-tt-readout&quot;&gt;Follows the system&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;RaySegmentedControl id=&quot;demo-tt-choice&quot; size=&quot;sm&quot; aria-label=&quot;Appearance&quot;&gt;
+          &lt;option value=&quot;system&quot;&gt;System&lt;/option&gt;
+          &lt;option value=&quot;light&quot;&gt;Light&lt;/option&gt;
+          &lt;option value=&quot;dark&quot;&gt;Dark&lt;/option&gt;
+        &lt;/RaySegmentedControl&gt;
+        &lt;RayThemeToggle /&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;demo-muted&quot;&gt;&lt;code&gt;setTheme(value)&lt;/code&gt; on change, and &lt;code&gt;onThemeChange()&lt;/code&gt; to follow the toggle (and the system, while it is the choice).&lt;/p&gt;
+
+      &lt;div className=&quot;demo-caption&quot;&gt;A theme for one panel: setTheme(theme, {&quot;{&quot;{&quot;}&quot;} el {&quot;}&quot;})&lt;/div&gt;
+      &lt;div className=&quot;demo-grid&quot;&gt;
+        &lt;div className=&quot;demo-tt-panel&quot; data-theme=&quot;light&quot; id=&quot;demo-tt-panel&quot;&gt;
+          &lt;RayGroup justify=&quot;space-between&quot;&gt;
+            &lt;strong&gt;Preview&lt;/strong&gt;
+            &lt;RayBadge variant=&quot;light&quot; id=&quot;demo-tt-panel-badge&quot;&gt;light&lt;/RayBadge&gt;
+          &lt;/RayGroup&gt;
+          &lt;RaySwitch label=&quot;Notifications&quot; checked /&gt;
+          &lt;RayGroup&gt;
+            &lt;RayButton size=&quot;xs&quot;&gt;Save&lt;/RayButton&gt;
+            &lt;RayButton size=&quot;xs&quot; variant=&quot;default&quot; id=&quot;demo-tt-flip&quot;&gt;Flip this panel&lt;/RayButton&gt;
+          &lt;/RayGroup&gt;
+        &lt;/div&gt;
+        &lt;p className=&quot;demo-muted&quot;&gt;The panel carries its own &lt;code&gt;data-theme&lt;/code&gt;: it keeps its scheme whatever the page shows (an email preview, a print view, a chart exported in light). &lt;code&gt;persist: false&lt;/code&gt; is the default off the document root, so the page'</span>s choice is not touched.&lt;/p&gt;
       &lt;/div&gt;
     &lt;/&gt;
   );
 }</code></pre>
 <pre class="code" data-source="vue" hidden><code><span class="tk-comment">&lt;!-- app.use(RayElements) (from &quot;@raylang/vue&quot;) registers the components. --&gt;</span>
+<span class="tk-comment">&lt;!-- The live example's &lt;script&gt;/&lt;style&gt; is left out: bind data with :prop and listen with @event. --&gt;</span>
 <span class="tk-punctuation">&lt;</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>Sizes<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-row&quot;</span><span class="tk-punctuation">&gt;</span>
     <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayThemeToggle</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span> /<span class="tk-punctuation">&gt;</span>
     <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayThemeToggle</span> /<span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayThemeToggle</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;md&quot;</span> /<span class="tk-punctuation">&gt;</span>
     <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayThemeToggle</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;lg&quot;</span> /<span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>In an app's header, beside the other actions<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-header&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>ray-remote<span class="tk-punctuation">&lt;/</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-spacer&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayIconButton</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Notifications&quot;</span> <span class="tk-attr">color</span>=<span class="tk-string">&quot;gray&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">RayIcon</span> <span class="tk-attr">name</span>=<span class="tk-string">&quot;bell&quot;</span> /<span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayIconButton</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayIconButton</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Settings&quot;</span> <span class="tk-attr">color</span>=<span class="tk-string">&quot;gray&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">RayIcon</span> <span class="tk-attr">name</span>=<span class="tk-string">&quot;settings&quot;</span> /<span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayIconButton</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayThemeToggle</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-quiet&quot;</span> /<span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span><span class="tk-punctuation">&gt;</span>Quiet, without its border: <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>ray-theme-toggle::part(button) { border-color: transparent; }<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>. Each click goes system → light → dark.<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>A settings row: the same choice spelled out, kept in sync<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-setting&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>Appearance<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-readout&quot;</span><span class="tk-punctuation">&gt;</span>Follows the system<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RaySegmentedControl</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-choice&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;sm&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-string">&quot;Appearance&quot;</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;system&quot;</span><span class="tk-punctuation">&gt;</span>System<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;light&quot;</span><span class="tk-punctuation">&gt;</span>Light<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">option</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;dark&quot;</span><span class="tk-punctuation">&gt;</span>Dark<span class="tk-punctuation">&lt;/</span><span class="tk-tag">option</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">RaySegmentedControl</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayThemeToggle</span> /<span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>setTheme(value)<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span> on change, and <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>onThemeChange()<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span> to follow the toggle (and the system, while it is the choice).<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>A theme for one panel: setTheme(theme, { el })<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-grid&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-tt-panel&quot;</span> <span class="tk-attr">data-theme</span>=<span class="tk-string">&quot;light&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-panel&quot;</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayGroup</span> <span class="tk-attr">justify</span>=<span class="tk-string">&quot;space-between&quot;</span><span class="tk-punctuation">&gt;</span>
+        <span class="tk-punctuation">&lt;</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>Preview<span class="tk-punctuation">&lt;/</span><span class="tk-tag">strong</span><span class="tk-punctuation">&gt;</span>
+        <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayBadge</span> <span class="tk-attr">variant</span>=<span class="tk-string">&quot;light&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-panel-badge&quot;</span><span class="tk-punctuation">&gt;</span>light<span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayBadge</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayGroup</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">RaySwitch</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Notifications&quot;</span> <span class="tk-attr">checked</span> /<span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayGroup</span><span class="tk-punctuation">&gt;</span>
+        <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayButton</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span><span class="tk-punctuation">&gt;</span>Save<span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayButton</span><span class="tk-punctuation">&gt;</span>
+        <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayButton</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;xs&quot;</span> <span class="tk-attr">variant</span>=<span class="tk-string">&quot;default&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tt-flip&quot;</span><span class="tk-punctuation">&gt;</span>Flip this panel<span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayButton</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayGroup</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-muted&quot;</span><span class="tk-punctuation">&gt;</span>The panel carries its own <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>data-theme<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>: it keeps its scheme whatever the page shows (an email preview, a print view, a chart exported in light). <span class="tk-punctuation">&lt;</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span>persist: false<span class="tk-punctuation">&lt;/</span><span class="tk-tag">code</span><span class="tk-punctuation">&gt;</span> is the default off the document root, so the page's choice is not touched.<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
 <span class="tk-punctuation">&lt;/</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span></code></pre>
