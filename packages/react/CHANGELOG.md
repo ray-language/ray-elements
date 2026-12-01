@@ -7,6 +7,12 @@ change the API.
 
 ## [Unreleased]
 
+### Changed
+
+- `ray-carousel`: the previous/next buttons are translucent at rest (the
+  slide shows through, with a light blur) and turn solid on hover and
+  keyboard focus.
+
 ## [0.34.0] - 2026-12-01
 
 ### Changed
