@@ -434,10 +434,10 @@ pre.code code, .prose pre code { font-size: inherit; }
 }
 .feature h3 { margin: 0 0 var(--ray-space-2); font-size: var(--ray-font-size-lg); }
 .feature p { margin: 0; color: var(--ray-muted-foreground); font-size: var(--ray-font-size-sm); line-height: var(--ray-line-height-lg); }
-/* Alternate bands: halfway between the page and a muted surface, so muted
-   things on them (code blocks, inputs) still stand out — in both schemes. */
+/* Alternate bands: the subtle surface, so muted things on them (code
+   blocks, inputs) still stand out — in both schemes. */
 .muted-band {
-  background: color-mix(in srgb, var(--ray-muted) 50%, var(--ray-background));
+  background: var(--ray-subtle);
   border-top: 1px solid var(--ray-border);
   border-bottom: 1px solid var(--ray-border);
 }
@@ -842,10 +842,10 @@ pre.code code, .prose pre code { font-size: inherit; }
   color: var(--ray-muted-foreground);
   background:
     radial-gradient(90% 100% at 0% 0%, color-mix(in srgb, var(--ray-primary) 9%, transparent), transparent 70%),
-    var(--ray-muted);
+    var(--ray-subtle);
   border-bottom: 1px solid var(--ray-border);
 }
-.catalog-card:hover .thumb { background: radial-gradient(90% 100% at 0% 0%, color-mix(in srgb, var(--ray-primary) 16%, transparent), transparent 70%), var(--ray-muted); }
+.catalog-card:hover .thumb { background: radial-gradient(90% 100% at 0% 0%, color-mix(in srgb, var(--ray-primary) 16%, transparent), transparent 70%), var(--ray-subtle); }
 .thumb i { display: block; font-style: normal; }
 .thumb svg { display: block; width: 0.9rem; height: 0.9rem; }
 .thumb .t-row { display: flex; align-items: center; gap: 0.4rem; }
@@ -1105,7 +1105,7 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 .demo-prefs { display: grid; max-width: 34rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg); overflow: hidden; }
 .demo-pref { display: flex; align-items: center; justify-content: space-between; gap: var(--ray-space-4); padding: var(--ray-space-3) var(--ray-space-4); }
 .demo-pref + .demo-pref { border-top: 1px solid var(--ray-border); }
-.demo-pref.main { background: var(--ray-muted); }
+.demo-pref.main { background: var(--ray-subtle); }
 .demo-pref > div { display: grid; gap: 0.125rem; min-width: 0; }
 .demo-pref strong { font-size: var(--ray-font-size-sm); }
 .demo-pref span { font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
@@ -1167,7 +1167,7 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 .demo-card-form { max-width: 34rem; }
 .demo-card-form::part(header) { padding-bottom: var(--ray-space-md); border-bottom: 1px solid var(--ray-border); }
 .demo-card-form::part(body) { display: grid; gap: var(--ray-space-4); }
-.demo-card-form::part(footer) { padding-top: var(--ray-space-md); padding-bottom: var(--ray-space-md); background: var(--ray-muted); border-top: 1px solid var(--ray-border); }
+.demo-card-form::part(footer) { padding-top: var(--ray-space-md); padding-bottom: var(--ray-space-md); background: var(--ray-subtle); border-top: 1px solid var(--ray-border); }
 .demo-card-form [slot="header"] { display: grid; gap: 0.125rem; }
 .demo-card-form [slot="header"] span { font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); }
 .demo-card-fields { display: grid; grid-template-columns: 1fr 10rem; gap: var(--ray-space-3); }
@@ -1297,7 +1297,7 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 .demo-swatch figcaption { font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
 
 .demo-page { overflow: hidden; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg); }
-.demo-page-bar { padding-block: var(--ray-space-3); border-bottom: 1px solid var(--ray-border); background: var(--ray-muted); }
+.demo-page-bar { padding-block: var(--ray-space-3); border-bottom: 1px solid var(--ray-border); background: var(--ray-subtle); }
 .demo-page-bar a { font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); }
 .demo-page-body { padding-block: var(--ray-space-6); }
 .demo-page-body p { margin: 0; color: var(--ray-muted-foreground); }
@@ -1470,13 +1470,13 @@ main.notfound { display: grid; place-items: center; flex: 1; padding: var(--ray-
 
 /* path-input */
 .demo-path { display: grid; gap: var(--ray-space-5); max-width: 34rem; }
-.demo-path-bar { padding: var(--ray-space-3) var(--ray-space-4); background: var(--ray-muted); border-radius: var(--ray-radius-md); }
+.demo-path-bar { padding: var(--ray-space-3) var(--ray-space-4); background: var(--ray-subtle); border-radius: var(--ray-radius-md); }
 .demo-path-form { display: grid; gap: var(--ray-space-4); }
 .demo-path-form ray-path-input { min-width: 0; }
 
 /* ray-doc-tabs */
 .demo-doc-tabs { border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); overflow: hidden; }
-.demo-doc-tabs ray-doc-tabs { padding: var(--ray-space-1) var(--ray-space-2); background: var(--ray-muted); border-bottom: 1px solid var(--ray-border); }
+.demo-doc-tabs ray-doc-tabs { padding: var(--ray-space-1) var(--ray-space-2); background: var(--ray-subtle); border-bottom: 1px solid var(--ray-border); }
 .demo-doc-tabs-panel { min-height: 5rem; padding: var(--ray-space-4); font-family: var(--ray-font-mono); font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); }
 .demo-method { font-family: var(--ray-font-mono); font-size: 0.6875rem; font-weight: var(--ray-font-weight-bold); color: var(--ray-green-light-color); }
 .demo-method[data-method="POST"] { color: var(--ray-blue-light-color); }

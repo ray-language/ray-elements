@@ -7,6 +7,34 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- A `--ray-subtle` token: a quiet surface a step from the page, the same
+  step in both themes (the value of `--ray-sidebar`), for a card's head,
+  a band, a panel's footer or a doc tab bar. `--ray-muted` stays for
+  filled inputs, tiles and chips, which stand out on it. The site uses it
+  for the catalog cards' previews, the alternate bands and the example
+  bars.
+
+### Changed
+
+- Dark theme: **Looks different:** hovers and focus are quieter.
+  `--ray-accent` in dark is a 6 % white veil instead of `dark-6`, the
+  border's own color: about 1.15:1 on the page and on a card, the step the
+  light theme has (1.11:1), instead of 1.36:1. Menu items, nav links,
+  close buttons, table sort headers and the pill tabs take it; the default
+  `ray-tabs` and `ray-accordion` hovers take it in dark instead of
+  `--ray-muted`. The light theme does not change.
+- `ray-doc-tab` in dark: the open tab is `--ray-muted` with a lighter
+  border and a hovered one half of that muted, so a hovered tab no longer
+  outshines the open one (as Ray Request had it in its own CSS).
+- `ray-accordion` in dark: an open item (contained, filled) and the cards
+  of separated are 35 % of muted instead of muted, the border's own gray,
+  which made a light slab that swallowed the border; the hover is a step
+  above that surface instead of below it.
+- `ray-carousel` in dark: a hovered arrow turns a step darker than at rest
+  (it read as a lighter blot over the slide).
+
 ## [0.31.0] - 2026-11-30
 
 ### Added

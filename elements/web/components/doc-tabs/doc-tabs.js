@@ -207,8 +207,11 @@ const tabStyles = css`
     outline: none;
     transition: color var(--ray-duration-fast) var(--ray-easing-standard), background-color var(--ray-duration-fast) var(--ray-easing-standard);
   }
-  :host(:hover) { color: var(--ray-foreground); background: var(--ray-muted); }
-  :host([data-active]) { color: var(--ray-foreground); background: var(--ray-card); border-color: var(--ray-border); }
+  /* Dark: the open tab is muted with a lighter border, a hovered one half
+     of that, so a hovered tab never outshines the open one (as Ray Request
+     had it). */
+  :host(:hover) { color: var(--ray-foreground); background: light-dark(var(--ray-muted), color-mix(in srgb, var(--ray-muted) 45%, transparent)); }
+  :host([data-active]) { color: var(--ray-foreground); background: light-dark(var(--ray-card), var(--ray-muted)); border-color: light-dark(var(--ray-border), var(--ray-dark-5)); }
   :host(:focus-visible) { outline: var(--ray-focus-ring-width) solid var(--ray-ring); outline-offset: -2px; }
   .section { display: inline-flex; flex: none; align-items: center; }
   .section:not([data-filled]) { display: none; }

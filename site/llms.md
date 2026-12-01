@@ -164,7 +164,9 @@ green a check, red an error, yellow a warning, others info).
   { variant: "light" } } })`.
 - Surfaces: `--ray-background` (the page), `--ray-card` (cards, dialogs,
   drawers), `--ray-sidebar` (the app's frame: `ray-sidebar`, and your own
-  header or status bar), `--ray-muted` (filled inputs, tiles). `ray-dialog`,
+  header or status bar), `--ray-subtle` (the same quiet step for any
+  surface: a card's head, a band, a panel's footer, a doc tab bar),
+  `--ray-muted` (filled inputs, tiles, chips). `ray-dialog`,
   `ray-drawer` and `ray-card` set `--ray-surface` to their color for what
   must paint over it (a `ray-table`'s sticky header); set it on your own
   panels too.
