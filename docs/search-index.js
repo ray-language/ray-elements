@@ -528,7 +528,7 @@ export default [
   {
     "label": "Blockquote",
     "group": "Components · Data display",
-    "description": "A quotation set apart from the text (Mantine's Blockquote): a colored edge, a quote mark on it and the attribution below. A real <blockquote> inside, with the source's URL as its cite.",
+    "description": "A quotation set apart from the text (Mantine's Blockquote): a tinted box, a quote mark on its corner and the attribution below. A real <blockquote> inside, with the source's URL as its cite.",
     "href": "components/blockquote.html",
     "keywords": [
       "blockquote",

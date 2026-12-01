@@ -1,5 +1,5 @@
 // <ray-blockquote>: a quotation set apart from the text (Mantine's
-// Blockquote): a colored edge, a quote mark on it and the attribution
+// Blockquote): a tinted box, a quote mark on its corner and the attribution
 // below. The content goes into a real <blockquote>, so it is announced as
 // one; `href` (the source's URL) becomes its cite attribute.
 //
@@ -7,7 +7,7 @@
 //     The most dangerous phrase in the language is "We've always done it this way."
 //   </ray-blockquote>
 //
-// Variants: light (tinted, the default), outline (the edge only) and
+// Variants: light (tinted, the default), outline (a border) and
 // filled (solid color, for a pull quote in a dark band).
 
 import { RayElement, css, define } from "../../core/core.js";
@@ -16,10 +16,9 @@ import { applyColor } from "../../core/styles.js";
 const RADII = ["xs", "sm", "md", "lg", "xl"];
 
 const styles = css`
-  :host { display: block; --_fs: var(--ray-font-size-md); --_icon: 1.75rem; --_p: var(--ray-space-md); --_edge: 3px; }
+  :host { display: block; --_fs: var(--ray-font-size-md); --_icon: 1.75rem; --_p: var(--ray-space-md); }
   :host([size="sm"]) { --_fs: var(--ray-font-size-sm); --_icon: 1.5rem; }
   :host([size="lg"]) { --_fs: var(--ray-font-size-lg); --_icon: 2.25rem; }
-  :host([hide-edge]) { --_edge: 0px; }
   figure { position: relative; margin: 0; }
   /* Room for the mark, so it does not cover what is above or beside. */
   :host([data-icon]) figure { padding-block-start: calc(var(--_icon) / 2); padding-inline-start: calc(var(--_icon) / 2); }
@@ -30,12 +29,10 @@ const styles = css`
     line-height: var(--ray-line-height-lg, 1.6);
     color: var(--ray-foreground);
     background: var(--_light);
-    border-inline-start: var(--_edge) solid var(--_filled);
     border-radius: var(--_radius, var(--ray-radius-md));
   }
-  :host([variant="outline"]) blockquote { background: transparent; border: 1px solid var(--ray-border); border-inline-start: var(--_edge) solid var(--_filled); }
-  :host([variant="outline"][hide-edge]) blockquote { border-inline-start-width: 1px; border-inline-start-color: var(--ray-border); }
-  :host([variant="filled"]) blockquote { color: var(--_contrast); background: var(--_filled); border-inline-start-color: transparent; }
+  :host([variant="outline"]) blockquote { background: transparent; border: 1px solid var(--ray-border); }
+  :host([variant="filled"]) blockquote { color: var(--_contrast); background: var(--_filled); }
   ::slotted(p) { margin: 0 0 var(--ray-space-2); }
   ::slotted(p:last-of-type) { margin-bottom: 0; }
 
@@ -49,7 +46,7 @@ const styles = css`
     width: var(--_icon);
     height: var(--_icon);
     color: var(--_filled);
-    background: var(--ray-background);
+    background: var(--ray-surface, var(--ray-background)); /* the card or dialog it sits on */
     border-radius: 50%;
     box-shadow: 0 0 0 1px var(--ray-border);
     --ray-icon-size: calc(var(--_icon) * 0.5);
@@ -61,7 +58,7 @@ const styles = css`
     align-items: center;
     gap: var(--ray-space-3);
     margin-top: var(--ray-space-2);
-    padding-inline-start: calc(var(--_edge) + var(--_p) * 1.25);
+    padding-inline-start: calc(var(--_p) * 1.25);
     font-size: var(--ray-font-size-sm);
     font-style: normal;
     color: var(--ray-muted-foreground);
@@ -77,7 +74,6 @@ export class RayBlockquote extends RayElement {
     variant: { type: String, reflect: true, default: "light" },
     icon: { type: String, default: "quote" },
     padding: { type: String, reflect: true },
-    hideEdge: { type: Boolean, reflect: true },
     size: { type: String, reflect: true, default: "md" },
     radius: { type: String, reflect: true },
   };

@@ -5905,11 +5905,11 @@
         },
         {
           "name": "color",
-          "description": "A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary."
+          "description": "A palette color or any CSS color, for the mark and the tint. Default: the primary."
         },
         {
           "name": "variant",
-          "description": "light: tinted background; outline: border and edge only; filled: solid color (a pull quote).",
+          "description": "light: tinted background; outline: a border, no tint; filled: solid color (a pull quote).",
           "values": [
             {
               "name": "light"
@@ -6090,11 +6090,6 @@
         {
           "name": "padding",
           "description": "Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md."
-        },
-        {
-          "name": "hide-edge",
-          "description": "No colored edge on the start side (the tint, border and mark stay).",
-          "valueSet": "v"
         },
         {
           "name": "radius",

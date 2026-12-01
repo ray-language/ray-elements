@@ -9,6 +9,9 @@ change the API.
 
 ### Changed
 
+- `ray-blockquote` has no colored edge on its start side: the tint, the
+  border (outline) and the quote mark set it apart. `hide-edge` is gone
+  with it (there is no edge to hide).
 - `ray-carousel`: the previous/next buttons are translucent at rest (the
   slide shows through, with a light blur) and turn solid on hover and
   keyboard focus.
