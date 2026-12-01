@@ -145,7 +145,7 @@ export const boxStyles = css`
     border-end-end-radius: var(--ray-group-radius-ee, var(--_r));
     transition: border-color var(--ray-duration-fast) var(--ray-easing-standard);
   }
-  :host([variant="filled"]) .box { background: var(--ray-muted); border-color: transparent; }
+  :host([variant="filled"]) .box { background: var(--ray-field); border-color: transparent; }
   :host([variant="unstyled"]) .box { background: transparent; border-color: transparent; }
   .box:focus-within {
     border-color: var(--ray-primary);

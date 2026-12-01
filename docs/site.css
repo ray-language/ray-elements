@@ -271,8 +271,17 @@ pre.code code, .prose pre code { font-size: inherit; }
   overflow-x: auto;
   border: 1px solid var(--ray-border);
   border-radius: var(--ray-radius-md) var(--ray-radius-md) 0 0;
-  background: var(--ray-background);
+  /* The stage is a panel of an app: the card color, a step off the page in
+     dark (the same in light). The components inside take it as their page
+     (--ray-background) and as the surface they paint over (--ray-surface),
+     so fields, rings and cut-outs match it instead of showing the page. */
+  background: var(--ray-card);
+  --ray-background: var(--ray-card);
+  --ray-surface: var(--ray-card);
 }
+/* A card in an example is nested in the stage's card: it takes the inset
+   surface, a step darker in dark, as a card on a page reads. */
+.example ray-card:not([variant="filled"]) { --ray-card: var(--ray-inset); }
 .source { border: 1px solid var(--ray-border); border-top: 0; border-radius: 0 0 var(--ray-radius-md) var(--ray-radius-md); background: var(--ray-code-background); }
 .source summary { padding: var(--ray-space-2) var(--ray-space-4); cursor: pointer; font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
 .source pre.code { border: 0; border-top: 1px solid var(--ray-border); border-radius: 0 0 var(--ray-radius-md) var(--ray-radius-md); }
@@ -1102,7 +1111,7 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 .demo-photo-frame .near { inset: 50% 0 22% 0; background: #2e2a6b; clip-path: polygon(0 100%, 0 70%, 25% 25%, 45% 75%, 65% 35%, 100% 80%, 100% 100%); }
 .demo-photo-frame .lake { inset: 78% 0 0 0; background: linear-gradient(#3d6fd6, #1d3a8a); }
 
-.demo-prefs { display: grid; max-width: 34rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg); overflow: hidden; }
+.demo-prefs { display: grid; max-width: 34rem; background: var(--ray-inset); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg); overflow: hidden; }
 .demo-pref { display: flex; align-items: center; justify-content: space-between; gap: var(--ray-space-4); padding: var(--ray-space-3) var(--ray-space-4); }
 .demo-pref + .demo-pref { border-top: 1px solid var(--ray-border); }
 .demo-pref.main { background: var(--ray-subtle); }
@@ -1329,7 +1338,7 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 /* Device frames: a shell sized by its frame picks its layout from it. */
 .demo-device-bar { margin-bottom: var(--ray-space-3); }
 .demo-device { box-sizing: border-box; height: 40rem; max-width: 100%; margin-inline: auto; overflow: hidden; background: var(--ray-background); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-xl); box-shadow: var(--ray-shadow-md); transition: width var(--ray-duration-slow) var(--ray-easing-standard); }
-.demo-device[data-size="phone"] { width: 24.375rem; height: auto; aspect-ratio: 71.5 / 146.7; /* an iPhone 12: 71.5 × 146.7 mm */ border: 8px solid color-mix(in srgb, var(--ray-foreground) 88%, var(--ray-background)); border-radius: 2.75rem; }
+.demo-device[data-size="phone"] { width: 24.375rem; height: auto; aspect-ratio: 71.5 / 146.7; /* an iPhone 12: 71.5 × 146.7 mm */ border: 8px solid light-dark(color-mix(in srgb, var(--ray-foreground) 88%, var(--ray-background)), var(--ray-black)); /* a phone's bezel is black, whatever the theme */ border-radius: 2.75rem; }
 .demo-device[data-size="tablet"] { width: 51.25rem; }
 .demo-device[data-size="desktop"] { width: 100%; }
 .demo-shell-main { padding-block: var(--ray-space-4); }
@@ -1350,7 +1359,7 @@ html[data-ray-loading] main.components-page :not(:defined) { visibility: hidden;
 .demo-phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr)); gap: var(--ray-space-5); }
 .demo-phone-fig { display: grid; gap: var(--ray-space-2); justify-items: center; margin: 0; }
 .demo-phone-fig figcaption { max-width: 18rem; text-align: center; font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
-.demo-phone { box-sizing: border-box; width: 18rem; max-width: 100%; height: 32rem; overflow: hidden; background: var(--ray-background); border: 6px solid color-mix(in srgb, var(--ray-foreground) 88%, var(--ray-background)); border-radius: 2.25rem; box-shadow: var(--ray-shadow-md); }
+.demo-phone { box-sizing: border-box; width: 18rem; max-width: 100%; height: 32rem; overflow: hidden; background: var(--ray-background); border: 6px solid light-dark(color-mix(in srgb, var(--ray-foreground) 88%, var(--ray-background)), var(--ray-black)); /* a phone's bezel is black, whatever the theme */ border-radius: 2.25rem; box-shadow: var(--ray-shadow-md); }
 .demo-phone-screen { height: 100%; }
 .demo-phone-big { font-size: var(--ray-font-size-xl); font-weight: 700; }
 .demo-feed { display: grid; margin: 0; padding: 0; list-style: none; }

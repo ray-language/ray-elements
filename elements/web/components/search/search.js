@@ -18,7 +18,7 @@ defineStrings(STRINGS);
 const styles = css`
   .box { gap: 0; }
   /* variant="filled" is the default here (defaults are not reflected as attributes). */
-  :host(:not([variant])) .box { background: var(--ray-muted); border-color: transparent; }
+  :host(:not([variant])) .box { background: var(--ray-field); border-color: transparent; }
   .lead {
     display: inline-flex;
     padding-inline-start: calc(var(--_px) * 0.66);
