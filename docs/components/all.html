@@ -4431,7 +4431,7 @@ bridge.menu(n, <span class="tk-string">&quot;File&quot;</span>, [ui.item(<span c
 </section>
 <section id="blockquote" class="component">
 <h2>Blockquote</h2>
-<p class="summary">A quotation set apart from the text (Mantine's Blockquote): a colored edge, a quote mark on it and the attribution below. A real &lt;blockquote&gt; inside, with the source's URL as its cite.</p>
+<p class="summary">A quotation set apart from the text (Mantine's Blockquote): a tinted box, a quote mark on its corner and the attribution below. A real &lt;blockquote&gt; inside, with the source's URL as its cite.</p>
 <div class="example"><div class="demo-caption">Default</div>
 <ray-blockquote cite="— Grace Hopper" href="https://en.wikipedia.org/wiki/Grace_Hopper">
   The most dangerous phrase in the language is "We've always done it this way."
@@ -4445,12 +4445,11 @@ bridge.menu(n, <span class="tk-string">&quot;File&quot;</span>, [ui.item(<span c
   <ray-blockquote color="red" icon="alert-triangle" cite="— The raylang manual">A closure stored in a variable cannot cross a fiber boundary in a native build.</ray-blockquote>
 </div>
 
-<div class="demo-caption">Spacing and edge</div>
+<div class="demo-caption">Spacing</div>
 <div class="demo-grid demo-quotes">
   <ray-blockquote padding="xs" size="sm" cite="padding=&quot;xs&quot;">Compact, for dense panels and sidebars.</ray-blockquote>
   <ray-blockquote padding="lg" cite="padding=&quot;lg&quot;">Roomy, for a quote that leads a section.</ray-blockquote>
-  <ray-blockquote hide-edge color="teal" cite="hide-edge">Only the tint and the mark, no colored edge.</ray-blockquote>
-  <ray-blockquote hide-edge icon="none" variant="outline" color="gray" cite="hide-edge · icon=&quot;none&quot; · outline">The plainest one: a bordered box.</ray-blockquote>
+  <ray-blockquote icon="none" variant="outline" color="gray" cite="icon=&quot;none&quot; · outline">The plainest one: a bordered box.</ray-blockquote>
 </div>
 
 <div class="demo-caption">A testimonial</div>
@@ -4478,7 +4477,7 @@ bridge.menu(n, <span class="tk-string">&quot;File&quot;</span>, [ui.item(<span c
 <div class="source-body"><p class="source-status"><a href="../code/blockquote.html">Open the code</a></p></div></details>
 <p class="tag"><code>&lt;ray-blockquote&gt;</code> &middot; <code>RayBlockquote</code></p>
 <p class="note">Paragraphs in it are spaced and the last one has no bottom margin. The attribution is text (cite) or rich content (slot=&quot;cite&quot;: an avatar, a name, a role).</p>
-<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>cite</code></td><td><code>cite</code></td><td>string</td><td></td><td>Who said it, shown below the quote (&quot;— Grace Hopper&quot;).</td></tr><tr><td><code>href</code></td><td><code>href</code></td><td>string</td><td></td><td>URL of the source: the inner blockquote's cite attribute.</td></tr><tr><td><code>color</code></td><td><code>color</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary.</td></tr><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>light</code> | <code>outline</code> | <code>filled</code></td><td><code>light</code></td><td>light: tinted background; outline: border and edge only; filled: solid color (a pull quote).</td></tr><tr><td><code>icon</code></td><td><code>icon</code></td><td>string</td><td><code>quote</code></td><td>Registry icon of the mark, or none. The icon slot replaces it.</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td><code>sm</code> | <code>md</code> | <code>lg</code></td><td><code>md</code></td><td>Text size (lg for a pull quote).</td></tr><tr><td><code>padding</code></td><td><code>padding</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md.</td></tr><tr><td><code>hideEdge</code></td><td><code>hide-edge</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>No colored edge on the start side (the tint, border and mark stay).</td></tr><tr><td><code>radius</code></td><td><code>radius</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Corner radius: xs…xl, none, or a CSS length. Default: md.</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>cite</code></td><td><code>cite</code></td><td>string</td><td></td><td>Who said it, shown below the quote (&quot;— Grace Hopper&quot;).</td></tr><tr><td><code>href</code></td><td><code>href</code></td><td>string</td><td></td><td>URL of the source: the inner blockquote's cite attribute.</td></tr><tr><td><code>color</code></td><td><code>color</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>A palette color or any CSS color, for the mark and the tint. Default: the primary.</td></tr><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>light</code> | <code>outline</code> | <code>filled</code></td><td><code>light</code></td><td>light: tinted background; outline: a border, no tint; filled: solid color (a pull quote).</td></tr><tr><td><code>icon</code></td><td><code>icon</code></td><td>string</td><td><code>quote</code></td><td>Registry icon of the mark, or none. The icon slot replaces it.</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td><code>sm</code> | <code>md</code> | <code>lg</code></td><td><code>md</code></td><td>Text size (lg for a pull quote).</td></tr><tr><td><code>padding</code></td><td><code>padding</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md.</td></tr><tr><td><code>radius</code></td><td><code>radius</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Corner radius: xs…xl, none, or a CSS length. Default: md.</td></tr></tbody></table></div>
 
 
 <div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>The quotation (text or paragraphs).</td></tr><tr><td><code>cite</code></td><td>Rich attribution, instead of cite.</td></tr><tr><td><code>icon</code></td><td>A custom mark, instead of icon.</td></tr></tbody></table></div>
@@ -6402,12 +6401,32 @@ hello from raylang
     <ray-statusbar-item slot="right">VM · fibers on</ray-statusbar-item>
   </ray-statusbar>
 </div>
+
+<div class="demo-caption">Sizes: xs, sm (the default), md, lg</div>
+<div style="display: grid; gap: 0.75rem">
+  <ray-statusbar size="xs">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">xs · 22px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar>
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">sm · 24px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar size="md">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">md · 28px</ray-statusbar-item>
+  </ray-statusbar>
+  <ray-statusbar size="lg">
+    <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item><ray-statusbar-item action label="Notifications"><ray-icon slot="icon" name="bell"></ray-icon>2</ray-statusbar-item>
+    <ray-statusbar-item slot="right">lg · 32px</ray-statusbar-item>
+  </ray-statusbar>
+</div>
 </div>
 <details class="source" data-code-src="code/statusbar.html"><summary>Code</summary>
 <div class="source-switch"><ray-segmented-control size="xs" aria-label="Language" value="html" data-source-switch><option value="html">HTML</option><option value="react">React</option><option value="vue">Vue</option></ray-segmented-control></div>
 <div class="source-body"><p class="source-status"><a href="../code/statusbar.html">Open the code</a></p></div></details>
 <h3><code>&lt;ray-statusbar&gt;</code></h3>
-<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>accent</code></td><td><code>default</code></td><td>accent: the primary color (e.g. while debugging).</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>accent</code></td><td><code>default</code></td><td>accent: the primary color (e.g. while debugging).</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td><code>xs</code> | <code>sm</code> | <code>md</code> | <code>lg</code></td><td><code>sm</code></td><td>The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.</td></tr></tbody></table></div>
 
 
 <div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>Items on the left.</td></tr><tr><td><code>right</code></td><td>Items on the right.</td></tr></tbody></table></div>

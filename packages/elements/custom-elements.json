@@ -17803,7 +17803,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary.",
+              "description": "A palette color or any CSS color, for the mark and the tint. Default: the primary.",
               "fieldName": "color"
             },
             {
@@ -17811,7 +17811,7 @@
               "type": {
                 "text": "\"light\" | \"outline\" | \"filled\""
               },
-              "description": "light: tinted background; outline: border and edge only; filled: solid color (a pull quote).",
+              "description": "light: tinted background; outline: a border, no tint; filled: solid color (a pull quote).",
               "fieldName": "variant",
               "default": "light"
             },
@@ -17840,14 +17840,6 @@
               },
               "description": "Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md.",
               "fieldName": "padding"
-            },
-            {
-              "name": "hide-edge",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "No colored edge on the start side (the tint, border and mark stay).",
-              "fieldName": "hideEdge"
             },
             {
               "name": "radius",
@@ -17885,7 +17877,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary.",
+              "description": "A palette color or any CSS color, for the mark and the tint. Default: the primary.",
               "attribute": "color",
               "reflects": true
             },
@@ -17895,7 +17887,7 @@
               "type": {
                 "text": "\"light\" | \"outline\" | \"filled\""
               },
-              "description": "light: tinted background; outline: border and edge only; filled: solid color (a pull quote).",
+              "description": "light: tinted background; outline: a border, no tint; filled: solid color (a pull quote).",
               "attribute": "variant",
               "reflects": true,
               "default": "light"
@@ -17930,16 +17922,6 @@
               },
               "description": "Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md.",
               "attribute": "padding",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hideEdge",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "No colored edge on the start side (the tint, border and mark stay).",
-              "attribute": "hide-edge",
               "reflects": true
             },
             {
@@ -24429,6 +24411,15 @@
               "description": "accent: the primary color (e.g. while debugging).",
               "fieldName": "variant",
               "default": "default"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+              },
+              "description": "The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.",
+              "fieldName": "size",
+              "default": "sm"
             }
           ],
           "members": [
@@ -24442,6 +24433,17 @@
               "attribute": "variant",
               "reflects": true,
               "default": "default"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\""
+              },
+              "description": "The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.",
+              "attribute": "size",
+              "reflects": true,
+              "default": "sm"
             }
           ],
           "events": [],

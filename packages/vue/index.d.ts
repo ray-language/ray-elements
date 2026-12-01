@@ -2101,9 +2101,9 @@ export interface RayBlockquoteProps {
   cite?: string;
   /** URL of the source: the inner blockquote's cite attribute. */
   href?: string;
-  /** A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary. */
+  /** A palette color or any CSS color, for the mark and the tint. Default: the primary. */
   color?: string;
-  /** light: tinted background; outline: border and edge only; filled: solid color (a pull quote). */
+  /** light: tinted background; outline: a border, no tint; filled: solid color (a pull quote). */
   variant?: "light" | "outline" | "filled";
   /** Registry icon of the mark, or none. The icon slot replaces it. */
   icon?: Ray.IconName;
@@ -2111,8 +2111,6 @@ export interface RayBlockquoteProps {
   size?: "sm" | "md" | "lg";
   /** Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md. */
   padding?: string;
-  /** No colored edge on the start side (the tint, border and mark stay). */
-  hideEdge?: boolean;
   /** Corner radius: xs…xl, none, or a CSS length. Default: md. */
   radius?: string;
 }
@@ -2761,6 +2759,8 @@ export declare const RayStack: DefineComponent<RayStackProps>;
 export interface RayStatusbarProps {
   /** accent: the primary color (e.g. while debugging). */
   variant?: "default" | "accent";
+  /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
+  size?: "xs" | "sm" | "md" | "lg";
 }
 /** <ray-statusbar> as a Vue component. */
 export declare const RayStatusbar: DefineComponent<RayStatusbarProps>;

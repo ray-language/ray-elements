@@ -2289,9 +2289,9 @@ export declare class RayBlockquote extends RayElement {
   cite: string | undefined;
   /** URL of the source: the inner blockquote's cite attribute. */
   href: string | undefined;
-  /** A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary. */
+  /** A palette color or any CSS color, for the mark and the tint. Default: the primary. */
   color: string | undefined;
-  /** light: tinted background; outline: border and edge only; filled: solid color (a pull quote). */
+  /** light: tinted background; outline: a border, no tint; filled: solid color (a pull quote). */
   variant: "light" | "outline" | "filled";
   /** Registry icon of the mark, or none. The icon slot replaces it. */
   icon: IconName;
@@ -2299,8 +2299,6 @@ export declare class RayBlockquote extends RayElement {
   size: "sm" | "md" | "lg";
   /** Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md. */
   padding: string | undefined;
-  /** No colored edge on the start side (the tint, border and mark stay). */
-  hideEdge: boolean | undefined;
   /** Corner radius: xs…xl, none, or a CSS length. Default: md. */
   radius: string | undefined;
 }
@@ -3087,6 +3085,8 @@ export declare class RayStack extends RayElement {
 export declare class RayStatusbar extends RayElement {
   /** accent: the primary color (e.g. while debugging). */
   variant: "default" | "accent";
+  /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
+  size: "xs" | "sm" | "md" | "lg";
 }
 /** <ray-statusbar-item> The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. */
 export declare class RayStatusbarItem extends RayElement {

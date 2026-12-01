@@ -282,6 +282,11 @@ pre.code code, .prose pre code { font-size: inherit; }
 /* A card in an example is nested in the stage's card: it takes the inset
    surface, a step darker in dark, as a card on a page reads. */
 .example ray-card:not([variant="filled"]) { --ray-card: var(--ray-inset); }
+/* The card page shows cards as they are: its stage is the page itself (the
+   same white in light, the dark page in dark) and the cards keep their own
+   color, not the nested one. */
+.example:has(> .demo-card-grid) { background: var(--ray-background); --ray-background: inherit; --ray-surface: inherit; }
+.example:has(> .demo-card-grid) ray-card:not([variant="filled"]) { --ray-card: inherit; }
 .source { border: 1px solid var(--ray-border); border-top: 0; border-radius: 0 0 var(--ray-radius-md) var(--ray-radius-md); background: var(--ray-code-background); }
 .source summary { padding: var(--ray-space-2) var(--ray-space-4); cursor: pointer; font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
 .source pre.code { border: 0; border-top: 1px solid var(--ray-border); border-radius: 0 0 var(--ray-radius-md) var(--ray-radius-md); }

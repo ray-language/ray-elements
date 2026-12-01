@@ -48,16 +48,14 @@ T.test("blockquote: rich attribution slot, color and variants", async (T) => {
   box.remove();
 });
 
-T.test("blockquote: padding and hide-edge", async (T) => {
+T.test("blockquote: padding, and no colored edge", async (T) => {
   const box = await mount(`<ray-blockquote padding="xs">Short.</ray-blockquote>`);
   const el = box.firstElementChild;
   const q = () => getComputedStyle(el.shadowRoot.querySelector("blockquote"));
   T.eq(q().paddingTop, "10px", "xs from the spacing scale (0.625rem)");
-  T.eq(q().borderInlineStartWidth, "3px", "a colored edge by default");
+  T.eq(q().borderInlineStartWidth, "0px", "no colored edge");
   el.padding = "24";
-  el.hideEdge = true;
   await T.settle();
   T.eq(q().paddingTop, "24px", "a number is px");
-  T.eq(q().borderInlineStartWidth, "0px", "hide-edge");
   box.remove();
 });

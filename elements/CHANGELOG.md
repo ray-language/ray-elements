@@ -7,6 +7,26 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-statusbar` `size`: xs (22px), sm (24px, the default), md (28px)
+  and lg (32px, with a larger text); the items' padding and icons follow.
+
+### Changed
+
+- `ray-blockquote` has no colored edge on its start side: the tint, the
+  border (outline) and the quote mark set it apart. `hide-edge` is gone
+  with it (there is no edge to hide).
+- `ray-carousel`: the previous/next buttons are translucent at rest (the
+  slide shows through, with a light blur) and turn solid on hover and
+  keyboard focus.
+
+### Fixed
+
+- `ray-slider`: the filled part reaches the track's edge, as in
+  `ray-progress`, instead of sitting inside the border ring and looking
+  thinner than the empty part.
+
 ## [0.34.0] - 2026-12-01
 
 ### Changed
