@@ -11,7 +11,8 @@ change the API.
 
 - `ray-scroll-area` in dark: the edge shadows that tell there is more to
   scroll were the foreground at 14 %, white there, so they lightened the
-  edge; they are black now (55 %) and shade it as in light.
+  edge; they are black now (32 %) and shade it as in light. Both themes
+  are softer: light goes from 14 % to 8 % of the foreground.
 
 ## [0.32.0] - 2026-11-30
 
