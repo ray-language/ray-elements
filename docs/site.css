@@ -340,6 +340,20 @@ pre.code code, .prose pre code { font-size: inherit; }
 .foundations .boxes { display: flex; flex-wrap: wrap; gap: var(--ray-space-4); }
 .foundations .box { display: flex; flex-direction: column; gap: var(--ray-space-2); align-items: center; }
 .foundations .box > div { width: 5rem; height: 5rem; background: var(--ray-primary-light); border: 2px solid var(--ray-primary); }
+.foundations .surfaces-demo { padding: var(--ray-space-6); background: var(--ray-background); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg); }
+.foundations .surfaces-demo code { font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
+.foundations .s-card { max-width: 30rem; overflow: hidden; background: var(--ray-card); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-default); }
+.foundations .s-head { padding: var(--ray-space-2) var(--ray-space-4); font-size: var(--ray-font-size-sm); font-weight: var(--ray-font-weight-semibold); background: var(--ray-subtle); border-bottom: 1px solid var(--ray-border); }
+.foundations .s-body { display: grid; gap: var(--ray-space-3); padding: var(--ray-space-4); }
+.foundations .s-field { padding: var(--ray-space-2) var(--ray-space-3); font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); background: var(--ray-field); border-radius: var(--ray-radius-md); }
+.foundations .s-inset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ray-space-2); padding: var(--ray-space-3); font-size: var(--ray-font-size-sm); background: var(--ray-inset); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); }
+.foundations .s-inset > span:first-child { flex: 1 1 100%; }
+.foundations .s-chip, .foundations .s-hover { padding: 0.125rem var(--ray-space-2); border-radius: var(--ray-radius-sm); }
+.foundations .s-chip { background: var(--ray-muted); }
+.foundations .s-hover { background: var(--ray-accent); }
+.foundations .surfaces-table { display: table; width: 100%; margin-top: var(--ray-space-4); font-size: var(--ray-font-size-sm); }
+.foundations .surfaces-table td { vertical-align: top; }
+.foundations .surfaces-table td:first-child { white-space: nowrap; }
 .foundations .shadow { width: 9rem; height: 6rem; display: flex; align-items: center; justify-content: center; background: var(--ray-card); border-radius: var(--ray-radius-default); }
 .foundations .ctrl { display: flex; align-items: center; padding: 0 var(--ray-space-3); border: 1px solid var(--ray-input); border-radius: var(--ray-radius-default); background: var(--ray-background); }
 .foundations .move { width: 2.5rem; height: 2.5rem; border-radius: var(--ray-radius-default); background: var(--ray-primary); }
