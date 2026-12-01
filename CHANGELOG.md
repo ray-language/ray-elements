@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-01
+
 ### Changed
 
 - Surfaces by role, second batch: `ray-table striped` and the
