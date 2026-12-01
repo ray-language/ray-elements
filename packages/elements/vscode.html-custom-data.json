@@ -8315,7 +8315,7 @@
     },
     {
       "name": "ray-separator",
-      "description": "A horizontal or vertical rule, optionally labeled (Mantine's Divider).",
+      "description": "A horizontal or vertical rule, optionally with a label, an icon or any content in the middle (Mantine's Divider).",
       "attributes": [
         {
           "name": "orientation",
@@ -8332,6 +8332,10 @@
         {
           "name": "label",
           "description": "Text in the middle of a horizontal rule."
+        },
+        {
+          "name": "icon",
+          "description": "An icon of the registry in the middle of a horizontal rule, alone or before the label (\"star\", \"calendar\")."
         },
         {
           "name": "label-position",

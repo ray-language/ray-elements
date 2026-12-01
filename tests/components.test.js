@@ -665,6 +665,24 @@ T.test("separator, spinner, badge: roles and parts", async (T) => {
   box.remove();
 });
 
+T.test("separator: an icon, slotted content or a label in the middle", async (T) => {
+  const box = await mount(`<ray-separator icon="star"></ray-separator><ray-separator icon="calendar" label="Today"></ray-separator><ray-separator><button>Show more</button></ray-separator><ray-separator></ray-separator>`);
+  const [icon, both, slotted, plain] = box.children;
+  await T.settle();
+  T.eq(inner(icon, ".labeled").hidden, false, "an icon alone shows the middle");
+  T.eq(inner(icon, ".line").hidden, true, "instead of the plain rule");
+  T.ok(inner(icon, ".icon svg"), "the icon is painted");
+  T.eq(inner(both, ".text").textContent, "Today", "the label after the icon");
+  T.ok(inner(both, ".icon svg"), "and the icon");
+  T.eq(inner(slotted, ".labeled").hidden, false, "slotted content shows the middle");
+  T.eq(inner(slotted, ".icon").hidden, true, "no icon without one");
+  T.eq(inner(plain, ".labeled").hidden, true, "nothing: the plain rule");
+  slotted.replaceChildren();
+  await T.settle();
+  T.eq(inner(slotted, ".labeled").hidden, true, "content removed: back to the plain rule");
+  box.remove();
+});
+
 T.test("input: time, date and datetime-local pickers keep the field's height and form value", async (T) => {
   const box = await mount(`<form><ray-input name="t" type="time" value="08:30" label="Time"></ray-input><ray-input name="d" type="date" label="Date"></ray-input><ray-input name="x" type="text" label="Text"></ray-input></form>`);
   const [time, date, text] = box.querySelectorAll("ray-input");

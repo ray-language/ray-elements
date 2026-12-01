@@ -1,5 +1,7 @@
-// <ray-separator>: a horizontal or vertical rule, optionally with a label
-// (Mantine's Divider).
+// <ray-separator>: a horizontal or vertical rule, optionally with a label,
+// an icon or any content in the middle (Mantine's Divider): label, icon (a
+// name of the icon registry) and the default slot (a ray-icon, an avatar, a
+// "Show more" button), in that order: icon, slot, label.
 
 import { RayElement, css, define } from "../../core/core.js";
 
@@ -27,6 +29,8 @@ const styles = css`
     color: var(--ray-muted-foreground);
   }
   .labeled::before, .labeled::after { content: ""; flex: 1; border-top: var(--_w) var(--_style) var(--_color); }
+  .icon { --ray-icon-size: 1rem; }
+  .text:empty { display: none; }
   /* start/end follow the writing direction; left/right are sides of the screen. */
   :host([label-position="start"]) .labeled::before,
   :host([label-position="left"]) .labeled:dir(ltr)::before,
@@ -41,21 +45,32 @@ export class RaySeparator extends RayElement {
   static properties = {
     orientation: { type: String, reflect: true, default: "horizontal" },
     label: { type: String, reflect: true },
+    icon: { type: String, reflect: true },
     labelPosition: { type: String, reflect: true, default: "center" },
     size: { type: String, reflect: true, default: "xs" },
     variant: { type: String, reflect: true, default: "solid" },
   };
   static styles = [styles];
-  static template = `<div class="line" part="line"></div><div class="labeled" part="label" hidden></div>`;
+  static template = `<div class="line" part="line"></div><div class="labeled" part="label" hidden><span class="icon" part="icon" data-ray-icon=""></span><slot></slot><span class="text"></span></div>`;
+
+  constructor() {
+    super();
+    this.$("slot").addEventListener("slotchange", () => this.requestUpdate());
+  }
 
   update() {
     const vertical = this.orientation === "vertical";
     this.setAttribute("role", "separator");
     this.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+    const icon = this.$(".icon");
+    icon.setAttribute("data-ray-icon", this.icon ?? "");
+    icon.hidden = !this.icon || this.icon === "none";
+    this.paintIcons();
+    this.$(".text").textContent = this.label ?? "";
+    const slotted = this.$("slot").assignedNodes().some((n) => n.nodeType === 1 || n.textContent.trim());
     const labeled = this.$(".labeled");
-    const showLabel = Boolean(this.label) && !vertical;
+    const showLabel = Boolean(this.label || !icon.hidden || slotted) && !vertical;
     labeled.hidden = !showLabel;
-    labeled.textContent = this.label ?? "";
     this.$(".line").hidden = showLabel;
   }
 }

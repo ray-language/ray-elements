@@ -23889,7 +23889,7 @@
           "name": "RaySeparator",
           "tagName": "ray-separator",
           "customElement": true,
-          "description": "A horizontal or vertical rule, optionally labeled (Mantine's Divider).",
+          "description": "A horizontal or vertical rule, optionally with a label, an icon or any content in the middle (Mantine's Divider).",
           "superclass": {
             "name": "RayElement"
           },
@@ -23910,6 +23910,14 @@
               },
               "description": "Text in the middle of a horizontal rule.",
               "fieldName": "label"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "An icon of the registry in the middle of a horizontal rule, alone or before the label (\"star\", \"calendar\").",
+              "fieldName": "icon"
             },
             {
               "name": "label-position",
@@ -23963,6 +23971,16 @@
             },
             {
               "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "An icon of the registry in the middle of a horizontal rule, alone or before the label (\"star\", \"calendar\").",
+              "attribute": "icon",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "labelPosition",
               "type": {
                 "text": "\"start\" | \"center\" | \"end\" | \"left\" | \"right\""
@@ -23996,15 +24014,24 @@
             }
           ],
           "events": [],
-          "slots": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Any content in the middle of a horizontal rule (a ray-icon, an avatar, a \"Show more\" button), between the icon and the label."
+            }
+          ],
           "cssParts": [
+            {
+              "name": "icon",
+              "description": "The icon."
+            },
             {
               "name": "line",
               "description": "The rule without label."
             },
             {
               "name": "label",
-              "description": "The labeled rule."
+              "description": "The rule with a label, an icon or content in the middle."
             }
           ]
         }

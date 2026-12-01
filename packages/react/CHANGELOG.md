@@ -16,6 +16,10 @@ change the API.
 - A `--ray-field` token: the background of a filled field, a veil (4 %
   black in light, 5 % white in dark) so it is one quiet step above
   whatever it sits on: the page, `--ray-subtle`, a card or a dialog.
+- `ray-separator` `icon` and a default slot: an icon of the registry, or
+  any content (a `ray-icon`, an avatar, a "Show more" button), in the
+  middle of a horizontal rule, alone or with the label (icon, slot,
+  label).
 
 ### Changed
 
