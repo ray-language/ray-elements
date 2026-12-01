@@ -7,6 +7,28 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- A `--ray-inset` token: a panel set into a card, a dialog or an
+  example (a settings list, a checkout's steps, a sidebar of links), a
+  step darker than the card in dark (#181818 on #1f1f1f) so it reads as
+  nested; the subtle step in light.
+- A `--ray-field` token: the background of a filled field, a veil (4 %
+  black in light, 5 % white in dark) so it is one quiet step above
+  whatever it sits on: the page, `--ray-subtle`, a card or a dialog.
+
+### Changed
+
+- Surfaces by role (**Looks different**, mostly in dark, where
+  `--ray-muted` is the border's own gray and made large areas a light
+  slab):
+  - on `--ray-field`: `ray-search`, the filled variant of the text
+    fields (`ray-input variant="filled"` and the rest), the search of
+    `ray-command-palette` and the track of `ray-segmented-control`. A
+    filled field inside a filled card no longer vanishes.
+  - on `--ray-subtle`: `ray-statusbar`, `ray-card variant="filled"` and
+    the drop zone of `ray-file-upload`.
+
 ## [0.32.0] - 2026-11-30
 
 ### Added
