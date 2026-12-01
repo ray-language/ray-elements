@@ -271,7 +271,13 @@ pre.code code, .prose pre code { font-size: inherit; }
   overflow-x: auto;
   border: 1px solid var(--ray-border);
   border-radius: var(--ray-radius-md) var(--ray-radius-md) 0 0;
-  background: var(--ray-background);
+  /* The stage is a panel of an app: the card color, a step off the page in
+     dark (the same in light). The components inside take it as their page
+     (--ray-background) and as the surface they paint over (--ray-surface),
+     so fields, rings and cut-outs match it instead of showing the page. */
+  background: var(--ray-card);
+  --ray-background: var(--ray-card);
+  --ray-surface: var(--ray-card);
 }
 .source { border: 1px solid var(--ray-border); border-top: 0; border-radius: 0 0 var(--ray-radius-md) var(--ray-radius-md); background: var(--ray-code-background); }
 .source summary { padding: var(--ray-space-2) var(--ray-space-4); cursor: pointer; font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
