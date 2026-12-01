@@ -177,7 +177,7 @@ T.test("variants: checkbox and radio outline, card variants", async (T) => {
   T.eq(ra.hasAttribute("data-outline"), true, "group variant reaches the radios");
   T.eq(rb.hasAttribute("data-outline"), false, "a radio's own variant wins");
   const [filled, outline] = box.querySelectorAll("ray-card");
-  T.eq(bgOf(inner(filled, ".card")), T.computed("background: var(--ray-muted)"), "filled card");
+  T.eq(bgOf(inner(filled, ".card")), T.computed("background: var(--ray-subtle)"), "filled card");
   T.eq(bgOf(inner(outline, ".card")), "rgba(0, 0, 0, 0)", "outline card: no fill");
   T.eq(getComputedStyle(inner(outline, ".card")).borderTopColor, T.computed("color: var(--ray-border)", "color"), "outline card: border");
   box.remove();

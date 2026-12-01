@@ -61,7 +61,7 @@ const styles = css`
     height: 2.75rem;
     margin: var(--ray-space-2);
     padding: 0 var(--ray-space-3);
-    background: var(--ray-muted);
+    background: var(--ray-field);
     /* Concentric with the dialog: its radius minus the margin. */
     border-radius: calc(var(--ray-radius-lg) - var(--ray-space-2));
   }

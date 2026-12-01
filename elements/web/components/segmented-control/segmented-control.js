@@ -18,7 +18,7 @@ const styles = css`
     /* Narrower than its labels, it shrinks and the labels end in an ellipsis. */
     min-width: 0;
     padding: 0.25rem;
-    background: var(--ray-muted);
+    background: var(--ray-field);
     border: 1px solid var(--ray-border);
     border-radius: var(--_r);
   }

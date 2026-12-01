@@ -300,3 +300,23 @@ T.test("toggle group: single, multiple, required, inheritance, roving tab stop a
   T.eq(style.values.join(), "bold", "reset restores the initial value");
   box.remove();
 });
+
+T.test("toggle group: a toggle turned off by a click does not cover its pressed neighbor's border", async (T) => {
+  const box = await mount(`<ray-toggle-group type="multiple" value="b,i" label="Style" variant="outline" color="gray"><ray-toggle value="b">B</ray-toggle><ray-toggle value="i">I</ray-toggle><ray-toggle value="u">U</ray-toggle></ray-toggle-group>`);
+  const [b, i] = box.querySelectorAll("ray-toggle");
+  await T.settle();
+  // A pointer press, then the click focuses and turns it off.
+  document.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+  i.focus();
+  i.click();
+  await T.settle();
+  T.eq(i.hasAttribute("pressed"), false, "turned off");
+  T.ok(Number(getComputedStyle(b).zIndex) > Number(getComputedStyle(i).zIndex), `the pressed one stays on top (${getComputedStyle(b).zIndex} > ${getComputedStyle(i).zIndex})`);
+  // From the keyboard the focused one comes on top (its ring shows).
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+  i.blur();
+  i.focus();
+  await T.settle();
+  T.eq(getComputedStyle(i).zIndex, "3", "focused from the keyboard, on top");
+  box.remove();
+});
