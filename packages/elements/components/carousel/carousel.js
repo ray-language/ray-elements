@@ -87,7 +87,7 @@ const styles = css`
     backdrop-filter: blur(6px);
     cursor: pointer;
     transform: translateY(-50%);
-    transition: opacity var(--ray-duration-fast) var(--ray-easing-standard), background var(--ray-duration-fast) var(--ray-easing-standard), border-color var(--ray-duration-fast) var(--ray-easing-standard);
+    transition: opacity var(--ray-duration-fast) var(--ray-easing-standard), background var(--ray-duration-base) var(--ray-easing-standard), border-color var(--ray-duration-base) var(--ray-easing-standard);
   }
   .control:hover:not(:disabled), .control:focus-visible { background: var(--ray-popover); border-color: var(--ray-border); }
   .control:disabled { opacity: 0; pointer-events: none; }
