@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-11-30
+
 ### Added
 
 - A `--ray-subtle` token: a quiet surface a step from the page, the same
