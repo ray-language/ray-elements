@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-01
+
 ### Added
 
 - `ray-statusbar` `size`: xs (22px), sm (24px, the default), md (28px)
