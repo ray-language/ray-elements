@@ -82,9 +82,9 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     <div class="demo-slide" style="background: var(--ray-yellow-light); color: var(--ray-yellow-light-color)">E</div>
   </ray-carousel>
   <ray-carousel label="Autoplay" autoplay="3000" loop hide-controls>
-    <div class="demo-slide" style="background: var(--ray-muted)">Every</div>
-    <div class="demo-slide" style="background: var(--ray-muted)">3 seconds</div>
-    <div class="demo-slide" style="background: var(--ray-muted)">(hover pauses)</div>
+    <div class="demo-slide" style="background: var(--ray-field)">Every</div>
+    <div class="demo-slide" style="background: var(--ray-field)">3 seconds</div>
+    <div class="demo-slide" style="background: var(--ray-field)">(hover pauses)</div>
   </ray-carousel>
 </div>
 ```
