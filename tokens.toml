@@ -372,6 +372,12 @@ dark = "{dark.4}"
 
 # Muted surfaces (filled inputs, tiles, code): in dark, a step above the card
 # so they stay visible on it.
+# A filled field (a search box, a filled input, a segmented control's
+# track): a veil, so it is one quiet step above whatever it sits on (the
+# page, --ray-subtle, a card or a dialog), in both schemes.
+[semantic.field]
+light = "{black / 4%}"
+dark = "{white / 5%}"
 [semantic.muted]
 light = "{gray.0}"
 dark = "{dark.6}"

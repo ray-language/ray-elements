@@ -407,7 +407,7 @@ T.test("search: clear, Escape, debounced ray-search, Enter, shortcut", async (T)
   T.eq(input.type, "search");
   T.eq(input.placeholder, "Search…", "default placeholder");
   T.eq(el.variant, "filled", "filled by default");
-  T.eq(getComputedStyle(inner(el, ".box")).backgroundColor, T.computed("background: var(--ray-muted)"), "with the filled look");
+  T.eq(getComputedStyle(inner(el, ".box")).backgroundColor, T.computed("background: var(--ray-field)"), "with the filled look");
   T.eq(input.getAttribute("aria-label"), "Search");
   T.eq(clear.hidden, true, "no clear button while empty");
   T.eq(hint.hidden, false, "shortcut hint while empty");
