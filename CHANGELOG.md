@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-11-30
+
 ### Added
 
 - A `--ray-inset` token: a panel set into a card, a dialog or an
