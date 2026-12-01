@@ -364,7 +364,7 @@ before upgrading.
 - [Attachment](https://elements.raylang.dev/components/attachment.md): `<ray-attachment>`, `<ray-attachments>` (Data display). A file in a composer, upload list or chat: thumbnail or type icon, name, size, upload progress, error, remove and download.
 - [Avatar](https://elements.raylang.dev/components/avatar.md): `<ray-avatar>` (Data display). An image, the initials of a name, or a placeholder icon.
 - [Badge](https://elements.raylang.dev/components/badge.md): `<ray-badge>` (Data display). A short status label.
-- [Blockquote](https://elements.raylang.dev/components/blockquote.md): `<ray-blockquote>` (Data display). A quotation set apart from the text (Mantine's Blockquote): a colored edge, a quote mark on it and the attribution below.
+- [Blockquote](https://elements.raylang.dev/components/blockquote.md): `<ray-blockquote>` (Data display). A quotation set apart from the text (Mantine's Blockquote): a tinted box, a quote mark on its corner and the attribution below.
 - [Carousel](https://elements.raylang.dev/components/carousel.md): `<ray-carousel>` (Data display). Slides in a scroll-snap viewport: native swipe and scrolling, previous/next controls, indicators, keyboard, loop and autoplay with a pause button.
 - [Code](https://elements.raylang.dev/components/code.md): `<ray-code>` (Data display). A block of source code: header with file name and language, copy button, line numbers, highlighted lines, diff lines, wrapping and a "show more" height.
 - [Icon](https://elements.raylang.dev/components/icon.md): `<ray-icon>` (Data display). An icon of the registry: the whole set (the components' too) changes with setIcons().

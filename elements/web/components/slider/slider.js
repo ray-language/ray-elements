@@ -63,14 +63,22 @@ const styles = css`
     cursor: pointer;
   }
   input:disabled { cursor: not-allowed; }
+  /* The track: a transparent border painted by the backgrounds, so the
+     fill (the top layer, over the border box) reaches the edge as
+     ray-progress does, while the empty part keeps its border ring. */
   input::-webkit-slider-runnable-track {
+    --_fill-to: right; /* physical */
+    box-sizing: border-box;
     height: var(--_track);
+    border: 1px solid transparent;
     border-radius: var(--ray-radius-full);
-    background: linear-gradient(to right, var(--_filled) var(--_pct), var(--ray-muted) var(--_pct)); /* physical */
-    box-shadow: inset 0 0 0 1px var(--ray-border);
+    background:
+      linear-gradient(to var(--_fill-to), var(--_filled) var(--_pct), transparent var(--_pct)) border-box,
+      linear-gradient(var(--ray-muted), var(--ray-muted)) padding-box,
+      linear-gradient(var(--ray-border), var(--ray-border)) border-box;
   }
   /* Right to left the native range runs from the right: so does its fill. */
-  input:dir(rtl)::-webkit-slider-runnable-track { background: linear-gradient(to left, var(--_filled) var(--_pct), var(--ray-muted) var(--_pct)); } /* physical */
+  input:dir(rtl)::-webkit-slider-runnable-track { --_fill-to: left; } /* physical */
   input::-moz-range-track { height: var(--_track); border-radius: var(--ray-radius-full); background: var(--ray-muted); }
   input::-moz-range-progress { height: var(--_track); border-radius: var(--ray-radius-full); background: var(--_filled); }
   input::-webkit-slider-thumb {
@@ -78,7 +86,7 @@ const styles = css`
     box-sizing: border-box;
     width: var(--_tl);
     height: var(--_ta);
-    margin-top: calc((var(--_track) - var(--_ta)) / 2);
+    margin-top: calc((var(--_track) - 2px - var(--_ta)) / 2); /* inside the track's border */
     background: var(--_tbg);
     border: var(--_tborder);
     border-radius: var(--_tradius);
@@ -134,9 +142,9 @@ const styles = css`
   :host([orientation="vertical"]) input::-webkit-slider-runnable-track {
     width: var(--_track);
     height: 100%;
-    background: linear-gradient(to top, var(--_filled) var(--_pct), var(--ray-muted) var(--_pct)); /* physical */
+    --_fill-to: top; /* physical */
   }
-  :host([orientation="vertical"]) input::-webkit-slider-thumb { width: var(--_ta); height: var(--_tl); margin-top: 0; margin-left: calc((var(--_track) - var(--_ta)) / 2); } /* physical */
+  :host([orientation="vertical"]) input::-webkit-slider-thumb { width: var(--_ta); height: var(--_tl); margin-top: 0; margin-left: calc((var(--_track) - 2px - var(--_ta)) / 2); } /* physical */
   :host([orientation="vertical"]) input::-moz-range-thumb { width: var(--_ta); height: var(--_tl); }
   :host([orientation="vertical"]) input::-moz-range-track { width: var(--_track); height: 100%; }
   :host([orientation="vertical"]) input::-moz-range-progress { width: var(--_track); height: auto; }
@@ -144,7 +152,7 @@ const styles = css`
   :host([orientation="vertical"]) .mark { inset-inline-start: auto; inset-inline-end: 0; bottom: var(--_at); display: flex; flex-direction: row-reverse; align-items: center; line-height: 1; transform: translateY(50%); } /* physical */
   :host([orientation="vertical"]) .mark::before { width: 0.25rem; height: 1px; margin: 0; margin-inline-start: 0.125rem; }
   /* thumb="cap": a plain slot, as on a desk (the cap shows the value). */
-  :host([thumb="cap"]) input::-webkit-slider-runnable-track { background: var(--ray-muted); }
+  :host([thumb="cap"]) input::-webkit-slider-runnable-track { --_filled: transparent; }
   :host([thumb="cap"]) input::-moz-range-progress { background: transparent; }
   /* The cap is dragged by the root, from where it is: the native range would
      jump to the pointer. scroll-margin carries the thumb's length to script. */
