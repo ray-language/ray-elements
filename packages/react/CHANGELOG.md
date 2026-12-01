@@ -7,6 +7,12 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-scroll-area` in dark: the edge shadows that tell there is more to
+  scroll were the foreground at 14 %, white there, so they lightened the
+  edge; they are black now (55 %) and shade it as in light.
+
 ## [0.32.0] - 2026-11-30
 
 ### Added
