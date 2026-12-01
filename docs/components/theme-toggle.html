@@ -46,24 +46,29 @@ if (location.protocol === "file:") window.__rayServeHint();
 <script type="importmap">{"imports": {"@raylang/elements": "./../elements.js"}}</script>
 <!-- site.js first: it registers the site's own icons before components paint. -->
 <script type="module" src="../site.js"></script>
+<link rel="modulepreload" href="../../src/components/button/button.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/icon-button/icon-button.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/segmented-control/segmented-control.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/select/select.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/switch/switch.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/badge/badge.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/icon/icon.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/group/group.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/theme-toggle/theme-toggle.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/core.js" fetchpriority="low">
-<link rel="modulepreload" href="../../src/components/button/button.js" fetchpriority="low">
-<link rel="modulepreload" href="../../src/core/direction.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/styles.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/core/direction.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/form.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/position.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/dismiss.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/motion.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/checkbox/checkbox.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/stack/stack.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/icons.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/strings.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/color.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/taper.js" fetchpriority="low">
-<script type="module" blocking="render">import "../../src/components/icon-button/icon-button.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/icon/icon.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
+<script type="module" blocking="render">import "../../src/components/button/button.js"; import "../../src/components/icon-button/icon-button.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/switch/switch.js"; import "../../src/components/badge/badge.js"; import "../../src/components/icon/icon.js"; import "../../src/components/group/group.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
 <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"href_matches": "*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
@@ -314,11 +319,89 @@ if (location.protocol === "file:") window.__rayServeHint();
 <h1 class="page-title">Theme toggle</h1>
 <p class="page-intro">Icon button that cycles the document theme: system, light, dark.</p>
 <p class="page-source"><a href="https://github.com/ray-language/ray-elements/tree/main/src/components/theme-toggle">Source on GitHub</a></p>
-<div class="example"><div class="demo-row">
+<div class="example"><div class="demo-caption">Sizes</div>
+<div class="demo-row">
   <ray-theme-toggle size="xs"></ray-theme-toggle>
   <ray-theme-toggle></ray-theme-toggle>
+  <ray-theme-toggle size="md"></ray-theme-toggle>
   <ray-theme-toggle size="lg"></ray-theme-toggle>
 </div>
+
+<div class="demo-caption">In an app's header, beside the other actions</div>
+<div class="demo-tt-header">
+  <strong>ray-remote</strong>
+  <span class="demo-tt-spacer"></span>
+  <ray-icon-button label="Notifications" color="gray"><ray-icon name="bell"></ray-icon></ray-icon-button>
+  <ray-icon-button label="Settings" color="gray"><ray-icon name="settings"></ray-icon></ray-icon-button>
+  <ray-theme-toggle class="demo-tt-quiet"></ray-theme-toggle>
+</div>
+<p class="demo-muted">Quiet, without its border: <code>ray-theme-toggle::part(button) { border-color: transparent; }</code>. Each click goes system → light → dark.</p>
+
+<div class="demo-caption">A settings row: the same choice spelled out, kept in sync</div>
+<div class="demo-tt-setting">
+  <div>
+    <div>Appearance</div>
+    <span class="demo-muted" id="demo-tt-readout">Follows the system</span>
+  </div>
+  <ray-segmented-control id="demo-tt-choice" size="sm" aria-label="Appearance">
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </ray-segmented-control>
+  <ray-theme-toggle></ray-theme-toggle>
+</div>
+<p class="demo-muted"><code>setTheme(value)</code> on change, and <code>onThemeChange()</code> to follow the toggle (and the system, while it is the choice).</p>
+
+<div class="demo-caption">A theme for one panel: setTheme(theme, { el })</div>
+<div class="demo-grid">
+  <div class="demo-tt-panel" data-theme="light" id="demo-tt-panel">
+    <ray-group justify="space-between">
+      <strong>Preview</strong>
+      <ray-badge variant="light" id="demo-tt-panel-badge">light</ray-badge>
+    </ray-group>
+    <ray-switch label="Notifications" checked></ray-switch>
+    <ray-group>
+      <ray-button size="xs">Save</ray-button>
+      <ray-button size="xs" variant="default" id="demo-tt-flip">Flip this panel</ray-button>
+    </ray-group>
+  </div>
+  <p class="demo-muted">The panel carries its own <code>data-theme</code>: it keeps its scheme whatever the page shows (an email preview, a print view, a chart exported in light). <code>persist: false</code> is the default off the document root, so the page's choice is not touched.</p>
+</div>
+
+<style>
+  .demo-tt-header { display: flex; align-items: center; gap: var(--ray-space-1); padding: var(--ray-space-2) var(--ray-space-3); background: var(--ray-subtle); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); }
+  .demo-tt-spacer { flex: 1; }
+  .demo-tt-quiet::part(button) { border-color: transparent; }
+  .demo-tt-setting { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ray-space-3); padding: var(--ray-space-3) var(--ray-space-4); background: var(--ray-inset); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); }
+  .demo-tt-setting > div:first-child { flex: 1; display: grid; gap: 0.125rem; min-width: 10rem; }
+  .demo-tt-panel { display: grid; gap: var(--ray-space-3); padding: var(--ray-space-4); color: var(--ray-foreground); background: var(--ray-card); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); }
+</style>
+
+<script type="module">
+  import { getTheme, setTheme, resolvedTheme, onThemeChange } from "../../src/core/core.js";
+
+  // The settings row: the segmented control sets the theme; the toggle and
+  // the system move it back.
+  const choice = document.getElementById("demo-tt-choice");
+  const readout = document.getElementById("demo-tt-readout");
+  const sync = () => {
+    const theme = getTheme();
+    choice.value = theme;
+    readout.textContent = theme === "system" ? `Follows the system (now ${resolvedTheme()})` : `Always ${theme}`;
+  };
+  choice.addEventListener("change", () => setTheme(choice.value));
+  onThemeChange(sync);
+  sync();
+
+  // One panel with its own theme.
+  const panel = document.getElementById("demo-tt-panel");
+  const badge = document.getElementById("demo-tt-panel-badge");
+  document.getElementById("demo-tt-flip").addEventListener("click", () => {
+    const next = getTheme(panel) === "dark" ? "light" : "dark";
+    setTheme(next, { el: panel });
+    badge.textContent = next;
+  });
+</script>
 </div>
 <details class="source" data-code-src="code/theme-toggle.html"><summary>Code</summary>
 <div class="source-switch"><ray-segmented-control size="xs" aria-label="Language" value="html" data-source-switch><option value="html">HTML</option><option value="react">React</option><option value="vue">Vue</option></ray-segmented-control></div>
