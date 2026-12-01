@@ -389,7 +389,7 @@ before upgrading.
 - [Grid](https://elements.raylang.dev/components/grid.md): `<ray-grid>` (Layout). A responsive grid: a column count per width (cols="1 sm:2 lg:4") measured on the grid itself, or as many columns of a minimum width as fit.
 - [Group](https://elements.raylang.dev/components/group.md): `<ray-group>` (Layout). Its children in a row (Mantine's Group): spaced by the space scale, centered, wrapping when they do not fit.
 - [Scroll area](https://elements.raylang.dev/components/scroll-area.md): `<ray-scroll-area>` (Layout). A box that scrolls its content with the native scrolling and a thin themed scrollbar (Mantine's ScrollArea).
-- [Separator](https://elements.raylang.dev/components/separator.md): `<ray-separator>` (Layout). A horizontal or vertical rule, optionally labeled (Mantine's Divider).
+- [Separator](https://elements.raylang.dev/components/separator.md): `<ray-separator>` (Layout). A horizontal or vertical rule, optionally with a label, an icon or any content in the middle (Mantine's Divider).
 - [Split](https://elements.raylang.dev/components/split.md): `<ray-split>` (Layout). Two panes with a draggable, keyboard-accessible divider (window splitter pattern); one pane has the size (the start one, or the end one with fixed="end": a docked inspector), which can be remembered.
 - [Stack](https://elements.raylang.dev/components/stack.md): `<ray-stack>` (Layout). Its children in a column, spaced by the space scale (Mantine's Stack): forms, panels, anything stacked.
 - [Status bar](https://elements.raylang.dev/components/statusbar.md): `<ray-statusbar>`, `<ray-statusbar-item>` (Layout). The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.

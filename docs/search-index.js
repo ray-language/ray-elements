@@ -855,7 +855,7 @@ export default [
   {
     "label": "Separator",
     "group": "Components · Layout",
-    "description": "A horizontal or vertical rule, optionally labeled (Mantine's Divider).",
+    "description": "A horizontal or vertical rule, optionally with a label, an icon or any content in the middle (Mantine's Divider).",
     "href": "components/separator.html",
     "keywords": [
       "separator",

@@ -1,7 +1,7 @@
 [component]
 name = "Separator"
 category = "Layout"
-summary = "A horizontal or vertical rule, optionally labeled (Mantine's Divider)."
+summary = "A horizontal or vertical rule, optionally with a label, an icon or any content in the middle (Mantine's Divider)."
 files = ["separator.js"]
 requires = []
 tags = ["ray-separator"]
@@ -21,6 +21,11 @@ description = "Direction of the rule."
 type = "string"
 reflect = true
 description = "Text in the middle of a horizontal rule."
+
+[ray-separator.properties.icon]
+type = "string"
+reflect = true
+description = "An icon of the registry in the middle of a horizontal rule, alone or before the label (\"star\", \"calendar\")."
 
 [ray-separator.properties.labelPosition]
 attribute = "label-position"
@@ -44,8 +49,14 @@ default = "solid"
 reflect = true
 description = "Line style."
 
+[ray-separator.slots.default]
+description = "Any content in the middle of a horizontal rule (a ray-icon, an avatar, a \"Show more\" button), between the icon and the label."
+
+[ray-separator.parts.icon]
+description = "The icon."
+
 [ray-separator.parts.line]
 description = "The rule without label."
 
 [ray-separator.parts.label]
-description = "The labeled rule."
+description = "The rule with a label, an icon or content in the middle."

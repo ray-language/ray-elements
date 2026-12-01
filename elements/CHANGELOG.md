@@ -7,6 +7,13 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-separator` `icon` and a default slot: an icon of the registry, or
+  any content (a `ray-icon`, an avatar, a "Show more" button), in the
+  middle of a horizontal rule, alone or with the label (icon, slot,
+  label).
+
 ## [0.32.0] - 2026-11-30
 
 ### Added

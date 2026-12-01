@@ -3020,12 +3020,14 @@ export interface RayScrollAreaEventMap extends HTMLElementEventMap {
 }
 
 // --- Separator (separator)
-/** <ray-separator> A horizontal or vertical rule, optionally labeled (Mantine's Divider). */
+/** <ray-separator> A horizontal or vertical rule, optionally with a label, an icon or any content in the middle (Mantine's Divider). */
 export declare class RaySeparator extends RayElement {
   /** Direction of the rule. */
   orientation: "horizontal" | "vertical";
   /** Text in the middle of a horizontal rule. */
   label: string | undefined;
+  /** An icon of the registry in the middle of a horizontal rule, alone or before the label ("star", "calendar"). */
+  icon: string | undefined;
   /** Where the label sits: start/end follow the writing direction; left/right are sides of the screen. */
   labelPosition: "start" | "center" | "end" | "left" | "right";
   /** Thickness (1–5px). */

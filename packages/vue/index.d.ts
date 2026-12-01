@@ -2712,6 +2712,8 @@ export interface RaySeparatorProps {
   orientation?: "horizontal" | "vertical";
   /** Text in the middle of a horizontal rule. */
   label?: string;
+  /** An icon of the registry in the middle of a horizontal rule, alone or before the label ("star", "calendar"). */
+  icon?: string;
   /** Where the label sits: start/end follow the writing direction; left/right are sides of the screen. */
   labelPosition?: "start" | "center" | "end" | "left" | "right";
   /** Thickness (1–5px). */

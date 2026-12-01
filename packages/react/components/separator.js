@@ -5,6 +5,6 @@ import { createComponent } from "../create.js";
 
 export const RaySeparator = /*#__PURE__*/ createComponent("ray-separator", {
   displayName: "RaySeparator",
-  properties: ["orientation", "label", "labelPosition", "size", "variant"],
+  properties: ["orientation", "label", "icon", "labelPosition", "size", "variant"],
   events: {  },
 });
