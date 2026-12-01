@@ -36,7 +36,7 @@ const styles = css`
     user-select: none;
     -webkit-user-select: none;
     border-radius: var(--ray-radius-md);
-    background: var(--ray-muted);
+    background: var(--ray-field);
     cursor: grab;
   }
   .stage.dragging { cursor: grabbing; }

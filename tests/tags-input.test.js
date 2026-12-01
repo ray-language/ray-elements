@@ -198,3 +198,13 @@ T.test("combobox: chips keep their look with the shared styles", async (T) => {
   T.eq(getComputedStyle(inner(cb, ".clear")).width, "22px", "the clear button keeps its own size");
   box.remove();
 });
+
+T.test("tags input: in a filled field the chips take the raised surface", async (T) => {
+  const box = await mount(`<ray-tags-input variant="filled" value="a,b"></ray-tags-input>`);
+  const el = box.firstElementChild;
+  const chip = inner(el, ".chip");
+  T.eq(getComputedStyle(chip).backgroundColor, T.computed("background: var(--ray-raised)"), "a step above the field's veil");
+  el.removeAttribute("variant");
+  T.eq(getComputedStyle(chip).backgroundColor, T.computed("background: var(--ray-muted)"), "muted elsewhere");
+  box.remove();
+});
