@@ -20,7 +20,7 @@ Texts (`setStrings`; English):
 
 - `spinner.label`: Loading
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.34.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.35.0.
 
 ## Example
 
