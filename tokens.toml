@@ -364,14 +364,13 @@ dark = "{white / 3%}"
 light = "{gray.1}"
 dark = "{white / 7%}"
 
-# A raised surface on a muted one: the active segment of a segmented control.
+# A raised surface on a muted one: the active segment of a segmented control;
+# in dark also the tooltip (a light slab there glared on the dark page).
 # Dark: lighter than its track (a darker "hole" would read as pressed in).
 [semantic.raised]
 light = "{white}"
 dark = "{dark.4}"
 
-# Muted surfaces (filled inputs, tiles, code): in dark, a step above the card
-# so they stay visible on it.
 # A panel set into a card, a dialog or an example (a settings list, a
 # checkout's steps, a sidebar of links): a step darker than the card in
 # dark, so it reads as nested; in light the subtle step under white.
@@ -384,11 +383,11 @@ dark = "color-mix(in srgb, {dark.8} 40%, {dark.9})"
 [semantic.field]
 light = "{black / 4%}"
 dark = "{white / 5%}"
+# Muted surfaces (tracks, chips, kbd, code, disabled fills): in dark, a step
+# above the card so they stay visible on it.
 [semantic.muted]
 light = "{gray.0}"
 dark = "{dark.6}"
-# Secondary text (descriptions, placeholders, captions): clearly dimmer than
-# foreground, still AA on background, card and muted.
 # A quiet surface a step from the page, the same step in both schemes: an
 # app's frame (header, status bar, a doc tab bar), a band, the head of a
 # card, a panel's footer. Dark mixes less of muted, which sits several steps
@@ -403,6 +402,8 @@ dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"
 [semantic.sidebar]
 light = "color-mix(in srgb, {gray.0} 70%, {white})"
 dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"
+# Secondary text (descriptions, placeholders, captions): clearly dimmer than
+# foreground, still AA on background, card and muted.
 [semantic.muted-foreground]
 light = "color-mix(in srgb, {gray.7} 50%, {gray.6})"
 dark = "color-mix(in srgb, {dark.1} 75%, {dark.2})"

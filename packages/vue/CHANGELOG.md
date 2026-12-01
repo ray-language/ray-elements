@@ -7,6 +7,12 @@ change the API.
 
 ## [Unreleased]
 
+### Changed
+
+- `ray-tooltip` in dark: a raised gray (`--ray-raised`) with light text
+  instead of a white slab, which glared on the dark page. Light keeps the
+  inverted slab.
+
 ## [0.33.0] - 2026-11-30
 
 ### Added
