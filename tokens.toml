@@ -377,10 +377,17 @@ light = "{gray.0}"
 dark = "{dark.6}"
 # Secondary text (descriptions, placeholders, captions): clearly dimmer than
 # foreground, still AA on background, card and muted.
-# The app's frame (ray-sidebar; also for an app's own header or status bar):
-# a quiet step from the page in both schemes. Dark mixes less of muted, which
-# sits several steps above the page there (one in light), so the step stays
-# as gentle and the border still shows against it.
+# A quiet surface a step from the page, the same step in both schemes: an
+# app's frame (header, status bar, a doc tab bar), a band, the head of a
+# card, a panel's footer. Dark mixes less of muted, which sits several steps
+# above the page there (one in light), so the step stays as gentle, the
+# border still shows against it, and muted things on it (chips, the open doc
+# tab, inputs) still stand out.
+[semantic.subtle]
+light = "color-mix(in srgb, {gray.0} 70%, {white})"
+dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"
+# The app's frame (ray-sidebar): the same value as subtle, as its own token
+# so an app can tint its frame alone.
 [semantic.sidebar]
 light = "color-mix(in srgb, {gray.0} 70%, {white})"
 dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"

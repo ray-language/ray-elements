@@ -168,7 +168,9 @@ green a check, red an error, yellow a warning, others info).
   { variant: "light" } } })`.
 - Surfaces: `--ray-background` (the page), `--ray-card` (cards, dialogs,
   drawers), `--ray-sidebar` (the app's frame: `ray-sidebar`, and your own
-  header or status bar), `--ray-muted` (filled inputs, tiles). `ray-dialog`,
+  header or status bar), `--ray-subtle` (the same quiet step for any
+  surface: a card's head, a band, a panel's footer, a doc tab bar),
+  `--ray-muted` (filled inputs, tiles, chips). `ray-dialog`,
   `ray-drawer` and `ray-card` set `--ray-surface` to their color for what
   must paint over it (a `ray-table`'s sticky header); set it on your own
   panels too.
@@ -4259,6 +4261,7 @@ semantic:
 - `--ray-default-hover`: #f1f3f5 / color-mix(in srgb, #ffffff 7%, transparent)
 - `--ray-raised`: #ffffff / #424242
 - `--ray-muted`: #f8f9fa / #2e2e2e
+- `--ray-subtle`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
 - `--ray-sidebar`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
 - `--ray-muted-foreground`: color-mix(in srgb, #495057 50%, #868e96) / color-mix(in srgb, #b8b8b8 75%, #828282)
 - `--ray-accent`: #f1f3f5 / color-mix(in srgb, #ffffff 6%, transparent)

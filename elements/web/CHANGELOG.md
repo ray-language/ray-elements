@@ -7,6 +7,15 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- A `--ray-subtle` token: a quiet surface a step from the page, the same
+  step in both themes (the value of `--ray-sidebar`), for a card's head,
+  a band, a panel's footer or a doc tab bar. `--ray-muted` stays for
+  filled inputs, tiles and chips, which stand out on it. The site uses it
+  for the catalog cards' previews, the alternate bands and the example
+  bars.
+
 ### Changed
 
 - Dark theme: **Looks different:** hovers and focus are quieter.
