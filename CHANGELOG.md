@@ -28,6 +28,16 @@ change the API.
     filled field inside a filled card no longer vanishes.
   - on `--ray-subtle`: `ray-statusbar`, `ray-card variant="filled"` and
     the drop zone of `ray-file-upload`.
+- `ray-toggle variant="outline"` in dark: **Looks different:** a pressed
+  toggle's border mixes 40 % of its color instead of 65 %; with
+  `color="gray"` it was a near-white edge.
+
+### Fixed
+
+- `ray-toggle-group` (and any `ray-button-group` of toggles): a toggle
+  turned off by a click no longer covers its pressed neighbor's colored
+  border (it kept the focus, which put it on top). From the keyboard the
+  focused one still comes on top, so its ring shows.
 
 ## [0.32.0] - 2026-11-30
 
