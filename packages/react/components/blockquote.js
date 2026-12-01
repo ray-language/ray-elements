@@ -5,6 +5,6 @@ import { createComponent } from "../create.js";
 
 export const RayBlockquote = /*#__PURE__*/ createComponent("ray-blockquote", {
   displayName: "RayBlockquote",
-  properties: ["cite", "href", "color", "variant", "icon", "size", "padding", "hideEdge", "radius"],
+  properties: ["cite", "href", "color", "variant", "icon", "size", "padding", "radius"],
   events: {  },
 });

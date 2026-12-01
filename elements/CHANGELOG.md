@@ -7,6 +7,12 @@ change the API.
 
 ## [Unreleased]
 
+### Changed
+
+- `ray-blockquote` has no colored edge on its start side: the tint, the
+  border (outline) and the quote mark set it apart. `hide-edge` is gone
+  with it (there is no edge to hide).
+
 ## [0.34.0] - 2026-12-01
 
 ### Changed

@@ -1,6 +1,6 @@
 # Blockquote
 
-A quotation set apart from the text (Mantine's Blockquote): a colored edge, a quote mark on it and the attribution below. A real <blockquote> inside, with the source's URL as its cite.
+A quotation set apart from the text (Mantine's Blockquote): a tinted box, a quote mark on its corner and the attribution below. A real <blockquote> inside, with the source's URL as its cite.
 
 Import: `import "@raylang/elements/blockquote";` · Category: Data display
 
@@ -12,12 +12,11 @@ Properties:
 
 - `cite`: string. Who said it, shown below the quote ("— Grace Hopper").
 - `href`: string. URL of the source: the inner blockquote's cite attribute.
-- `color`: string, reflects. A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary.
-- `variant`: `light` | `outline` | `filled`, default `light`, reflects. light: tinted background; outline: border and edge only; filled: solid color (a pull quote).
+- `color`: string, reflects. A palette color or any CSS color, for the mark and the tint. Default: the primary.
+- `variant`: `light` | `outline` | `filled`, default `light`, reflects. light: tinted background; outline: a border, no tint; filled: solid color (a pull quote).
 - `icon`: `IconName`, default `quote`. Registry icon of the mark, or none. The icon slot replaces it.
 - `size`: `sm` | `md` | `lg`, default `md`, reflects. Text size (lg for a pull quote).
 - `padding`: string, reflects. Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md.
-- `hideEdge` (attribute `hide-edge`): boolean, reflects. No colored edge on the start side (the tint, border and mark stay).
 - `radius`: string, reflects. Corner radius: xs…xl, none, or a CSS length. Default: md.
 
 Slots:
@@ -52,12 +51,11 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
   <ray-blockquote color="red" icon="alert-triangle" cite="— The raylang manual">A closure stored in a variable cannot cross a fiber boundary in a native build.</ray-blockquote>
 </div>
 
-<div class="demo-caption">Spacing and edge</div>
+<div class="demo-caption">Spacing</div>
 <div class="demo-grid demo-quotes">
   <ray-blockquote padding="xs" size="sm" cite="padding=&quot;xs&quot;">Compact, for dense panels and sidebars.</ray-blockquote>
   <ray-blockquote padding="lg" cite="padding=&quot;lg&quot;">Roomy, for a quote that leads a section.</ray-blockquote>
-  <ray-blockquote hide-edge color="teal" cite="hide-edge">Only the tint and the mark, no colored edge.</ray-blockquote>
-  <ray-blockquote hide-edge icon="none" variant="outline" color="gray" cite="hide-edge · icon=&quot;none&quot; · outline">The plainest one: a bordered box.</ray-blockquote>
+  <ray-blockquote icon="none" variant="outline" color="gray" cite="icon=&quot;none&quot; · outline">The plainest one: a bordered box.</ray-blockquote>
 </div>
 
 <div class="demo-caption">A testimonial</div>

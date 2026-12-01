@@ -1,7 +1,7 @@
 [component]
 name = "Blockquote"
 category = "Data display"
-summary = "A quotation set apart from the text (Mantine's Blockquote): a colored edge, a quote mark on it and the attribution below. A real <blockquote> inside, with the source's URL as its cite."
+summary = "A quotation set apart from the text (Mantine's Blockquote): a tinted box, a quote mark on its corner and the attribution below. A real <blockquote> inside, with the source's URL as its cite."
 files = ["blockquote.js"]
 requires = []
 tags = ["ray-blockquote"]
@@ -22,14 +22,14 @@ description = "URL of the source: the inner blockquote's cite attribute."
 [ray-blockquote.properties.color]
 type = "string"
 reflect = true
-description = "A palette color or any CSS color, for the edge, the mark and the tint. Default: the primary."
+description = "A palette color or any CSS color, for the mark and the tint. Default: the primary."
 
 [ray-blockquote.properties.variant]
 type = "string"
 values = ["light", "outline", "filled"]
 default = "light"
 reflect = true
-description = "light: tinted background; outline: border and edge only; filled: solid color (a pull quote)."
+description = "light: tinted background; outline: a border, no tint; filled: solid color (a pull quote)."
 
 [ray-blockquote.properties.icon]
 type = "string"
@@ -48,12 +48,6 @@ description = "Text size (lg for a pull quote)."
 type = "string"
 reflect = true
 description = "Inner spacing: xs…xl (the spacing scale), px as a number, or a CSS length. Default: md."
-
-[ray-blockquote.properties.hideEdge]
-attribute = "hide-edge"
-type = "boolean"
-reflect = true
-description = "No colored edge on the start side (the tint, border and mark stay)."
 
 [ray-blockquote.properties.radius]
 type = "string"
