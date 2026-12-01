@@ -4,6 +4,6 @@ import "@raylang/elements/blockquote";
 import { createComponent } from "../create.js";
 
 export const RayBlockquote = /*#__PURE__*/ createComponent("RayBlockquote", "ray-blockquote", {
-  properties: ["cite", "href", "color", "variant", "icon", "size", "padding", "hideEdge", "radius"],
-  booleans: ["hideEdge"],
+  properties: ["cite", "href", "color", "variant", "icon", "size", "padding", "radius"],
+  booleans: [],
 });
