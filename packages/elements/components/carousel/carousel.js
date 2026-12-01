@@ -77,17 +77,19 @@ const styles = css`
     height: 2rem;
     padding: 0;
     color: var(--ray-popover-foreground);
-    background: var(--ray-popover);
-    border: 1px solid var(--ray-border);
+    /* At rest the slide shows through (a light blur keeps the arrow
+       readable on any picture); on hover the button turns solid. */
+    background: color-mix(in srgb, var(--ray-popover) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ray-border) 60%, transparent);
     border-radius: var(--ray-radius-full);
     box-shadow: var(--ray-shadow-sm);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     cursor: pointer;
     transform: translateY(-50%);
-    transition: opacity var(--ray-duration-fast) var(--ray-easing-standard), background var(--ray-duration-fast) var(--ray-easing-standard);
+    transition: opacity var(--ray-duration-fast) var(--ray-easing-standard), background var(--ray-duration-base) var(--ray-easing-standard), border-color var(--ray-duration-base) var(--ray-easing-standard);
   }
-  /* Over the slide, on its own surface: the accent in light; in dark a
-     step darker than the arrow at rest, which reads as pressed in. */
-  .control:hover:not(:disabled) { background: light-dark(var(--ray-accent), color-mix(in srgb, var(--ray-popover), black 35%)); }
+  .control:hover:not(:disabled), .control:focus-visible { background: var(--ray-popover); border-color: var(--ray-border); }
   .control:disabled { opacity: 0; pointer-events: none; }
   .control svg { width: 1rem; height: 1rem; }
   .prev { inset-inline-start: var(--ray-space-2); }
