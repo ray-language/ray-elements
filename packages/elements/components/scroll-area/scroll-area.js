@@ -12,7 +12,10 @@ import { isRtl } from "../../core/direction.js";
 const styles = css`
   :host {
     --_thumb: color-mix(in srgb, var(--ray-foreground) 28%, transparent);
-    --_shadow: color-mix(in srgb, var(--ray-foreground) 14%, transparent);
+    /* A shadow is dark in both themes: the foreground (white in dark)
+       lightened the edge there instead of shading it. Dark needs more of it
+       to show on a dark surface. */
+    --_shadow: light-dark(color-mix(in srgb, var(--ray-foreground) 8%, transparent), rgb(0 0 0 / 0.32));
     position: relative;
     display: block;
     min-width: 0;

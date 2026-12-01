@@ -38,6 +38,10 @@ change the API.
   turned off by a click no longer covers its pressed neighbor's colored
   border (it kept the focus, which put it on top). From the keyboard the
   focused one still comes on top, so its ring shows.
+- `ray-scroll-area` in dark: the edge shadows that tell there is more to
+  scroll were the foreground at 14 %, white there, so they lightened the
+  edge; they are black now (32 %) and shade it as in light. Both themes
+  are softer: light goes from 14 % to 8 % of the foreground.
 
 ## [0.32.0] - 2026-11-30
 
