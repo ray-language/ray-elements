@@ -3087,6 +3087,8 @@ export declare class RayStack extends RayElement {
 export declare class RayStatusbar extends RayElement {
   /** accent: the primary color (e.g. while debugging). */
   variant: "default" | "accent";
+  /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
+  size: "xs" | "sm" | "md" | "lg";
 }
 /** <ray-statusbar-item> The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. */
 export declare class RayStatusbarItem extends RayElement {

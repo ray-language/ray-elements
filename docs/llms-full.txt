@@ -4187,6 +4187,7 @@ Import: `import "@raylang/elements/statusbar";` · Category: Layout
 Properties:
 
 - `variant`: `default` | `accent`, default `default`, reflects. accent: the primary color (e.g. while debugging).
+- `size`: `xs` | `sm` | `md` | `lg`, default `sm`, reflects. The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.
 
 Slots:
 

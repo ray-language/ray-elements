@@ -12,14 +12,20 @@ const STRINGS = {
 defineStrings(STRINGS);
 
 const barStyles = css`
+  /* size: small steps between a compact editor bar and a roomy one. The
+     items inherit the icon size (--_sb-icon) and the item padding. */
+  :host { --_h: 1.5rem; --_fs: var(--ray-font-size-xs); --_sb-icon: 0.875rem; --_sb-px: var(--ray-space-2); }
+  :host([size="xs"]) { --_h: 1.375rem; --_sb-icon: 0.75rem; --_sb-px: 0.375rem; }
+  :host([size="md"]) { --_h: 1.75rem; --_sb-icon: 0.9375rem; --_sb-px: 0.625rem; }
+  :host([size="lg"]) { --_h: 2rem; --_fs: var(--ray-font-size-sm); --_sb-icon: 1rem; --_sb-px: var(--ray-space-3); }
   :host {
     display: flex;
     align-items: stretch;
     justify-content: space-between;
     gap: var(--ray-space-4);
-    min-height: 1.5rem;
+    min-height: var(--_h);
     padding: 0 var(--ray-space-2);
-    font-size: var(--ray-font-size-xs);
+    font-size: var(--_fs);
     color: var(--ray-muted-foreground);
     background: var(--ray-subtle);
     border-top: 1px solid var(--ray-border);
@@ -39,6 +45,7 @@ const barStyles = css`
 export class RayStatusbar extends RayElement {
   static properties = {
     variant: { type: String, reflect: true, default: "default" },
+    size: { type: String, reflect: true, default: "sm" },
   };
   static styles = [barStyles];
   static template = `<div class="side" part="left"><slot></slot></div><div class="side" part="right"><slot name="right"></slot></div>`;
@@ -67,7 +74,7 @@ const itemStyles = css`
     align-items: center;
     gap: var(--ray-space-1);
     min-width: 0;
-    padding: 0 var(--ray-space-2);
+    padding: 0 var(--_sb-px, var(--ray-space-2));
     font: inherit;
     color: inherit;
     white-space: nowrap;
@@ -81,7 +88,8 @@ const itemStyles = css`
   :host([color]) .item { color: var(--_light-color); }
   .icon { display: inline-flex; }
   .icon:not([data-filled]) { display: none; }
-  ::slotted(svg) { width: 0.875rem; height: 0.875rem; }
+  ::slotted(svg) { width: var(--_sb-icon, 0.875rem); height: var(--_sb-icon, 0.875rem); }
+  ::slotted(ray-icon) { --ray-icon-size: var(--_sb-icon, 0.875rem); }
 `;
 
 export class RayStatusbarItem extends RayElement {

@@ -2760,6 +2760,8 @@ export declare const RayStack: React.ForwardRefExoticComponent<RayStackProps & R
 export interface RayStatusbarOwnProps {
   /** accent: the primary color (e.g. while debugging). */
   variant?: "default" | "accent";
+  /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
+  size?: "xs" | "sm" | "md" | "lg";
 }
 export type RayStatusbarProps = RayStatusbarOwnProps & Omit<React.HTMLAttributes<Ray.RayStatusbar>, keyof RayStatusbarOwnProps> & { children?: React.ReactNode };
 /** <ray-statusbar> as a React component. */

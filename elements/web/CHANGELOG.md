@@ -7,6 +7,11 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-statusbar` `size`: xs (22px), sm (24px, the default), md (28px)
+  and lg (32px, with a larger text); the items' padding and icons follow.
+
 ## [0.34.0] - 2026-12-01
 
 ### Changed
