@@ -37,7 +37,9 @@ const styles = css`
   /* outline */
   .button[data-toggle="outline"] { border-color: var(--ray-border); }
   .button[data-toggle="outline"]:not([data-disabled]):hover { background: var(--ray-default-hover); }
-  .button[data-toggle="outline"][aria-pressed="true"] { border-color: color-mix(in srgb, var(--_outline) 65%, var(--ray-border)); background: var(--_light); color: var(--_light-color); }
+  /* Dark mixes less of the color: a light gray (color="gray") at 65 % was
+     a near-white edge there. */
+  .button[data-toggle="outline"][aria-pressed="true"] { border-color: light-dark(color-mix(in srgb, var(--_outline) 65%, var(--ray-border)), color-mix(in srgb, var(--_outline) 40%, var(--ray-border))); background: var(--_light); color: var(--_light-color); }
   .button[data-toggle="outline"][aria-pressed="true"]:not([data-disabled]):hover { background: var(--_light-hover); }
 
   /* light */

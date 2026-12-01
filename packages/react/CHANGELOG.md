@@ -7,6 +7,19 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-toggle-group` (and any `ray-button-group` of toggles): a toggle
+  turned off by a click no longer covers its pressed neighbor's colored
+  border (it kept the focus, which put it on top). From the keyboard the
+  focused one still comes on top, so its ring shows.
+
+### Changed
+
+- `ray-toggle variant="outline"` in dark: **Looks different:** a pressed
+  toggle's border mixes 40 % of its color instead of 65 %; with
+  `color="gray"` it was a near-white edge.
+
 ## [0.32.0] - 2026-11-30
 
 ### Added

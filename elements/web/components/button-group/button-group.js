@@ -5,6 +5,7 @@
 // boxes) and overlaps their borders.
 
 import { RayElement, css, define } from "../../core/core.js";
+import { byKeyboard } from "../../core/focus.js";
 
 const styles = css`
   :host { display: inline-flex; vertical-align: middle; isolation: isolate; }
@@ -18,6 +19,9 @@ const styles = css`
      nor flicker as the pointer moves over them. */
   ::slotted([pressed]) { z-index: 2; }
   ::slotted(:focus-within), ::slotted(:focus) { z-index: 3; }
+  /* Focused by a click and not pressed (a toggle just turned off): no ring
+     to show, so it must not cover a pressed neighbor's colored border. */
+  ::slotted([data-pointer-focus]:not([pressed])) { z-index: 1; }
 
   /* Horizontal: square the inside corners, overlap the 1px borders. */
   :host(:not([orientation="vertical"])) ::slotted(:not(:first-child)) {
@@ -55,6 +59,14 @@ export class RayButtonGroup extends RayElement {
   };
   static styles = [styles];
   static template = `<slot></slot>`;
+
+  constructor() {
+    super();
+    // Which child a click focused (see data-pointer-focus in the styles).
+    const child = (e) => e.composedPath().find((n) => n.parentElement === this);
+    this.addEventListener("focusin", (e) => child(e)?.toggleAttribute("data-pointer-focus", !byKeyboard()));
+    this.addEventListener("focusout", (e) => child(e)?.removeAttribute("data-pointer-focus"));
+  }
 
   connectedCallback() {
     super.connectedCallback();
