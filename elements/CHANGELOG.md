@@ -13,6 +13,12 @@ change the API.
   slide shows through, with a light blur) and turn solid on hover and
   keyboard focus.
 
+### Fixed
+
+- `ray-slider`: the filled part reaches the track's edge, as in
+  `ray-progress`, instead of sitting inside the border ring and looking
+  thinner than the empty part.
+
 ## [0.34.0] - 2026-12-01
 
 ### Changed
