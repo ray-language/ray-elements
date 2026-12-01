@@ -21,7 +21,7 @@ const barStyles = css`
     padding: 0 var(--ray-space-2);
     font-size: var(--ray-font-size-xs);
     color: var(--ray-muted-foreground);
-    background: var(--ray-muted);
+    background: var(--ray-subtle);
     border-top: 1px solid var(--ray-border);
     user-select: none;
   }

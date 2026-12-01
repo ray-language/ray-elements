@@ -48,7 +48,7 @@ Shared rules (loading, slots, forms, events, theme, React and Vue): https://elem
 The markup of the site's live example (the `demo-*` classes are the site's, not ray-elements's).
 
 ```html
-<nav style="width: 16rem; display: grid; gap: 0.125rem">
+<nav style="width: 16rem; display: grid; gap: 0.125rem; padding: var(--ray-space-2); background: var(--ray-inset); border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg)">
   <ray-nav-link label="Dashboard" href="#nav-link" active>
     <svg slot="left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
   </ray-nav-link>

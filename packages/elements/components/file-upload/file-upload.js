@@ -54,7 +54,7 @@ defineStrings(STRINGS);
 const styles = css`
   :host {
     --_fs: var(--ray-font-size-sm);
-    --_zone-bg: color-mix(in srgb, var(--ray-muted) 45%, var(--ray-background));
+    --_zone-bg: var(--ray-subtle);
     --_dash: color-mix(in srgb, var(--ray-muted-foreground) 40%, var(--ray-border));
   }
   .zone {

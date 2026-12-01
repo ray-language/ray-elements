@@ -7,18 +7,37 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- A `--ray-inset` token: a panel set into a card, a dialog or an
+  example (a settings list, a checkout's steps, a sidebar of links), a
+  step darker than the card in dark (#181818 on #1f1f1f) so it reads as
+  nested; the subtle step in light.
+- A `--ray-field` token: the background of a filled field, a veil (4 %
+  black in light, 5 % white in dark) so it is one quiet step above
+  whatever it sits on: the page, `--ray-subtle`, a card or a dialog.
+
+### Changed
+
+- Surfaces by role (**Looks different**, mostly in dark, where
+  `--ray-muted` is the border's own gray and made large areas a light
+  slab):
+  - on `--ray-field`: `ray-search`, the filled variant of the text
+    fields (`ray-input variant="filled"` and the rest), the search of
+    `ray-command-palette` and the track of `ray-segmented-control`. A
+    filled field inside a filled card no longer vanishes.
+  - on `--ray-subtle`: `ray-statusbar`, `ray-card variant="filled"` and
+    the drop zone of `ray-file-upload`.
+- `ray-toggle variant="outline"` in dark: **Looks different:** a pressed
+  toggle's border mixes 40 % of its color instead of 65 %; with
+  `color="gray"` it was a near-white edge.
+
 ### Fixed
 
 - `ray-toggle-group` (and any `ray-button-group` of toggles): a toggle
   turned off by a click no longer covers its pressed neighbor's colored
   border (it kept the focus, which put it on top). From the keyboard the
   focused one still comes on top, so its ring shows.
-
-### Changed
-
-- `ray-toggle variant="outline"` in dark: **Looks different:** a pressed
-  toggle's border mixes 40 % of its color instead of 65 %; with
-  `color="gray"` it was a near-white edge.
 
 ## [0.32.0] - 2026-11-30
 
