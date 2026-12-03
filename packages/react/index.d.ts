@@ -1486,7 +1486,7 @@ export interface RayBottomNavOwnProps {
   label?: string;
   /** Which labels show (the others stay for assistive technology). */
   labels?: "always" | "active" | "never";
-  /** How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (the iOS 26 tab bar; pair it with variant="floating" and glass). Tint the bubble with --ray-bottom-nav-bubble. */
+  /** How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (pair it with variant="floating" and glass). Tint the bubble with --ray-bottom-nav-bubble. */
   indicator?: "pill" | "line" | "bubble" | "none";
   /** A palette color or any CSS color for the current item and the action (default: primary). */
   color?: string;
@@ -1498,7 +1498,7 @@ export interface RayBottomNavOwnProps {
   minimizeOnScroll?: boolean;
   /** In a ray-app-shell: floats over the main content, which scrolls under it and ends above it (the shell leaves the bar's height at the end), instead of taking a row. Taps beside the bar reach the content. Pair it with glass to see the content through the bar. */
   overlay?: boolean;
-  /** The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead. With less transparency asked for (the system's setting) the bar turns solid. */
+  /** Translucent, blurred and saturated (backdrop-filter): what scrolls under the bar shows through as soft shapes. A plain material, not an imitation of a system's; for the system's own bar in a raylang app on a phone, use native. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead. With less transparency asked for (the system's setting) the bar turns solid. */
   glass?: boolean;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed?: boolean;
