@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.37.0] - 2026-12-03
+
 ### Added
 
 - `ray-bottom-nav native`: in a raylang app on a phone, the system's tab bar
