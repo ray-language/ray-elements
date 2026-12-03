@@ -71,6 +71,11 @@ form; drop and paste still give `File`s. `ray-path-input` shows Browse… only
 with the host. `confirmDialog()` asks with the system dialog unless
 `native: false`. In a browser all of them behave as before.
 
+On a phone, `confirmDialog()` and `ray-menu native` use the system's alert
+and menu too (iOS 17.4 or later for the menu), in an app bundled with
+raylang 1.27.120 or later. When the system cannot show them (an older
+shell or iOS), the page asks with its own dialog or menu.
+
 For menus, keep one `Native` for the whole loop, declare the menus through it
 and use `route()`, which turns an item run from the palette into the same
 `"menu"` event the menu bar sends:
@@ -179,8 +184,8 @@ dialogs.
 | `ray-file-upload` | "browse" opens the native dialog with filters built from `accept` and returns real **paths** (`paths` property, read on `change`); drop and paste keep working with `File` objects | `ui.pick_files`, `ui.file_options`, `ui.filter` |
 | `ray-path-input` (new) | a field with a "Browse…" button for a file, a folder or a save target, showing the chosen path; without the bridge it is a plain text field | `ui.pick_file_with`, `ui.pick_folder_with`, `ui.save_file_with` |
 | `ray-command-palette` | lists the app's native menu items next to its own commands, with their shortcuts; running one emits the same `menu` event as the menu | `ui.menu` (recorded through `bridge.menu`) |
-| `ray-menu` | `native` attribute: opens as a native context menu at the pointer; the choice arrives as `ray-select` | `ui.popup_menu` |
-| `confirmDialog()` | asks with the native, modal dialog instead of a `ray-dialog` | `ui.confirm`, `ui.message_styled` |
+| `ray-menu` | `native` attribute: opens as the system's menu, at the pointer on a desktop and, on a phone, at the point pressed (`context`) or under the trigger; the choice arrives as `ray-select` | `ui.popup_menu`, `ui.popup_menu_at` |
+| `confirmDialog()` | asks with the native, modal dialog instead of a `ray-dialog` (the system alert on a phone) | `ui.confirm`, `ui.message_styled` |
 | `ray-sidebar`, app header | in a `full_content` window, reserve `window.ray.titlebar_height` and mark the header as the drag handle (`data-ray-drag`), so the page runs under a transparent macOS title bar | window kind `full_content` |
 | Theme | when the user picks light, dark or a primary color, the window background and title bar follow, so a resize or reopen never flashes the other theme | `ui.set_background`, `ui.set_titlebar_color` |
 | Forms | optional `edited` tracking: a dirty form marks the window as edited (the macOS dot) | `ui.set_edited` |
@@ -253,7 +258,7 @@ The page imports `@raylang/elements` by its npm name, the same as an app built
 with Vite: `import "@raylang/elements/button"`,
 `import { enableRaylang } from "@raylang/elements/core"`. The package's
 `ray.toml` declares it (`[web] package = "web"`), and raylang (the package
-needs 1.27.110 or later) does the rest, under `ray run` and in a native binary:
+needs 1.27.120 or later) does the rest, under `ray run` and in a native binary:
 
 - it serves the package at `ray://app/node_modules/@raylang/elements/`, where
   npm would put it (so the stylesheets are linked by that path);

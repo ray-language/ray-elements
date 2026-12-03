@@ -207,7 +207,7 @@ fn script(n: bridge.Native, seen: [string]) -> Result<string, string> {
         seen.push("confirm:${title}|${style}");
         Result.Ok(true)
     };
-    n.popup = fn(h: int, items: [ui.MenuItem]) -> Result<int, string> {
+    n.popup = fn(h: int, x: int, y: int, items: [ui.MenuItem]) -> Result<int, string> {
         for it in items {
             if (it.title == "Copy path") {
                 match (bridge.popup_choice_js(it.tag)) {

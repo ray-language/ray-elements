@@ -87,7 +87,7 @@ fn scripted(root: string) -> bridge.Native {
         }
         Result.Ok(Option.Some("${mode}:${o.directory}|${o.suggested}|${o.filters.len()}"))
     };
-    n.popup = fn(h: int, items: [ui.MenuItem]) -> Result<int, string> {
+    n.popup = fn(h: int, x: int, y: int, items: [ui.MenuItem]) -> Result<int, string> {
         for it in items {
             if (it.enabled && it.tag != "") {
                 match (bridge.popup_choice_js(it.tag)) {

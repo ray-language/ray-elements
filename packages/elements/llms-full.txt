@@ -2690,7 +2690,7 @@ Parts (`::part()`):
 
 Methods and properties:
 
-- `popupNative(): Promise<RayMenuItem | null>`: Opens the items as the system's context menu (needs a native host); resolves to the chosen item, or null.
+- `popupNative(): Promise<RayMenuItem | null>`: Opens the items as the system's menu (needs a native host): at the pointer on a desktop, at the point pressed or under the trigger on a phone; resolves to the chosen item, or null.
 - `show(): void`: Opens it.
 - `hide(): void`: Closes it.
 - `toggle(): void`: Opens or closes it.
@@ -4798,7 +4798,7 @@ export interface Host {
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
   runMenu?(tag: string): Promise<true>;
-  popupMenu?(items: { title?: string; enabled?: boolean; checked?: boolean; separator?: boolean }[]): Promise<number | null>;
+  popupMenu?(items: { title?: string; enabled?: boolean; checked?: boolean; separator?: boolean }[], at?: { x: number; y: number }): Promise<number | null>;
   setEdited?(edited: boolean): Promise<true>;
   setWindowColors?(colors: { background?: string; titlebar?: string }): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */

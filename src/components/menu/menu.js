@@ -10,9 +10,10 @@
 // items that depend on what was clicked, read only after it.
 //
 // With `native` and a native host that offers "popup_menu" (core/host.js; a
-// std/ui window with core/raylang.js), it opens as the system's context menu
-// at the pointer instead: its items and dividers (not labels nor nested
-// menus), with the same ray-select.
+// std/ui window with core/raylang.js), it opens as the system's menu instead:
+// at the pointer on a desktop; on a phone at the point pressed (context) or
+// under the trigger. Its items and dividers (not labels nor nested menus),
+// with the same ray-select.
 
 import { RayElement, css, define } from "../../core/core.js";
 import { Floating, floatingStyles } from "../../core/floating.js";
@@ -20,6 +21,7 @@ import { applyColor } from "../../core/styles.js";
 import { pointRect } from "../../core/position.js";
 import { getHost, hostCan } from "../../core/host.js";
 import { byKeyboard } from "../../core/focus.js";
+import { isRtl } from "../../core/direction.js";
 
 const menuStyles = css`
   .panel { min-width: 12rem; padding: var(--ray-space-1); }
@@ -129,8 +131,9 @@ export class RayMenu extends Floating {
   }
 
   /**
-   * Opens the items as the system's context menu at the pointer (needs a
-   * native host); resolves to the chosen item, or null when dismissed.
+   * Opens the items as the system's menu (needs a native host): at the
+   * pointer on a desktop, at the point pressed or under the trigger on a
+   * phone; resolves to the chosen item, or null when dismissed.
    */
   async popupNative() {
     if (!hostCan("popup_menu")) return null;
@@ -138,7 +141,11 @@ export class RayMenu extends Floating {
     const items = entries.map((el) => (el.localName === "ray-menu-divider"
       ? { separator: true }
       : { title: itemLabel(el), enabled: !el.disabled, ...(el.checkable ? { checked: Boolean(el.checked) } : {}) }));
-    const index = await getHost().popupMenu(items);
+    // Where a phone anchors it (a desktop opens it at the pointer): the point
+    // of a context menu, else the trigger's bottom start corner.
+    const r = this.anchorRect();
+    const at = { x: Math.round(isRtl(this) ? r.right : r.left), y: Math.round(r.bottom) };
+    const index = await getHost().popupMenu(items, at);
     const item = index === null || index === undefined ? null : entries[index];
     if (!item || item.localName !== "ray-menu-item") return null;
     this._choose(item);

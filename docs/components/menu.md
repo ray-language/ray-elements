@@ -35,7 +35,7 @@ Parts (`::part()`):
 
 Methods and properties:
 
-- `popupNative(): Promise<RayMenuItem | null>`: Opens the items as the system's context menu (needs a native host); resolves to the chosen item, or null.
+- `popupNative(): Promise<RayMenuItem | null>`: Opens the items as the system's menu (needs a native host): at the pointer on a desktop, at the point pressed or under the trigger on a phone; resolves to the chosen item, or null.
 - `show(): void`: Opens it.
 - `hide(): void`: Closes it.
 - `toggle(): void`: Opens or closes it.
