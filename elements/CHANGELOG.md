@@ -7,6 +7,22 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- In a raylang app on a phone, `confirmDialog()` asks with the system's
+  alert and `ray-menu native` opens the system's menu (iOS 17.4+), at the
+  point pressed for a context menu or under the trigger otherwise
+  (raylang 1.27.120: `ui.confirm` and `ui.popup_menu_at` on iOS and
+  Android). With an older shell the page still asks with its own dialog
+  and menu.
+
+### Changed
+
+- `elements` needs raylang 1.27.120. The bridge's `Native.popup` takes the
+  point where a phone anchors the menu: `fn(window, x, y, items)`, with
+  `-1, -1` for none; a custom `Native` that sets `popup` adds the two
+  arguments. The page's `host.popupMenu(items, { x, y })` sends it.
+
 ## [0.35.0] - 2026-12-01
 
 ### Added

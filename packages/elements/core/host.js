@@ -16,8 +16,9 @@
 //     -> Promise<[{ menu, tag, title, shortcut, enabled, checked }]>  (the app's menu bar)
 //   runMenu(tag)
 //     -> Promise<true>         (the program gets the item as if chosen in the menu bar)
-//   popupMenu([{ title, enabled, checked, separator }])
-//     -> Promise<number|null>  (a native context menu at the pointer: the index
+//   popupMenu([{ title, enabled, checked, separator }], { x, y }?)
+//     -> Promise<number|null>  (a native menu, at the pointer on a desktop and
+//                               at (x, y), viewport px, on a phone: the index
 //                               chosen, null when dismissed or replaced)
 //   setEdited(edited)          (the window's "unsaved changes" mark)
 //     -> Promise<true>

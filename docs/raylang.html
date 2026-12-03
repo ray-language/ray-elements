@@ -196,6 +196,11 @@ form; drop and paste still give <code>File</code>s. <code>ray-path-input</code> 
 with the host. <code>confirmDialog()</code> asks with the system dialog unless
 <code>native: false</code>. In a browser all of them behave as before.</p>
 
+<p>On a phone, <code>confirmDialog()</code> and <code>ray-menu native</code> use the system's alert
+and menu too (iOS 17.4 or later for the menu), in an app bundled with
+raylang 1.27.120 or later. When the system cannot show them (an older
+shell or iOS), the page asks with its own dialog or menu.</p>
+
 <p>For menus, keep one <code>Native</code> for the whole loop, declare the menus through it
 and use <code>route()</code>, which turns an item run from the palette into the same
 <code>&quot;menu&quot;</code> event the menu bar sends:</p>
@@ -356,12 +361,12 @@ dialogs.</p>
 </tr>
 <tr>
 <td><code>ray-menu</code></td>
-<td><code>native</code> attribute: opens as a native context menu at the pointer; the choice arrives as <code>ray-select</code></td>
-<td><code>ui.popup_menu</code></td>
+<td><code>native</code> attribute: opens as the system's menu, at the pointer on a desktop and, on a phone, at the point pressed (<code>context</code>) or under the trigger; the choice arrives as <code>ray-select</code></td>
+<td><code>ui.popup_menu</code>, <code>ui.popup_menu_at</code></td>
 </tr>
 <tr>
 <td><code>confirmDialog()</code></td>
-<td>asks with the native, modal dialog instead of a <code>ray-dialog</code></td>
+<td>asks with the native, modal dialog instead of a <code>ray-dialog</code> (the system alert on a phone)</td>
 <td><code>ui.confirm</code>, <code>ui.message_styled</code></td>
 </tr>
 <tr>
@@ -445,7 +450,7 @@ elements = &quot;git+https://github.com/ray-language/elements@v0.3.0&quot;
 with Vite: <code>import &quot;@raylang/elements/button&quot;</code>,
 <code>import { enableRaylang } from &quot;@raylang/elements/core&quot;</code>. The package's
 <code>ray.toml</code> declares it (<code>[web] package = &quot;web&quot;</code>), and raylang (the package
-needs 1.27.110 or later) does the rest, under <code>ray run</code> and in a native binary:</p>
+needs 1.27.120 or later) does the rest, under <code>ray run</code> and in a native binary:</p>
 
 <ul>
 <li>it serves the package at <code>ray://app/node_modules/@raylang/elements/</code>, where

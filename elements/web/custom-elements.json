@@ -15991,7 +15991,7 @@
             {
               "kind": "method",
               "name": "popupNative",
-              "description": "Opens the items as the system's context menu (needs a native host); resolves to the chosen item, or null."
+              "description": "Opens the items as the system's menu (needs a native host): at the pointer on a desktop, at the point pressed or under the trigger on a phone; resolves to the chosen item, or null."
             },
             {
               "kind": "method",

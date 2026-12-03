@@ -333,7 +333,7 @@ export interface Host {
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
   runMenu?(tag: string): Promise<true>;
-  popupMenu?(items: { title?: string; enabled?: boolean; checked?: boolean; separator?: boolean }[]): Promise<number | null>;
+  popupMenu?(items: { title?: string; enabled?: boolean; checked?: boolean; separator?: boolean }[], at?: { x: number; y: number }): Promise<number | null>;
   setEdited?(edited: boolean): Promise<true>;
   setWindowColors?(colors: { background?: string; titlebar?: string }): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */

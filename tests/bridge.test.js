@@ -226,13 +226,15 @@ T.test("menu native: the system's context menu", async (T) => {
   const host = getHost();
   const original = host.popupMenu;
   let sent = null;
-  host.popupMenu = (items) => { sent = items; return original(items); };
+  let at = null;
+  host.popupMenu = (items, point) => { sent = items; at = point; return original(items, point); };
   const selected = new Promise((resolve) => menu.addEventListener("ray-select", (e) => resolve(e.detail.value), { once: true }));
   menu.querySelector("[slot=trigger]").dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 10, clientY: 10 }));
   T.eq(await selected, "rename", "the first enabled item, chosen in the scripted menu");
   host.popupMenu = original;
   T.eq(JSON.stringify(sent), JSON.stringify([{ title: "Lock", enabled: false }, { separator: true }, { title: "Rename", enabled: true }, { title: "Delete", enabled: true }]), "items and dividers, no labels, no sections");
   T.ok(!menu.open, "the page's panel stays closed");
+  T.eq(JSON.stringify(at), JSON.stringify({ x: 10, y: 10 }), "the point pressed, where a phone anchors it");
   box.remove();
 });
 
@@ -277,9 +279,12 @@ T.test("menu native: checkbox and radio items carry checked", async (T) => {
   const host = getHost();
   const original = host.popupMenu;
   let sent = null;
-  host.popupMenu = (items) => { sent = items; return Promise.resolve(0); };
+  let at = null;
+  host.popupMenu = (items, point) => { sent = items; at = point; return Promise.resolve(0); };
   const item = await menu.popupNative();
   host.popupMenu = original;
+  const r = menu.querySelector("[slot=trigger]").getBoundingClientRect();
+  T.eq(JSON.stringify(at), JSON.stringify({ x: Math.round(r.left), y: Math.round(r.bottom) }), "under the trigger, at its start");
   T.eq(JSON.stringify(sent), JSON.stringify([{ title: "Wrap", enabled: true, checked: true }, { title: "Text", enabled: true, checked: false }, { title: "Plain", enabled: true }]));
   T.eq(item.checked, false, "choosing the checkbox in the native menu toggles it");
   box.remove();

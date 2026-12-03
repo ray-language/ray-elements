@@ -85,12 +85,12 @@ async function connect(ray, timeout, windowColors) {
     runMenu(tag) {
       return call("run_menu", { tag });
     },
-    async popupMenu(items) {
+    async popupMenu(items, { x, y } = {}) {
       pending?.resolve(null);
       const id = ++popups;
       const chosen = new Promise((resolve) => { pending = { id, resolve }; });
       try {
-        await call("popup_menu", { id, items });
+        await call("popup_menu", Number.isFinite(x) && Number.isFinite(y) ? { id, items, x: Math.round(x), y: Math.round(y) } : { id, items });
       } catch (e) {
         if (pending?.id === id) pending = null;
         throw e;

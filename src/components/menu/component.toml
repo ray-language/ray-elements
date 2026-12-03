@@ -135,7 +135,7 @@ events = ["ray-open", "ray-close"]
 
 [ray-menu.members.popupNative]
 ts = "popupNative(): Promise<RayMenuItem | null>"
-description = "Opens the items as the system's context menu (needs a native host); resolves to the chosen item, or null."
+description = "Opens the items as the system's menu (needs a native host): at the pointer on a desktop, at the point pressed or under the trigger on a phone; resolves to the chosen item, or null."
 
 [ray-menu.members.show]
 ts = "show(): void"
