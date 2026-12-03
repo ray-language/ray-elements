@@ -17,6 +17,12 @@
 // behind its icon and label that slides to the new one, and packs the items
 // tighter (the iOS 26 tab bar). Pressing an item swells the bar a little and
 // the bubble more, past the bar's edges, as a glass lens.
+// native: in a raylang app on a phone (core/raylang.js), the system's tab
+// bar takes its place (UITabBar on iOS, Material's on Android): its
+// destinations, labels, badges and icons, an item's native-icon
+// ("sf:house.fill") first and its own icon drawn as an image otherwise. A
+// tap there clicks the item, so value, change, links and actions work the
+// same; where the system has no bar, this one shows.
 // hide-on-scroll slides it away while the content scrolls down (the
 // scroller of its ray-app-shell, `scroll-target` or the window); `fixed`
 // pins it to the bottom of the window. Clear of the home indicator
@@ -26,6 +32,8 @@ import { RayElement, css, define, defineStrings } from "../../core/core.js";
 import { applyColor, reducedTransparency } from "../../core/styles.js";
 import { scrollerOf, watchScroll } from "../../core/scroll.js";
 import { duration, easing, motionAllowed } from "../../core/motion.js";
+import { getHost, hostCan, onHostChange } from "../../core/host.js";
+import { getIcon, onIconsChange } from "../../core/icons.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
 const STRINGS = {
@@ -41,6 +49,40 @@ const PRESS_MS = 450;
 // An item's value: its own, else its href, else its label.
 const valueOf = (item) => item.value ?? item.href ?? item.label;
 
+// The size of the icons drawn for the system's tab bar (a template: only
+// their alpha counts), px.
+const TAB_ICON_PX = 96;
+const tabIcons = new Map();
+onIconsChange(() => tabIcons.clear());
+
+/** A registered icon as a PNG in base64 ("" when there is none). */
+function tabIcon(name) {
+  if (!name || name === "none") return Promise.resolve("");
+  let png = tabIcons.get(name);
+  if (!png) {
+    png = drawIcon(getIcon(name, { filled: true })).catch(() => "");
+    tabIcons.set(name, png);
+  }
+  return png;
+}
+
+async function drawIcon(markup) {
+  const t = document.createElement("template");
+  t.innerHTML = markup;
+  const svg = t.content.querySelector("svg");
+  if (!svg) return "";
+  svg.setAttribute("width", TAB_ICON_PX);
+  svg.setAttribute("height", TAB_ICON_PX);
+  svg.setAttribute("color", "#000");
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = TAB_ICON_PX;
+  canvas.getContext("2d").drawImage(img, 0, 0, TAB_ICON_PX, TAB_ICON_PX);
+  return canvas.toDataURL("image/png").split(",")[1] ?? "";
+}
+
 const navStyles = css`
   :host {
     display: grid;
@@ -50,6 +92,8 @@ const navStyles = css`
     transition: grid-template-rows var(--ray-duration-base) var(--ray-easing-standard), translate var(--ray-duration-base) var(--ray-easing-standard);
   }
   :host([hidden]) { display: none; }
+  /* native: the system's bar is the one on screen. */
+  :host([data-native]) { display: none; }
   :host([fixed]) { position: fixed; inset: auto 0 0 0; }
   /* Its border, padding and raised action would still show: clip them. */
   :host([data-concealed="flow"]) { grid-template-rows: 0fr; clip-path: inset(0); }
@@ -290,6 +334,7 @@ export class RayBottomNavItem extends RayElement {
     active: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     action: { type: Boolean, reflect: true },
+    nativeIcon: { type: String, attribute: "native-icon" },
   };
   static styles = [itemStyles];
   static delegatesFocus = true;
@@ -328,6 +373,8 @@ export class RayBottomNavItem extends RayElement {
     if (this.badge && !this.dot) item.setAttribute("aria-label", this.t("bottom-nav.badge", { label: this.label ?? "", badge: this.badge }));
     else if (this.dot) item.setAttribute("aria-label", this.t("bottom-nav.dot", { label: this.label ?? "" }));
     else item.removeAttribute("aria-label");
+    const nav = this.parentElement;
+    if (nav instanceof RayBottomNav) nav._nativeSync();
   }
 }
 
@@ -345,6 +392,7 @@ export class RayBottomNav extends RayElement {
     glass: { type: Boolean, reflect: true },
     fixed: { type: Boolean, reflect: true },
     scrollTarget: { type: String, attribute: "scroll-target" },
+    native: { type: Boolean, reflect: true },
   };
   static styles = [navStyles];
   // The row that closes is .fold (no padding, no border: it can reach 0).
@@ -356,6 +404,13 @@ export class RayBottomNav extends RayElement {
   #placed = null;
   #pressed = null;
   #unpress = 0;
+  // The system's tab bar (native): what it was last given, and since when it shows.
+  #nativeQueued = false;
+  #nativeSent = "";
+  #nativeRun = 0;
+  #nativeOn = false;
+  #stopTab = null;
+  #stopHost = null;
 
   constructor() {
     super();
@@ -386,6 +441,8 @@ export class RayBottomNav extends RayElement {
       addEventListener("pointercancel", release, true);
     });
     this.$("slot").addEventListener("slotchange", () => this._sync());
+    // hidden takes the system's bar away too.
+    new MutationObserver(() => this._nativeSync()).observe(this, { attributes: true, attributeFilter: ["hidden"] });
     this.addEventListener("click", (e) => {
       // Minimized, a tap brings the whole bar back first.
       if (this.hasAttribute("data-minimized")) {
@@ -416,12 +473,16 @@ export class RayBottomNav extends RayElement {
   connectedCallback() {
     super.connectedCallback();
     queueMicrotask(() => this._watch());
+    this.#stopHost ??= onHostChange(() => this._nativeSync());
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.#stop?.();
     this.#stop = null;
+    this.#stopHost?.();
+    this.#stopHost = null;
+    this._nativeSync();
   }
 
   update(changed) {
@@ -450,6 +511,68 @@ export class RayBottomNav extends RayElement {
       applyColor(item, this.color);
     }
     this.#place(true);
+    this._nativeSync();
+  }
+
+  /** Brings the system's tab bar up to date (native), once per task. */
+  _nativeSync() {
+    if (this.#nativeQueued) return;
+    this.#nativeQueued = true;
+    queueMicrotask(() => {
+      this.#nativeQueued = false;
+      this.#pushNative();
+    });
+  }
+
+  async #pushNative() {
+    const run = ++this.#nativeRun;
+    const host = getHost();
+    if (!(this.native && this.isConnected && !this.hidden && hostCan("tab_bar"))) {
+      if (this.#nativeOn) host?.tabBar?.([]).catch(() => {});
+      this.#nativeOff();
+      return;
+    }
+    const items = this.items;
+    const tabs = await Promise.all(items.map(async (i) => ({
+      title: i.label ?? "",
+      icon: i.nativeIcon ?? "",
+      image: await tabIcon(i.icon),
+      badge: i.dot ? "•" : (i.badge ?? ""),
+      enabled: !i.disabled,
+    })));
+    const selected = items.findIndex((i) => i.active);
+    const sent = JSON.stringify([tabs, selected]);
+    if (run !== this.#nativeRun || sent === this.#nativeSent) return;
+    this.#nativeSent = sent;
+    try {
+      await host.tabBar(tabs, selected);
+    } catch {
+      // No system bar here (a desktop, an older shell): this one shows.
+      if (run === this.#nativeRun) this.#nativeOff(sent);
+      return;
+    }
+    if (run !== this.#nativeRun) return;
+    this.#nativeOn = true;
+    this.setAttribute("data-native", "");
+    this.#stopTab ??= host.onTab((index) => this.#tapped(index));
+  }
+
+  // The page's bar again; `sent` (what failed) is not tried until it changes.
+  #nativeOff(sent = "") {
+    this.#nativeOn = false;
+    this.#nativeSent = sent;
+    this.#stopTab?.();
+    this.#stopTab = null;
+    this.removeAttribute("data-native");
+  }
+
+  // A tap on the system's bar clicks the item: value and change, its link,
+  // or its action (after which the bar marks the current destination again).
+  #tapped(index) {
+    const item = this.items[index];
+    item?.shadowRoot?.querySelector(".item")?.click();
+    this.#nativeSent = "";
+    this._nativeSync();
   }
 
   // Puts the bubble behind the pressed item, else the current one: sliding

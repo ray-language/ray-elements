@@ -344,6 +344,11 @@ dialogs.</p>
 <td><code>true</code> once the sheet shows (an error on the desktops)</td>
 </tr>
 <tr>
+<td><code>tab_bar</code></td>
+<td><code>items</code> (<code>title</code>, <code>icon</code>, <code>image</code>: a PNG in base64, <code>badge</code>, <code>enabled</code>; <code>[]</code> removes the bar), <code>selected</code> (an index)</td>
+<td><code>true</code> once shown (an error on the desktops); a tap comes later as the page event <code>ray-elements:tab</code> (<code>{index}</code>)</td>
+</tr>
+<tr>
 <td><code>haptic</code></td>
 <td><code>kind</code> (<code>light</code>, <code>medium</code>, <code>heavy</code>, <code>soft</code>, <code>rigid</code>, <code>selection</code>, <code>success</code>, <code>warning</code>, <code>error</code>)</td>
 <td><code>true</code></td>
@@ -390,6 +395,11 @@ dialogs.</p>
 <td><code>ray-sidebar</code>, app header</td>
 <td>in a <code>full_content</code> window, reserve <code>window.ray.titlebar_height</code> and mark the header as the drag handle (<code>data-ray-drag</code>), so the page runs under a transparent macOS title bar</td>
 <td>window kind <code>full_content</code></td>
+</tr>
+<tr>
+<td><code>ray-bottom-nav</code></td>
+<td><code>native</code> attribute: on a phone, the system's tab bar takes its place (its items, labels, badges; <code>native-icon=&quot;sf:…&quot;</code> or the item's icon drawn as an image); a tap clicks the item, so <code>change</code> and links work as before</td>
+<td><code>ui.tab_bar</code>, the <code>&quot;tab&quot;</code> event, <code>ui.mount_bytes</code></td>
 </tr>
 <tr>
 <td><code>ray-share-button</code> (new)</td>

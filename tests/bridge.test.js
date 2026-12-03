@@ -684,3 +684,66 @@ T.test("share-button: an icon when empty, the page's address, Copied", async (T)
   host.share = original;
   box.remove();
 });
+
+T.test("bottom-nav native: the system's tab bar, taps click the items", async (T) => {
+  const host = await enableRaylang();
+  T.ok(host.can("tab_bar"), "the program offers it");
+  const box = await mount(`<ray-bottom-nav native>
+    <ray-bottom-nav-item value="home" label="Home" icon="home" native-icon="sf:house.fill"></ray-bottom-nav-item>
+    <ray-bottom-nav-item value="inbox" label="Inbox" icon="inbox" badge="3"></ray-bottom-nav-item>
+    <ray-bottom-nav-item value="new" label="New" icon="plus" action></ray-bottom-nav-item>
+    <ray-bottom-nav-item value="you" label="You" dot disabled></ray-bottom-nav-item>
+  </ray-bottom-nav>`);
+  const nav = box.querySelector("ray-bottom-nav");
+  const wait = () => new Promise((r) => setTimeout(r, 50));
+  await wait();
+  T.ok(!nav.hasAttribute("data-native") && nav.getBoundingClientRect().height > 0, "a desktop has no tab bar: the page's shows");
+  const original = host.tabBar;
+  const sent = [];
+  host.tabBar = (items, selected) => { sent.push({ items, selected }); return Promise.resolve(true); };
+  nav.native = false;
+  await wait();
+  nav.native = true;
+  await wait();
+  T.ok(nav.hasAttribute("data-native"), "the system's bar shows");
+  T.eq(nav.getBoundingClientRect().height, 0, "the page's does not");
+  const last = () => sent[sent.length - 1];
+  T.eq(last().items.map((i) => i.title).join(), "Home,Inbox,New,You");
+  T.eq(last().selected, 0, "the first destination");
+  T.eq(last().items[0].icon, "sf:house.fill", "native-icon as given");
+  T.ok(last().items[0].image.startsWith("iVBOR"), "the item's icon drawn as a PNG");
+  T.eq(last().items[3].image, "", "no icon, no image");
+  T.eq(last().items.map((i) => i.badge).join(), ",3,,•", "badges, a dot as •");
+  T.eq(last().items.map((i) => i.enabled).join(), "true,true,true,false");
+  const count = sent.length;
+  nav.native = true;
+  await wait();
+  T.eq(sent.length, count, "nothing new, nothing sent");
+  const change = changed(nav);
+  document.dispatchEvent(new CustomEvent("ray-elements:tab", { detail: { index: 1 } }));
+  await change;
+  T.eq(nav.value, "inbox", "a tap picks the destination");
+  await wait();
+  T.eq(last().selected, 1, "and the bar marks it");
+  const selected = new Promise((r) => nav.addEventListener("ray-select", (e) => r(e.detail.value), { once: true }));
+  document.dispatchEvent(new CustomEvent("ray-elements:tab", { detail: { index: 2 } }));
+  T.eq(await selected, "new", "an action fires ray-select");
+  await wait();
+  T.eq(nav.value, "inbox");
+  T.eq(last().selected, 1, "the bar marks the destination again");
+  nav.querySelector('[value="inbox"]').badge = "4";
+  await wait();
+  T.eq(last().items[1].badge, "4", "a new badge reaches the bar");
+  nav.hidden = true;
+  await wait();
+  T.eq(last().items.length, 0, "hidden: the bar is removed");
+  T.ok(!nav.hasAttribute("data-native"));
+  nav.hidden = false;
+  await wait();
+  T.ok(nav.hasAttribute("data-native"), "back");
+  sent.length = 0;
+  box.remove();
+  await wait();
+  T.eq(sent.length === 1 && sent[0].items.length, 0, "removed with the element");
+  host.tabBar = original;
+});

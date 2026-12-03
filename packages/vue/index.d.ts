@@ -1533,6 +1533,8 @@ export interface RayBottomNavProps {
   glass?: boolean;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed?: boolean;
+  /** In a raylang app on a phone (core/raylang.js; a shell of raylang 1.27.120+, and on Android [android] material = true), the system's tab bar shows instead of this one: up to 5 items, their labels, badges (a dot as •), disabled state and icons (native-icon first, else the item's icon drawn as an image). A tap there clicks the item, so value, change, links and actions work as here. Where the system has no bar (a desktop, a browser, an older shell) this one shows. hidden removes the system's bar too. */
+  native?: boolean;
   /** A selector of the element whose scrolling it follows (default: its shell's, else the window). */
   scrollTarget?: string;
   /** v-model: the element's `value`. */
@@ -1565,6 +1567,8 @@ export interface RayBottomNavItemProps {
   disabled?: boolean;
   /** A raised round button ("New"): it fires ray-select on the bar, it is not a destination. */
   action?: boolean;
+  /** With the bar's native: the icon of the system's tab bar, as raylang reads it: "sf:house.fill" (an SF Symbol, Apple's systems), "ray://app/icons/home.png" (an image the app mounted), a file path, or several joined by | (the first the system reads wins). The item's icon, drawn as an image, comes after it, so Android shows that one. */
+  nativeIcon?: string;
 }
 /** <ray-bottom-nav-item> as a Vue component. */
 export declare const RayBottomNavItem: DefineComponent<RayBottomNavItemProps>;

@@ -7,6 +7,22 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-bottom-nav native`: in a raylang app on a phone, the system's tab bar
+  (iOS `UITabBar`, Android Material's navigation bar) takes the bar's place,
+  with its items, labels, badges and disabled state. An item's new
+  `native-icon` names the system's icon (`sf:house.fill`); its own icon is
+  drawn as an image for the systems that do not read that. A tap clicks the
+  item, so `value`, `change`, links and actions work the same; where there is
+  no system bar, the page's shows. The bridge gains the `tab_bar` operation
+  and turns the `"tab"` event into the page's `ray-elements:tab`.
+
+### Changed
+
+- `elements/bridge`: `Native` has two new fields, `tab_bar` and `mount`
+  (`system()` fills them; a fake of your own needs them).
+
 ## [0.36.0] - 2026-12-03
 
 ### Added

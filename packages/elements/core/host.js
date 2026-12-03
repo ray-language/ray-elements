@@ -28,6 +28,13 @@
 //                               haptic() below, only once setHaptics(true))
 //   share({ text, files })     (the system share sheet: a message or a link, and
 //     -> Promise<true>          paths; share() below falls back on the browser)
+//   tabBar([{ title, icon, image, badge, enabled }], selected)
+//     -> Promise<true>         (the system tab bar, up to 5 tabs; [] removes it.
+//                               icon: what the system reads ("sf:house.fill"…);
+//                               image: a PNG in base64 for the systems that do
+//                               not read it; selected: an index)
+//   onTab(cb)                  (cb(index) on a tap on a tab of that bar;
+//     -> unsubscribe            returns the function that stops it)
 //   titlebar                   ({ height, inset } in px when the page runs under a
 //                               transparent title bar, else null: reserve `height`
 //                               at the top, `inset` at the start for the window

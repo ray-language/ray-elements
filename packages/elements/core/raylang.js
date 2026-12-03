@@ -70,6 +70,12 @@ async function connect(ray, timeout, windowColors) {
       pending = null;
     }
   });
+  // Taps on the system tab bar: the program pushes "ray-elements:tab" ({ index }).
+  const tabListeners = new Set();
+  document.addEventListener("ray-elements:tab", (e) => {
+    const index = e.detail?.index;
+    if (Number.isInteger(index)) for (const cb of [...tabListeners]) cb(index);
+  });
   const host = {
     name: "raylang",
     platform: hello.platform ?? "",
@@ -102,6 +108,16 @@ async function connect(ray, timeout, windowColors) {
     },
     share({ text = "", files = [] } = {}) {
       return call("share", { text: String(text), files: [...files].map(String) });
+    },
+    tabBar(items, selected = -1) {
+      const tabs = [...items].map(({ title = "", icon = "", image = "", badge = "", enabled = true }) => ({
+        title: String(title), icon: String(icon), image: String(image), badge: String(badge), enabled: Boolean(enabled),
+      }));
+      return call("tab_bar", { items: tabs, selected: Number.isInteger(selected) ? selected : -1 });
+    },
+    onTab(cb) {
+      tabListeners.add(cb);
+      return () => tabListeners.delete(cb);
     },
     haptic(kind) {
       return call("haptic", { kind: String(kind) });
