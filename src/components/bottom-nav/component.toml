@@ -74,6 +74,11 @@ type = "boolean"
 reflect = true
 description = "Pinned to the bottom of the window (outside a shell)."
 
+[ray-bottom-nav.properties.native]
+type = "boolean"
+reflect = true
+description = "In a raylang app on a phone (core/raylang.js; a shell of raylang 1.27.120+, and on Android [android] material = true), the system's tab bar shows instead of this one: up to 5 items, their labels, badges (a dot as •), disabled state and icons (native-icon first, else the item's icon drawn as an image). A tap there clicks the item, so value, change, links and actions work as here. Where the system has no bar (a desktop, a browser, an older shell) this one shows. hidden removes the system's bar too."
+
 [ray-bottom-nav.properties.scrollTarget]
 attribute = "scroll-target"
 type = "string"
@@ -150,6 +155,11 @@ description = "Not interactive."
 type = "boolean"
 reflect = true
 description = "A raised round button (\"New\"): it fires ray-select on the bar, it is not a destination."
+
+[ray-bottom-nav-item.properties.nativeIcon]
+attribute = "native-icon"
+type = "string"
+description = "With the bar's native: the icon of the system's tab bar, as raylang reads it: \"sf:house.fill\" (an SF Symbol, Apple's systems), \"ray://app/icons/home.png\" (an image the app mounted), a file path, or several joined by | (the first the system reads wins). The item's icon, drawn as an image, comes after it, so Android shows that one."
 
 [ray-bottom-nav-item.slots.icon]
 description = "A custom icon (a ray-icon, an svg, an avatar)."

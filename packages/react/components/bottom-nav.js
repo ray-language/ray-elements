@@ -5,11 +5,11 @@ import { createComponent } from "../create.js";
 
 export const RayBottomNav = /*#__PURE__*/ createComponent("ray-bottom-nav", {
   displayName: "RayBottomNav",
-  properties: ["value", "label", "labels", "indicator", "color", "variant", "hideOnScroll", "minimizeOnScroll", "overlay", "glass", "fixed", "scrollTarget"],
+  properties: ["value", "label", "labels", "indicator", "color", "variant", "hideOnScroll", "minimizeOnScroll", "overlay", "glass", "fixed", "native", "scrollTarget"],
   events: { onChange: "change", onRaySelect: "ray-select" },
 });
 export const RayBottomNavItem = /*#__PURE__*/ createComponent("ray-bottom-nav-item", {
   displayName: "RayBottomNavItem",
-  properties: ["value", "label", "icon", "href", "badge", "dot", "active", "disabled", "action"],
+  properties: ["value", "label", "icon", "href", "badge", "dot", "active", "disabled", "action", "nativeIcon"],
   events: {  },
 });

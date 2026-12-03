@@ -184,6 +184,7 @@ dialogs.
 | `window_colors` | `background`, `titlebar` (`#rrggbb`, `""` = system) | `true` |
 | `set_edited` | `edited` | `true` |
 | `share` | `text`, `files` (paths) | `true` once the sheet shows (an error on the desktops) |
+| `tab_bar` | `items` (`title`, `icon`, `image`: a PNG in base64, `badge`, `enabled`; `[]` removes the bar), `selected` (an index) | `true` once shown (an error on the desktops); a tap comes later as the page event `ray-elements:tab` (`{index}`) |
 | `haptic` | `kind` (`light`, `medium`, `heavy`, `soft`, `rigid`, `selection`, `success`, `warning`, `error`) | `true` |
 
 ### What the components get
@@ -196,6 +197,7 @@ dialogs.
 | `ray-menu` | `native` attribute: opens as the system's menu, at the pointer on a desktop and, on a phone, at the point pressed (`context`) or under the trigger; the choice arrives as `ray-select` | `ui.popup_menu`, `ui.popup_menu_at` |
 | `confirmDialog()` | asks with the native, modal dialog instead of a `ray-dialog` (the system alert on a phone) | `ui.confirm`, `ui.message_styled` |
 | `ray-sidebar`, app header | in a `full_content` window, reserve `window.ray.titlebar_height` and mark the header as the drag handle (`data-ray-drag`), so the page runs under a transparent macOS title bar | window kind `full_content` |
+| `ray-bottom-nav` | `native` attribute: on a phone, the system's tab bar takes its place (its items, labels, badges; `native-icon="sf:…"` or the item's icon drawn as an image); a tap clicks the item, so `change` and links work as before | `ui.tab_bar`, the `"tab"` event, `ui.mount_bytes` |
 | `ray-share-button` (new) | the system share sheet on a phone (a link, a text; files on iOS); elsewhere the browser's sheet or the clipboard. `share()` does the same from code | `ui.share` |
 | Haptics (opt-in) | `ray-switch`, `ray-segmented-control` and a stepped `ray-slider` tick; `haptic(kind)` for the app's own | `ui.haptic` |
 | Transparency | the system's "reduce transparency" (macOS, iOS, Windows; WebKit has no `prefers-reduced-transparency`) marks the page with `data-ray-reduce-transparency` and `--ray-reduce-transparency: 1`, also when it changes while the app runs: dialog backdrops lose their blur, `ray-carousel`'s buttons and `ray-bottom-nav glass` turn solid | `ui.reduce_transparency`, the `"reduce_transparency"` event |
