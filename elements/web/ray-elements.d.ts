@@ -233,6 +233,8 @@ export declare const radiusStyles: CSSStyleSheet;
 export declare const variantStyles: CSSStyleSheet;
 /** The backdrop of modal overlays: --ray-overlay and --ray-overlay-blur on dialog::backdrop. */
 export declare const overlayStyles: CSSStyleSheet;
+/** CSS text that applies `rules` with less transparency asked for (prefers-reduced-transparency, or --ray-reduce-transparency: 1 from the raylang host); interpolate it into a css`` block. */
+export declare function reducedTransparency(rules: string): string;
 // --- motion and light dismiss ------------------------------------------------
 
 /** A duration token in ms ("fast" | "base" | "slow"). */
@@ -1577,7 +1579,7 @@ export declare class RayBottomNav extends RayElement {
   minimizeOnScroll: boolean | undefined;
   /** In a ray-app-shell: floats over the main content, which scrolls under it and ends above it (the shell leaves the bar's height at the end), instead of taking a row. Taps beside the bar reach the content. Pair it with glass to see the content through the bar. */
   overlay: boolean | undefined;
-  /** The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead. */
+  /** The iOS Liquid Glass: translucent, blurred and saturated (backdrop-filter), with a light top edge and a sheen; what scrolls under the bar shows through as soft shapes. Use it with overlay or fixed. Tune it with --ray-bottom-nav-glass-tint (how much of the bar color, 24%) and --ray-bottom-nav-glass-blur (9px). Where WebKit exposes Apple's own material (the private -apple-visual-effect, in a WKWebView with the system appearance on), it uses the real one instead. With less transparency asked for (the system's setting) the bar turns solid. */
   glass: boolean | undefined;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed: boolean | undefined;

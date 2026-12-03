@@ -80,6 +80,19 @@ T.test("raylang: hello from elements/bridge", async (T) => {
   T.eq(document.documentElement.getAttribute("data-ray-host"), "raylang");
 });
 
+T.test("raylang: the system's reduce transparency reaches the page", async (T) => {
+  await enableRaylang();
+  const root = document.documentElement;
+  T.ok(!root.hasAttribute("data-ray-reduce-transparency"), "off in the runner");
+  // What elements/bridge sends when the setting changes.
+  document.dispatchEvent(new CustomEvent("ray-elements:reduce-transparency", { detail: { on: true } }));
+  T.ok(root.hasAttribute("data-ray-reduce-transparency"), "the attribute");
+  T.eq(getComputedStyle(root).getPropertyValue("--ray-reduce-transparency").trim(), "1", "the property components read");
+  document.dispatchEvent(new CustomEvent("ray-elements:reduce-transparency", { detail: { on: false } }));
+  T.ok(!root.hasAttribute("data-ray-reduce-transparency"));
+  T.eq(getComputedStyle(root).getPropertyValue("--ray-reduce-transparency").trim(), "");
+});
+
 T.test("raylang: confirmDialog asks the program", async (T) => {
   T.eq(await confirmDialog({ label: "yes, delete it?", color: "red" }), true);
   T.eq(await confirmDialog({ label: "Delete it?" }), false);
