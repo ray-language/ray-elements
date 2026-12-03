@@ -43,6 +43,7 @@ const I_ITALIC: string = "<path d=\"M10 4h8M6 20h8M14 4l-4 16\"/>";
 const I_X: string = "<path d=\"M6 6l12 12M18 6L6 18\"/>";
 const I_LEFT: string = "<path d=\"M19 12H5M11 6l-6 6 6 6\"/>";
 const I_HOME: string = "<path d=\"M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z\"/>";
+const I_SHARE: string = "<path d=\"M12 15V3M8 7l4-4 4 4\"/><path d=\"M8 10H6v11h12V10h-2\"/>";
 const I_IMAGE: string = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"M21 16l-5-5-9 9\"/>";
 
 fn thumbs() -> [(string, string)] {
@@ -51,6 +52,7 @@ fn thumbs() -> [(string, string)] {
         ("button", row(btn("", "2.25rem") + btn("l", "1.75rem") + btn("o", "1.5rem"))),
         ("button-group", "<i class=\"t-join\">" + btn("o", "1.25rem") + btn("o sel", "1.25rem") + btn("o", "1.25rem") + "</i>"),
         ("icon-button", row(sq("f", svg(I_PLUS)) + sq("l", svg(I_STAR)) + sq("o", svg(I_BELL)))),
+        ("share-button", row(sq("o", svg(I_SHARE)) + sq("l", svg(I_SHARE)))),
         ("toggle", row(sq("l", svg(I_BOLD)) + sq("o", svg(I_ITALIC)) + sq("o", svg(I_STAR)))),
         ("toggle-group", "<i class=\"t-join\">" + sq("o on", svg(I_BOLD)) + sq("o", svg(I_ITALIC)) + sq("o on", svg(I_STAR)) + "</i>"),
         // Inputs

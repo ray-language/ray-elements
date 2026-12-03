@@ -121,6 +121,8 @@ const STRINGS = {
   "search.placeholder": "Buscar…",
   "search.clear": "Borrar búsqueda",
   "select.empty": "Sin opciones",
+  "share-button.label": "Compartir",
+  "share-button.copied": "Copiado",
   "sidebar.label": "Barra lateral",
   "sidebar.resize": "Cambiar el ancho de la barra lateral",
   "spinner.label": "Cargando",

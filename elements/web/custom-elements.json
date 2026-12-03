@@ -759,6 +759,412 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/share-button/share-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RayShareButton",
+          "tagName": "ray-share-button",
+          "customElement": true,
+          "description": "Same properties as ray-button; variant defaults to default. Empty, a square button with the share icon.",
+          "superclass": {
+            "name": "RayButton"
+          },
+          "attributes": [
+            {
+              "name": "url",
+              "type": {
+                "text": "string"
+              },
+              "description": "The link to share. Without url, text or files, the page's address.",
+              "fieldName": "url"
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "A message to share, before the link.",
+              "fieldName": "text"
+            },
+            {
+              "name": "share-title",
+              "type": {
+                "text": "string"
+              },
+              "description": "A title for the browser's share sheet (the system sheet of a raylang app ignores it).",
+              "fieldName": "shareTitle"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name and tooltip; \"Share\" (share-button.label) when the button is empty.",
+              "fieldName": "label"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"filled\" | \"light\" | \"outline\" | \"subtle\" | \"default\" | \"transparent\" | \"gradient\" | \"raised\""
+              },
+              "description": "Visual style.",
+              "fieldName": "variant",
+              "default": "default"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | (string & {})"
+              },
+              "description": "Control height: xs…xl or any CSS length.",
+              "fieldName": "size",
+              "default": "sm"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Not interactive.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "gradient",
+              "type": {
+                "text": "string"
+              },
+              "description": "With variant=gradient: \"from to [deg]\", palette colors or CSS colors (\"teal blue 90\"). Default: the --ray-gradient-* tokens.",
+              "fieldName": "gradient"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "A palette color (blue, red…) or any CSS color. Default: the primary color.",
+              "fieldName": "color"
+            },
+            {
+              "name": "radius",
+              "type": {
+                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\""
+              },
+              "description": "Corner radius. Default: --ray-radius-default.",
+              "fieldName": "radius"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "\"button\" | \"submit\" | \"reset\""
+              },
+              "description": "submit/reset act on the enclosing form.",
+              "fieldName": "type",
+              "default": "button"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner over the content and blocks clicks.",
+              "fieldName": "loading"
+            },
+            {
+              "name": "full-width",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Takes the whole width of its container.",
+              "fieldName": "fullWidth"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A long label breaks into lines and the button grows from its height (min-height: the size's height). Without it, a label longer than the room ends in an ellipsis.",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders a link instead of a button.",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target, with href.",
+              "fieldName": "target"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "With type=submit: submitted as name=value.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "With type=submit: the submitted value.",
+              "fieldName": "value"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "url",
+              "type": {
+                "text": "string"
+              },
+              "description": "The link to share. Without url, text or files, the page's address.",
+              "attribute": "url",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "A message to share, before the link.",
+              "attribute": "text",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shareTitle",
+              "type": {
+                "text": "string"
+              },
+              "description": "A title for the browser's share sheet (the system sheet of a raylang app ignores it).",
+              "attribute": "share-title",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "File paths for the system share sheet of a raylang app (iOS; Android shares text and links only)."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name and tooltip; \"Share\" (share-button.label) when the button is empty.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "\"filled\" | \"light\" | \"outline\" | \"subtle\" | \"default\" | \"transparent\" | \"gradient\" | \"raised\""
+              },
+              "description": "Visual style.",
+              "attribute": "variant",
+              "reflects": true,
+              "default": "default"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | (string & {})"
+              },
+              "description": "Control height: xs…xl or any CSS length.",
+              "attribute": "size",
+              "reflects": true,
+              "default": "sm"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Not interactive.",
+              "attribute": "disabled",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "gradient",
+              "type": {
+                "text": "string"
+              },
+              "description": "With variant=gradient: \"from to [deg]\", palette colors or CSS colors (\"teal blue 90\"). Default: the --ray-gradient-* tokens.",
+              "attribute": "gradient",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "A palette color (blue, red…) or any CSS color. Default: the primary color.",
+              "attribute": "color",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "type": {
+                "text": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\""
+              },
+              "description": "Corner radius. Default: --ray-radius-default.",
+              "attribute": "radius",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "\"button\" | \"submit\" | \"reset\""
+              },
+              "description": "submit/reset act on the enclosing form.",
+              "attribute": "type",
+              "reflects": false,
+              "default": "button"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner over the content and blocks clicks.",
+              "attribute": "loading",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Takes the whole width of its container.",
+              "attribute": "full-width",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A long label breaks into lines and the button grows from its height (min-height: the size's height). Without it, a label longer than the room ends in an ellipsis.",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders a link instead of a button.",
+              "attribute": "href",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target, with href.",
+              "attribute": "target",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "With type=submit: submitted as name=value.",
+              "attribute": "name",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "With type=submit: the submitted value.",
+              "attribute": "value",
+              "reflects": false
+            },
+            {
+              "kind": "method",
+              "name": "share",
+              "description": "Shares now, as a click does."
+            }
+          ],
+          "events": [
+            {
+              "name": "ray-share",
+              "type": {
+                "text": "CustomEvent<{ result: \"shared\" | \"copied\" | null }>"
+              },
+              "description": "After a share: \"shared\" (the sheet was shown, or the browser's finished), \"copied\" (to the clipboard; the button says so for two seconds) or null (cancelled, or nothing could take it)."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The button's text; empty, the share icon."
+            },
+            {
+              "name": "left",
+              "description": "Before the text: an icon (<ray-icon name=\"share\">)."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "button",
+              "description": "The inner button."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "RayShareButton",
+          "declaration": {
+            "name": "RayShareButton",
+            "module": "components/share-button/share-button.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ray-share-button",
+          "declaration": {
+            "name": "RayShareButton",
+            "module": "components/share-button/share-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/toggle/toggle.js",
       "declarations": [
         {

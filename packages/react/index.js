@@ -7,6 +7,7 @@ export { createComponent } from "./create.js";
 export { RayButton } from "./components/button.js";
 export { RayButtonGroup } from "./components/button-group.js";
 export { RayIconButton } from "./components/icon-button.js";
+export { RayShareButton } from "./components/share-button.js";
 export { RayToggle } from "./components/toggle.js";
 export { RayToggleGroup } from "./components/toggle-group.js";
 export { RayAvatarPicker } from "./components/avatar-picker.js";

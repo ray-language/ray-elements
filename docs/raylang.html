@@ -339,6 +339,11 @@ dialogs.</p>
 <td><code>true</code></td>
 </tr>
 <tr>
+<td><code>share</code></td>
+<td><code>text</code>, <code>files</code> (paths)</td>
+<td><code>true</code> once the sheet shows (an error on the desktops)</td>
+</tr>
+<tr>
 <td><code>haptic</code></td>
 <td><code>kind</code> (<code>light</code>, <code>medium</code>, <code>heavy</code>, <code>soft</code>, <code>rigid</code>, <code>selection</code>, <code>success</code>, <code>warning</code>, <code>error</code>)</td>
 <td><code>true</code></td>
@@ -385,6 +390,11 @@ dialogs.</p>
 <td><code>ray-sidebar</code>, app header</td>
 <td>in a <code>full_content</code> window, reserve <code>window.ray.titlebar_height</code> and mark the header as the drag handle (<code>data-ray-drag</code>), so the page runs under a transparent macOS title bar</td>
 <td>window kind <code>full_content</code></td>
+</tr>
+<tr>
+<td><code>ray-share-button</code> (new)</td>
+<td>the system share sheet on a phone (a link, a text; files on iOS); elsewhere the browser's sheet or the clipboard. <code>share()</code> does the same from code</td>
+<td><code>ui.share</code></td>
 </tr>
 <tr>
 <td>Haptics (opt-in)</td>

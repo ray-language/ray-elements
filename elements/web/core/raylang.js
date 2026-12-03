@@ -100,6 +100,9 @@ async function connect(ray, timeout, windowColors) {
       }
       return chosen;
     },
+    share({ text = "", files = [] } = {}) {
+      return call("share", { text: String(text), files: [...files].map(String) });
+    },
     haptic(kind) {
       return call("haptic", { kind: String(kind) });
     },

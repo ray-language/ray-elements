@@ -9,6 +9,15 @@ change the API.
 
 ### Added
 
+- `ray-share-button`: shares a link or a text the best way there is. In a
+  raylang app on a phone, the system share sheet (`ui.share`, raylang
+  1.27.120; files too on iOS); in a browser with one, the browser's sheet;
+  else it copies the text and the link and says "Copied". Empty, it is a
+  square button with the new `share` icon and shares the page's address;
+  `ray-share` says what happened. `share()` and `copyText()` in the core do
+  the same from code. `elements/bridge` adds the `share` operation and
+  `Native.share`.
+
 - Haptics, opt-in, in a raylang app: with `enableRaylang({ haptics: true })`
   or `setHaptics(true)`, `ray-switch` taps as it flips and
   `ray-segmented-control` and a stepped `ray-slider` (40 steps or fewer; a
@@ -38,8 +47,8 @@ change the API.
   point where a phone anchors the menu: `fn(window, x, y, items)`, with
   `-1, -1` for none; a custom `Native` that sets `popup` adds the two
   arguments. The page's `host.popupMenu(items, { x, y })` sends it.
-- `elements/bridge`'s `Native` has three new fields, `reduce_transparency`,
-  `haptic` and `windows` (the pages that said hello); `system()` fills them.
+- `elements/bridge`'s `Native` has four new fields, `reduce_transparency`,
+  `haptic`, `share` and `windows` (the pages that said hello); `system()` fills them.
 
 ## [0.35.0] - 2026-12-01
 

@@ -56,6 +56,10 @@
       "types": "./ray-elements.d.ts",
       "default": "./components/icon-button/icon-button.js"
     },
+    "./share-button": {
+      "types": "./ray-elements.d.ts",
+      "default": "./components/share-button/share-button.js"
+    },
     "./toggle": {
       "types": "./ray-elements.d.ts",
       "default": "./components/toggle/toggle.js"
