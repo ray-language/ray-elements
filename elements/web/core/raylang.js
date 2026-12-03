@@ -118,6 +118,19 @@ async function connect(ray, timeout, windowColors) {
   }
   setHost(host);
   root.setAttribute("data-ray-host", "raylang");
+  // The system's "reduce transparency" (WebKit has no
+  // prefers-reduced-transparency): the program says it, and again when it
+  // changes. Components read --ray-reduce-transparency; a page's own CSS can
+  // use [data-ray-reduce-transparency].
+  if (typeof hello.reduce_transparency === "boolean") {
+    const reduce = (on) => {
+      root.toggleAttribute("data-ray-reduce-transparency", on);
+      if (on) root.style.setProperty("--ray-reduce-transparency", "1");
+      else root.style.removeProperty("--ray-reduce-transparency");
+    };
+    reduce(hello.reduce_transparency);
+    document.addEventListener("ray-elements:reduce-transparency", (e) => reduce(Boolean(e.detail?.on)));
+  }
   if (windowColors && ops.has("window_colors")) {
     // A title bar color also sets the window's appearance (macOS picks light
     // or dark by its luminance), which the page's prefers-color-scheme

@@ -375,6 +375,11 @@ dialogs.</p>
 <td>window kind <code>full_content</code></td>
 </tr>
 <tr>
+<td>Transparency</td>
+<td>the system's &quot;reduce transparency&quot; (macOS, iOS, Windows; WebKit has no <code>prefers-reduced-transparency</code>) marks the page with <code>data-ray-reduce-transparency</code> and <code>--ray-reduce-transparency: 1</code>, also when it changes while the app runs: dialog backdrops lose their blur, <code>ray-carousel</code>'s buttons and <code>ray-bottom-nav glass</code> turn solid</td>
+<td><code>ui.reduce_transparency</code>, the <code>&quot;reduce_transparency&quot;</code> event</td>
+</tr>
+<tr>
 <td>Theme</td>
 <td>when the user picks light, dark or a primary color, the window background and title bar follow, so a resize or reopen never flashes the other theme</td>
 <td><code>ui.set_background</code>, <code>ui.set_titlebar_color</code></td>

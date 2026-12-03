@@ -9,6 +9,14 @@ change the API.
 
 ### Added
 
+- The system's "reduce transparency" reaches the page in a raylang app
+  (macOS, iOS, Windows; WebKit has no `prefers-reduced-transparency`):
+  `elements/bridge` says it in `hello` and again when it changes, and
+  `enableRaylang()` marks `:root` with `data-ray-reduce-transparency` and
+  `--ray-reduce-transparency: 1`. With it, or the browser's
+  `prefers-reduced-transparency`, dialog backdrops lose their blur and the
+  `ray-carousel` buttons and `ray-bottom-nav glass` turn solid. Components
+  of your own use `reducedTransparency(rules)` from the core styles.
 - In a raylang app on a phone, `confirmDialog()` asks with the system's
   alert and `ray-menu native` opens the system's menu (iOS 17.4+), at the
   point pressed for a context menu or under the trigger otherwise
@@ -22,6 +30,8 @@ change the API.
   point where a phone anchors the menu: `fn(window, x, y, items)`, with
   `-1, -1` for none; a custom `Native` that sets `popup` adds the two
   arguments. The page's `host.popupMenu(items, { x, y })` sends it.
+- `elements/bridge`'s `Native` has two new fields, `reduce_transparency`
+  and `windows` (the pages that said hello); `system()` fills them.
 
 ## [0.35.0] - 2026-12-01
 

@@ -187,6 +187,7 @@ dialogs.
 | `ray-menu` | `native` attribute: opens as the system's menu, at the pointer on a desktop and, on a phone, at the point pressed (`context`) or under the trigger; the choice arrives as `ray-select` | `ui.popup_menu`, `ui.popup_menu_at` |
 | `confirmDialog()` | asks with the native, modal dialog instead of a `ray-dialog` (the system alert on a phone) | `ui.confirm`, `ui.message_styled` |
 | `ray-sidebar`, app header | in a `full_content` window, reserve `window.ray.titlebar_height` and mark the header as the drag handle (`data-ray-drag`), so the page runs under a transparent macOS title bar | window kind `full_content` |
+| Transparency | the system's "reduce transparency" (macOS, iOS, Windows; WebKit has no `prefers-reduced-transparency`) marks the page with `data-ray-reduce-transparency` and `--ray-reduce-transparency: 1`, also when it changes while the app runs: dialog backdrops lose their blur, `ray-carousel`'s buttons and `ray-bottom-nav glass` turn solid | `ui.reduce_transparency`, the `"reduce_transparency"` event |
 | Theme | when the user picks light, dark or a primary color, the window background and title bar follow, so a resize or reopen never flashes the other theme | `ui.set_background`, `ui.set_titlebar_color` |
 | Forms | optional `edited` tracking: a dirty form marks the window as edited (the macOS dot) | `ui.set_edited` |
 | Attachments | "open" and "show in folder" for an attachment with a path | `ui.open_path`, `ui.reveal` |

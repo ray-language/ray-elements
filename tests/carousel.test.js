@@ -124,3 +124,20 @@ T.test("carousel: several slides in view, autoplay controls", async (T) => {
   T.eq(play.hidden, true, "no autoplay: no button");
   box.remove();
 });
+
+T.test("carousel: less transparency makes the buttons solid", async (T) => {
+  const box = await mount(`<ray-carousel label="Shots" style="width: 400px">${slides(3)}</ray-carousel>`);
+  const next = inner(box.querySelector("ray-carousel"), ".next");
+  const blur = () => getComputedStyle(next).backdropFilter || getComputedStyle(next).webkitBackdropFilter;
+  T.ok(blur().includes("blur"), `translucent at rest: ${blur()}`);
+  // What core/raylang.js sets from the system's setting.
+  document.documentElement.style.setProperty("--ray-reduce-transparency", "1");
+  await T.settle();
+  T.eq(blur(), "none");
+  const bg = getComputedStyle(next).backgroundColor;
+  T.ok(!/(\/|,)\s*0?\.\d+\)$/.test(bg), `solid: ${bg}`);
+  document.documentElement.style.removeProperty("--ray-reduce-transparency");
+  await T.settle();
+  T.ok(blur().includes("blur"), "back when it is turned off");
+  box.remove();
+});

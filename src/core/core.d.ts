@@ -231,6 +231,8 @@ export declare const radiusStyles: CSSStyleSheet;
 export declare const variantStyles: CSSStyleSheet;
 /** The backdrop of modal overlays: --ray-overlay and --ray-overlay-blur on dialog::backdrop. */
 export declare const overlayStyles: CSSStyleSheet;
+/** CSS text that applies `rules` with less transparency asked for (prefers-reduced-transparency, or --ray-reduce-transparency: 1 from the raylang host); interpolate it into a css`` block. */
+export declare function reducedTransparency(rules: string): string;
 // --- motion and light dismiss ------------------------------------------------
 
 /** A duration token in ms ("fast" | "base" | "slow"). */

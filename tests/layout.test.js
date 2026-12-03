@@ -245,6 +245,13 @@ T.test("bottom-nav overlay in a shell: over the content, which ends above it; mi
   await T.settle();
   await new Promise((r) => setTimeout(r, 50));
   T.ok(getComputedStyle(nav.shadowRoot.querySelector("nav")).backdropFilter.includes("blur"), "glass blurs what is under it");
+  document.documentElement.style.setProperty("--ray-reduce-transparency", "1");
+  await T.settle();
+  const solid = getComputedStyle(nav.shadowRoot.querySelector("nav"));
+  T.eq(solid.backdropFilter || "none", "none", "less transparency: no blur");
+  T.ok(!/(\/|,)\s*0?\.\d+\)$/.test(solid.backgroundColor), `and a solid bar: ${solid.backgroundColor}`);
+  document.documentElement.style.removeProperty("--ray-reduce-transparency");
+  await T.settle();
   T.ok(shell.hasAttribute("data-bottom-overlay"), "the shell marks it");
   T.ok(nav.hasAttribute("data-overlay"), "the bar knows it floats");
   const shellRect = rect(shell), main = rect(sc), bar = rect(nav);

@@ -225,6 +225,18 @@ export const srOnlyStyles = css`
 `;
 
 /**
+ * `rules` for a user who asked for less transparency: the browser's
+ * prefers-reduced-transparency, or --ray-reduce-transparency: 1 on an
+ * ancestor (core/raylang.js sets it on :root from the system's setting,
+ * which WebKit does not expose). Interpolate it into a css`` block.
+ * @param {string} rules
+ */
+export function reducedTransparency(rules) {
+  return `@media (prefers-reduced-transparency: reduce) { ${rules} }
+  @container style(--ray-reduce-transparency: 1) { ${rules} }`;
+}
+
+/**
  * The backdrop of modal overlays (dialog, drawer, command palette): the
  * --ray-overlay color and, when --ray-overlay-blur is set (tokens default:
  * [overlay] blur), the page behind blurred. ::backdrop inherits from its
@@ -236,9 +248,7 @@ export const overlayStyles = css`
     -webkit-backdrop-filter: blur(var(--ray-overlay-blur, 0px));
     backdrop-filter: blur(var(--ray-overlay-blur, 0px));
   }
-  @media (prefers-reduced-transparency: reduce) {
-    dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
+  ${reducedTransparency("dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }")}
 `;
 
 /**

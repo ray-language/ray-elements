@@ -9,6 +9,7 @@
 
 import { RayElement, css, define, defineStrings } from "../../core/core.js";
 import { motionAllowed } from "../../core/motion.js";
+import { reducedTransparency } from "../../core/styles.js";
 import { isRtl, inlineKey } from "../../core/direction.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
@@ -90,6 +91,8 @@ const styles = css`
     transition: opacity var(--ray-duration-fast) var(--ray-easing-standard), background var(--ray-duration-base) var(--ray-easing-standard), border-color var(--ray-duration-base) var(--ray-easing-standard);
   }
   .control:hover:not(:disabled), .control:focus-visible { background: var(--ray-popover); border-color: var(--ray-border); }
+  /* Less transparency asked for: solid at rest too. */
+  ${reducedTransparency(".control { background: var(--ray-popover); border-color: var(--ray-border); -webkit-backdrop-filter: none; backdrop-filter: none; }")}
   .control:disabled { opacity: 0; pointer-events: none; }
   .control svg { width: 1rem; height: 1rem; }
   .prev { inset-inline-start: var(--ray-space-2); }

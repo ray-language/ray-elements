@@ -23,7 +23,7 @@
 // (safe-area inset).
 
 import { RayElement, css, define, defineStrings } from "../../core/core.js";
-import { applyColor } from "../../core/styles.js";
+import { applyColor, reducedTransparency } from "../../core/styles.js";
 import { scrollerOf, watchScroll } from "../../core/scroll.js";
 import { duration, easing, motionAllowed } from "../../core/motion.js";
 
@@ -147,6 +147,17 @@ const navStyles = css`
       box-shadow: var(--_shadow, none);
     }
   }
+  /* Less transparency asked for: glass turns into the solid bar (the
+     sheen and edges stay) and the pressed lens into a plain tint. */
+  ${reducedTransparency(`
+    :host([glass]) nav {
+      -apple-visual-effect: none;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--ray-white) 14%, transparent), transparent 60%), var(--ray-bottom-nav, var(--ray-background));
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    :host([data-pressed]) .bubble { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  `)}
   /* overlay, over the content of a ray-app-shell: the gaps around the bar
      let taps through to the content. */
   :host([data-overlay]) { pointer-events: none; }
