@@ -25,7 +25,7 @@ Parts (`::part()`):
 - `line`: The rule without label.
 - `label`: The rule with a label, an icon or content in the middle.
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.35.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.36.0.
 
 ## Example
 
