@@ -10,13 +10,12 @@
 //
 // Options, together or apart: variant="floating" (a rounded bar off the
 // edges), overlay (in a ray-app-shell, over the content, which scrolls under
-// it), glass (translucent and blurred, as the iOS Liquid Glass) and
+// it), glass (translucent and blurred: what scrolls under it shows through) and
 // minimize-on-scroll (floating only: it shrinks to a pill with the current
 // destination while the content scrolls down; a tap or scrolling up brings
 // it back). indicator="bubble" marks the current destination with a capsule
 // behind its icon and label that slides to the new one, and packs the items
-// tighter (the iOS 26 tab bar). Pressing an item swells the bar a little and
-// the bubble more, past the bar's edges, as a glass lens.
+// tighter.
 // native: in a raylang app on a phone (core/raylang.js), the system's tab
 // bar takes its place (UITabBar on iOS, Material's on Android): its
 // destinations, labels, badges and icons, an item's native-icon
@@ -42,9 +41,6 @@ const STRINGS = {
   "bottom-nav.dot": "{label}, new",
 };
 defineStrings(STRINGS);
-
-// How long a press shows at least (a quick tap swells the bubble too), ms.
-const PRESS_MS = 450;
 
 // An item's value: its own, else its href, else its label.
 const valueOf = (item) => item.value ?? item.href ?? item.label;
@@ -134,54 +130,21 @@ const navStyles = css`
       translate calc(var(--ray-duration-slow) * 1.5) cubic-bezier(0.3, 1.25, 0.5, 1),
       width calc(var(--ray-duration-slow) * 1.5) cubic-bezier(0.3, 1.25, 0.5, 1),
       height calc(var(--ray-duration-slow) * 1.5) var(--ray-easing-standard),
-      scale calc(var(--ray-duration-slow) * 1.3) cubic-bezier(0.3, 1.4, 0.5, 1),
-      background-color var(--ray-duration-base),
-      box-shadow var(--ray-duration-base),
-      -webkit-backdrop-filter var(--ray-duration-base),
-      backdrop-filter var(--ray-duration-base);
-    /* The same filter list as pressed, at rest, so the lens fades in and
-       out instead of switching. */
-    -webkit-backdrop-filter: blur(0) saturate(1) brightness(1);
-    backdrop-filter: blur(0) saturate(1) brightness(1);
+      background-color var(--ray-duration-base);
   }
   :host([indicator="bubble"]:not([data-minimized])) .bubble[data-on] { opacity: 1; }
-  /* Pressed (data-pressed): the bar swells a little; the bubble swells
-     past its edges and turns into a lens, clear with a soft rim, a barely
-     there rainbow fringe and a shadow under it. */
-  nav { transition: scale calc(var(--ray-duration-slow) * 1.3) cubic-bezier(0.3, 1.4, 0.5, 1); }
-  :host([data-pressed]) nav { scale: 1.03; }
-  :host([data-pressed]) .bubble {
-    scale: 1.14 1.3;
-    background-color: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06));
-    -webkit-backdrop-filter: blur(1px) saturate(1.6) brightness(1.06);
-    backdrop-filter: blur(1px) saturate(1.6) brightness(1.06);
-    box-shadow:
-      inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1)),
-      inset 3px 1px 4px light-dark(rgb(255 70 170 / 0.07), rgb(255 70 170 / 0.05)),
-      inset -3px -1px 4px light-dark(rgb(40 200 255 / 0.08), rgb(40 200 255 / 0.05)),
-      inset 0 -2px 5px light-dark(rgb(255 220 60 / 0.05), rgb(255 220 60 / 0.03)),
-      0 6px 16px rgb(0 0 0 / 0.16),
-      0 1px 3px rgb(0 0 0 / 0.1);
-  }
-  /* glass: the iOS Liquid Glass. Translucent, blurred and saturated, so what
-     scrolls under it shows through as soft shapes; a light edge on top and a
-     sheen. --ray-bottom-nav-glass-tint (24%) and -blur (9px) tune it. */
+  /* glass: translucent and blurred, so what scrolls under it shows through
+     as soft shapes. A material, not an imitation of one system's: tint and
+     blur only. --ray-bottom-nav-glass-tint (24%) and -blur (9px) tune it. */
   :host([glass]) nav {
-    background:
-      linear-gradient(to bottom, color-mix(in srgb, var(--ray-white) 14%, transparent), transparent 60%),
-      color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) var(--ray-bottom-nav-glass-tint, 24%), transparent);
+    background: color-mix(in srgb, var(--ray-bottom-nav, var(--ray-background)) var(--ray-bottom-nav-glass-tint, 24%), transparent);
     -webkit-backdrop-filter: blur(var(--ray-bottom-nav-glass-blur, 9px)) saturate(1.8);
     backdrop-filter: blur(var(--ray-bottom-nav-glass-blur, 9px)) saturate(1.8);
     border-color: color-mix(in srgb, var(--ray-foreground) 12%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--ray-white) 40%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--ray-foreground) 6%, transparent),
-      var(--_shadow, 0 0 #0000);
   }
   /* Where WebKit exposes Apple's own material (-apple-visual-effect, private:
-     a WKWebView whose app turns on the system appearance), the real Liquid
-     Glass, refraction included, replaces the approximation above. Elsewhere
-     this rule does not apply. */
+     a WKWebView whose app turns on the system appearance), the system's
+     glass replaces the blur. Elsewhere this rule does not apply. */
   @supports (-apple-visual-effect: -apple-system-glass-material) {
     :host([glass]) nav {
       -apple-visual-effect: -apple-system-glass-material;
@@ -191,16 +154,14 @@ const navStyles = css`
       box-shadow: var(--_shadow, none);
     }
   }
-  /* Less transparency asked for: glass turns into the solid bar (the
-     sheen and edges stay) and the pressed lens into a plain tint. */
+  /* Less transparency asked for: glass turns into the solid bar. */
   ${reducedTransparency(`
     :host([glass]) nav {
       -apple-visual-effect: none;
-      background: linear-gradient(to bottom, color-mix(in srgb, var(--ray-white) 14%, transparent), transparent 60%), var(--ray-bottom-nav, var(--ray-background));
+      background: var(--ray-bottom-nav, var(--ray-background));
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
-    :host([data-pressed]) .bubble { -webkit-backdrop-filter: none; backdrop-filter: none; }
   `)}
   /* overlay, over the content of a ray-app-shell: the gaps around the bar
      let taps through to the content. */
@@ -402,8 +363,6 @@ export class RayBottomNav extends RayElement {
   #lock = 0;
   #morph = null;
   #placed = null;
-  #pressed = null;
-  #unpress = 0;
   // The system's tab bar (native): what it was last given, and since when it shows.
   #nativeQueued = false;
   #nativeSent = "";
@@ -416,30 +375,6 @@ export class RayBottomNav extends RayElement {
     super();
     // A new size moves the bubble at once (no slide).
     new ResizeObserver(() => this.#place(false)).observe(this.$("nav"));
-    // A press swells the bar and the bubble, which goes to the pressed item;
-    // the release (a click after it) or a cancel brings them back.
-    this.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 || this.indicator !== "bubble" || this.hasAttribute("data-minimized")) return;
-      const item = e.target.closest?.("ray-bottom-nav-item");
-      if (!item || item.parentElement !== this || item.disabled || item.action) return;
-      clearTimeout(this.#unpress);
-      this.#pressed = item;
-      this.setAttribute("data-pressed", "");
-      this.#place(true);
-      const start = performance.now();
-      // A quick tap still shows the swell: it lasts at least PRESS_MS.
-      const release = () => {
-        removeEventListener("pointerup", release, true);
-        removeEventListener("pointercancel", release, true);
-        this.#unpress = setTimeout(() => {
-          this.#pressed = null;
-          this.removeAttribute("data-pressed");
-          this.#place(true);
-        }, Math.max(0, PRESS_MS - (performance.now() - start)));
-      };
-      addEventListener("pointerup", release, true);
-      addEventListener("pointercancel", release, true);
-    });
     this.$("slot").addEventListener("slotchange", () => this._sync());
     // hidden takes the system's bar away too.
     new MutationObserver(() => this._nativeSync()).observe(this, { attributes: true, attributeFilter: ["hidden"] });
@@ -575,11 +510,11 @@ export class RayBottomNav extends RayElement {
     this._nativeSync();
   }
 
-  // Puts the bubble behind the pressed item, else the current one: sliding
+  // Puts the bubble behind the current item: sliding
   // there from the last one (`slide`), at once otherwise.
   #place(slide) {
     const bubble = this.$(".bubble");
-    const item = this.indicator === "bubble" && !this.hasAttribute("data-minimized") ? (this.#pressed ?? this.items.find((i) => i.active)) : null;
+    const item = this.indicator === "bubble" && !this.hasAttribute("data-minimized") ? this.items.find((i) => i.active) : null;
     if (!item) {
       bubble.removeAttribute("data-on");
       this.#placed = null;
@@ -589,7 +524,7 @@ export class RayBottomNav extends RayElement {
     const n = nav.getBoundingClientRect();
     const r = item.getBoundingClientRect();
     if (!r.width || !nav.offsetWidth) return;
-    // Measured in the bar's own pixels, before its press scale.
+    // Measured in the bar's own pixels, before any scale on it or above.
     const kx = n.width / nav.offsetWidth;
     const ky = n.height / nav.offsetHeight;
     const box = {
@@ -599,8 +534,7 @@ export class RayBottomNav extends RayElement {
       "--_bh": r.height / ky,
     };
     bubble.setAttribute("data-on", "");
-    // Already there: nothing to place, and its other transitions (the
-    // press swell) keep running.
+    // Already there: nothing to place, and a slide under way keeps going.
     if (Object.entries(box).every(([k, v]) => Math.abs(parseFloat(bubble.style.getPropertyValue(k)) - v) < 0.5)) {
       this.#placed = item;
       return;
