@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-03
+
 ### Added
 
 - `ray-share-button`: shares a link or a text the best way there is. In a
