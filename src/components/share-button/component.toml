@@ -1,0 +1,73 @@
+[component]
+name = "Share button"
+category = "Buttons"
+summary = "Shares a link or a text: the system share sheet in a raylang app on a phone, the browser's where there is one, else the clipboard."
+files = ["share-button.js"]
+requires = ["button"]
+tags = ["ray-share-button"]
+
+[ray-share-button]
+class = "RayShareButton"
+summary = "Same properties as ray-button; variant defaults to default. Empty, a square button with the share icon."
+extends = "RayButton"
+
+[ray-share-button.properties.url]
+type = "string"
+reflect = true
+description = "The link to share. Without url, text or files, the page's address."
+
+[ray-share-button.properties.text]
+type = "string"
+reflect = true
+description = "A message to share, before the link."
+
+[ray-share-button.properties.shareTitle]
+attribute = "share-title"
+type = "string"
+description = "A title for the browser's share sheet (the system sheet of a raylang app ignores it)."
+
+[ray-share-button.properties.files]
+attribute = false
+type = "array"
+ts = "string[]"
+description = "File paths for the system share sheet of a raylang app (iOS; Android shares text and links only)."
+
+[ray-share-button.properties.label]
+type = "string"
+reflect = true
+description = "Accessible name and tooltip; \"Share\" (share-button.label) when the button is empty."
+
+[ray-share-button.properties.variant]
+type = "string"
+values = ["filled", "light", "outline", "subtle", "default", "transparent", "gradient", "raised"]
+default = "default"
+reflect = true
+description = "Visual style."
+
+[ray-share-button.properties.size]
+type = "string"
+default = "sm"
+reflect = true
+ts = '"xs" | "sm" | "md" | "lg" | "xl" | (string & {})'
+description = "Control height: xs…xl or any CSS length."
+
+[ray-share-button.properties.disabled]
+type = "boolean"
+description = "Not interactive."
+
+[ray-share-button.events.ray-share]
+description = "After a share: \"shared\" (the sheet was shown, or the browser's finished), \"copied\" (to the clipboard; the button says so for two seconds) or null (cancelled, or nothing could take it)."
+detail = '{ result: "shared" | "copied" | null }'
+
+[ray-share-button.members.share]
+ts = 'share(): Promise<"shared" | "copied" | null>'
+description = "Shares now, as a click does."
+
+[ray-share-button.slots.default]
+description = "The button's text; empty, the share icon."
+
+[ray-share-button.slots.left]
+description = "Before the text: an icon (<ray-icon name=\"share\">)."
+
+[ray-share-button.parts.button]
+description = "The inner button."

@@ -432,6 +432,51 @@ Parts (`::part()`):
 
 - `button`: The inner button.
 
+### Share button
+
+Shares a link or a text: the system share sheet in a raylang app on a phone, the browser's where there is one, else the clipboard.
+
+Import: `import "@raylang/elements/share-button";` · Category: Buttons
+
+#### `<ray-share-button>` (RayShareButton, extends RayButton)
+
+Same properties as ray-button; variant defaults to default. Empty, a square button with the share icon.
+
+Properties:
+
+- `url`: string, reflects. The link to share. Without url, text or files, the page's address.
+- `text`: string, reflects. A message to share, before the link.
+- `shareTitle` (attribute `share-title`): string. A title for the browser's share sheet (the system sheet of a raylang app ignores it).
+- `files` (property only): `string[]`. File paths for the system share sheet of a raylang app (iOS; Android shares text and links only).
+- `label`: string, reflects. Accessible name and tooltip; "Share" (share-button.label) when the button is empty.
+- `variant`: `filled` | `light` | `outline` | `subtle` | `default` | `transparent` | `gradient` | `raised`, default `default`, reflects. Visual style.
+- `size`: `"xs" | "sm" | "md" | "lg" | "xl" | (string & {})`, default `sm`, reflects. Control height: xs…xl or any CSS length.
+- `disabled`: boolean. Not interactive.
+
+Also the properties of RayButton (`<ray-button>`): `gradient`, `color`, `radius`, `type`, `loading`, `fullWidth`, `wrap`, `href`, `target`, `name`, `value`.
+
+Events:
+
+- `ray-share` (detail `{ result: "shared" | "copied" | null }`): After a share: "shared" (the sheet was shown, or the browser's finished), "copied" (to the clipboard; the button says so for two seconds) or null (cancelled, or nothing could take it).
+
+Slots:
+
+- (default): The button's text; empty, the share icon.
+- `left`: Before the text: an icon (<ray-icon name="share">).
+
+Parts (`::part()`):
+
+- `button`: The inner button.
+
+Methods and properties:
+
+- `share(): Promise<"shared" | "copied" | null>`: Shares now, as a click does.
+
+Texts (`setStrings`; English):
+
+- `share-button.label`: Share
+- `share-button.copied`: Copied
+
 ### Toggle
 
 A two-state button (aria-pressed): bold in a toolbar, mute, favorite. The variant is how "on" looks; "off" is always neutral, so the states differ by more than color. Has everything ray-button has and joins a ray-button-group.
@@ -3188,7 +3233,7 @@ Parts (`::part()`):
 
 Types:
 
-- `"close" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-right" | "chevron-left" | "chevrons-left" | "chevrons-right" | "search" | "arrow-up-right" | "arrow-down-right" | "sun" | "moon" | "monitor" | "user" | "info" | "circle-check" | "alert-triangle" | "circle-x" | "menu" | "more-horizontal" | "file" | "folder" | "pause" | "play" | "terminal" | "calendar" | "image" | "download" | "eye" | "eye-off" | "bell" | "copy" | "quote" | "pipette" | "star" | "upload" | "paperclip" | "panel-left" | "settings" | "home" | "arrow-left" | "message-circle" | "camera" | "trash" | "none" | (string & {})`: An icon name: one of the default set, or any name an app registers with setIcons().
+- `"close" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-right" | "chevron-left" | "chevrons-left" | "chevrons-right" | "search" | "arrow-up-right" | "arrow-down-right" | "sun" | "moon" | "monitor" | "user" | "info" | "circle-check" | "alert-triangle" | "circle-x" | "menu" | "more-horizontal" | "file" | "folder" | "pause" | "play" | "terminal" | "calendar" | "image" | "download" | "eye" | "eye-off" | "bell" | "copy" | "quote" | "pipette" | "star" | "upload" | "share" | "paperclip" | "panel-left" | "settings" | "home" | "arrow-left" | "message-circle" | "camera" | "trash" | "none" | (string & {})`: An icon name: one of the default set, or any name an app registers with setIcons().
 
 ### Indicator
 
@@ -4452,11 +4497,11 @@ breakpoint:
 
 The names `<ray-icon name>` and `setIcons()` know (more with `setIcons`):
 
-`close`, `check`, `minus`, `plus`, `chevron-down`, `chevron-up`, `chevron-right`, `chevron-left`, `chevrons-left`, `chevrons-right`, `search`, `arrow-up-right`, `arrow-down-right`, `sun`, `moon`, `monitor`, `user`, `info`, `circle-check`, `alert-triangle`, `circle-x`, `menu`, `more-horizontal`, `file`, `folder`, `pause`, `play`, `terminal`, `calendar`, `image`, `download`, `eye`, `eye-off`, `bell`, `copy`, `quote`, `pipette`, `star`, `upload`, `paperclip`, `panel-left`, `settings`, `home`, `arrow-left`, `message-circle`, `camera`, `trash`
+`close`, `check`, `minus`, `plus`, `chevron-down`, `chevron-up`, `chevron-right`, `chevron-left`, `chevrons-left`, `chevrons-right`, `search`, `arrow-up-right`, `arrow-down-right`, `sun`, `moon`, `monitor`, `user`, `info`, `circle-check`, `alert-triangle`, `circle-x`, `menu`, `more-horizontal`, `file`, `folder`, `pause`, `play`, `terminal`, `calendar`, `image`, `download`, `eye`, `eye-off`, `bell`, `copy`, `quote`, `pipette`, `star`, `upload`, `share`, `paperclip`, `panel-left`, `settings`, `home`, `arrow-left`, `message-circle`, `camera`, `trash`
 
 With a filled version (`<ray-icon name="star" filled>`; the others draw their outline): `user`, `info`, `circle-check`, `alert-triangle`, `circle-x`, `folder`, `bell`, `star`, `settings`, `home`, `message-circle`
 
-The roles the components draw, each with its default glyph; `setIcons({ "ui.remove": … })` changes one role only, `setIcons({ close: … })` every role that uses the glyph: `ui.close` (close), `ui.clear` (close), `ui.remove` (close), `ui.add` (plus), `ui.expand` (chevron-down), `ui.disclosure` (chevron-right), `ui.previous` (chevron-left), `ui.next` (chevron-right), `ui.first` (chevrons-left), `ui.last` (chevrons-right), `ui.separator` (chevron-right), `ui.increment` (chevron-up), `ui.decrement` (chevron-down), `ui.sort` (chevron-up), `ui.checked` (check), `ui.indeterminate` (minus), `ui.copy` (copy), `ui.copied` (check), `ui.show-password` (eye), `ui.hide-password` (eye-off), `ui.play` (play), `ui.pause` (pause), `ui.search` (search), `ui.calendar` (calendar), `ui.eyedropper` (pipette), `ui.upload` (upload), `ui.photo` (camera), `ui.delete` (trash), `ui.confirm` (check), `ui.avatar` (user), `ui.theme-light` (sun), `ui.theme-dark` (moon), `ui.theme-system` (monitor), `ui.trend-up` (arrow-up-right), `ui.trend-down` (arrow-down-right), `ui.trend-flat` (minus)
+The roles the components draw, each with its default glyph; `setIcons({ "ui.remove": … })` changes one role only, `setIcons({ close: … })` every role that uses the glyph: `ui.close` (close), `ui.clear` (close), `ui.remove` (close), `ui.add` (plus), `ui.expand` (chevron-down), `ui.disclosure` (chevron-right), `ui.previous` (chevron-left), `ui.next` (chevron-right), `ui.first` (chevrons-left), `ui.last` (chevrons-right), `ui.separator` (chevron-right), `ui.increment` (chevron-up), `ui.decrement` (chevron-down), `ui.sort` (chevron-up), `ui.checked` (check), `ui.indeterminate` (minus), `ui.copy` (copy), `ui.copied` (check), `ui.show-password` (eye), `ui.hide-password` (eye-off), `ui.play` (play), `ui.pause` (pause), `ui.search` (search), `ui.calendar` (calendar), `ui.eyedropper` (pipette), `ui.upload` (upload), `ui.share` (share), `ui.photo` (camera), `ui.delete` (trash), `ui.confirm` (check), `ui.avatar` (user), `ui.theme-light` (sun), `ui.theme-dark` (moon), `ui.theme-system` (monitor), `ui.trend-up` (arrow-up-right), `ui.trend-down` (arrow-down-right), `ui.trend-flat` (minus)
 
 ## Core API
 
@@ -4795,7 +4840,7 @@ export interface FileFilter {
 /** What the program around the page can do natively; components use it when it is there. */
 export interface Host {
   name: string;
-  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | (string & {})): boolean;
+  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | "share" | (string & {})): boolean;
   pickFiles?(options?: { title?: string; multiple?: boolean; directory?: string; filters?: FileFilter[] }): Promise<HostFile[]>;
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
@@ -4804,6 +4849,7 @@ export interface Host {
   setEdited?(edited: boolean): Promise<true>;
   setWindowColors?(colors: { background?: string; titlebar?: string }): Promise<true>;
   haptic?(kind: HapticKind): Promise<true>;
+  share?(data: { text?: string; files?: string[] }): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */
   titlebar?: { height: number; inset: number } | null;
   confirm?(options?: { title?: string; message?: string; confirmLabel?: string; cancelLabel?: string; style?: "" | "info" | "warning" | "error" }): Promise<boolean>;
@@ -4834,6 +4880,10 @@ export declare function setHaptics(on: boolean): void;
 export declare function hapticsEnabled(): boolean;
 /** Plays a system haptic through the host, only with haptics on and a host that offers it; at most one of a kind every 50 ms. True when it was asked for. */
 export declare function haptic(kind?: HapticKind): boolean;
+/** Shares a text, a link or files: the system share sheet through the host, else the browser's, else the clipboard. `files` (paths) reach the host only. */
+export declare function share(data: { text?: string; url?: string; title?: string; files?: string[] }): Promise<"shared" | "copied" | null>;
+/** Copies a text to the clipboard; true when it worked. */
+export declare function copyText(text: string): Promise<boolean>;
 /** Makes el drag the window under a host's title bar (data-ray-drag); returns the undo function. */
 export declare function dragRegion(el: Element): () => void;
 export interface EditTracker {

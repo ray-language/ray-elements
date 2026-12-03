@@ -48,6 +48,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/components/button/button.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/button-group/button-group.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/icon-button/icon-button.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/share-button/share-button.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/toggle/toggle.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/toggle-group/toggle-group.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/avatar-picker/avatar-picker.js" fetchpriority="low">
@@ -127,9 +128,9 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/core/core.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/styles.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/focus.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/core/host.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/direction.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/form.js" fetchpriority="low">
-<link rel="modulepreload" href="../../src/core/host.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/color.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/position.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/dismiss.js" fetchpriority="low">
@@ -142,7 +143,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/core/icons.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/strings.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/taper.js" fetchpriority="low">
-<script type="module" blocking="render">import "../../src/components/button/button.js"; import "../../src/components/button-group/button-group.js"; import "../../src/components/icon-button/icon-button.js"; import "../../src/components/toggle/toggle.js"; import "../../src/components/toggle-group/toggle-group.js"; import "../../src/components/avatar-picker/avatar-picker.js"; import "../../src/components/checkbox/checkbox.js"; import "../../src/components/checkbox-group/checkbox-group.js"; import "../../src/components/color-picker/color-picker.js"; import "../../src/components/combobox/combobox.js"; import "../../src/components/date-picker/date-picker.js"; import "../../src/components/file-upload/file-upload.js"; import "../../src/components/image-crop/image-crop.js"; import "../../src/components/input/input.js"; import "../../src/components/knob/knob.js"; import "../../src/components/mode-input/mode-input.js"; import "../../src/components/number-input/number-input.js"; import "../../src/components/password-input/password-input.js"; import "../../src/components/path-input/path-input.js"; import "../../src/components/radio/radio.js"; import "../../src/components/search/search.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/slider/slider.js"; import "../../src/components/switch/switch.js"; import "../../src/components/tags-input/tags-input.js"; import "../../src/components/textarea/textarea.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/breadcrumbs/breadcrumbs.js"; import "../../src/components/doc-tabs/doc-tabs.js"; import "../../src/components/nav-link/nav-link.js"; import "../../src/components/pagination/pagination.js"; import "../../src/components/sidebar/sidebar.js"; import "../../src/components/stepper/stepper.js"; import "../../src/components/tabs/tabs.js"; import "../../src/components/command-palette/command-palette.js"; import "../../src/components/dialog/dialog.js"; import "../../src/components/drawer/drawer.js"; import "../../src/components/menu/menu.js"; import "../../src/components/popover/popover.js"; import "../../src/components/tooltip/tooltip.js"; import "../../src/components/accordion/accordion.js"; import "../../src/components/attachment/attachment.js"; import "../../src/components/avatar/avatar.js"; import "../../src/components/badge/badge.js"; import "../../src/components/blockquote/blockquote.js"; import "../../src/components/carousel/carousel.js"; import "../../src/components/code/code.js"; import "../../src/components/icon/icon.js"; import "../../src/components/indicator/indicator.js"; import "../../src/components/kbd/kbd.js"; import "../../src/components/meter/meter.js"; import "../../src/components/qr/qr.js"; import "../../src/components/stat/stat.js"; import "../../src/components/table/table.js"; import "../../src/components/timeline/timeline.js"; import "../../src/components/alert/alert.js"; import "../../src/components/empty-state/empty-state.js"; import "../../src/components/notification/notification.js"; import "../../src/components/progress/progress.js"; import "../../src/components/pulse/pulse.js"; import "../../src/components/ring-progress/ring-progress.js"; import "../../src/components/skeleton/skeleton.js"; import "../../src/components/spinner/spinner.js"; import "../../src/components/step-dots/step-dots.js"; import "../../src/components/app-bar/app-bar.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/aspect-ratio/aspect-ratio.js"; import "../../src/components/card/card.js"; import "../../src/components/center/center.js"; import "../../src/components/container/container.js"; import "../../src/components/grid/grid.js"; import "../../src/components/group/group.js"; import "../../src/components/scroll-area/scroll-area.js"; import "../../src/components/separator/separator.js"; import "../../src/components/split/split.js"; import "../../src/components/stack/stack.js"; import "../../src/components/statusbar/statusbar.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
+<script type="module" blocking="render">import "../../src/components/button/button.js"; import "../../src/components/button-group/button-group.js"; import "../../src/components/icon-button/icon-button.js"; import "../../src/components/share-button/share-button.js"; import "../../src/components/toggle/toggle.js"; import "../../src/components/toggle-group/toggle-group.js"; import "../../src/components/avatar-picker/avatar-picker.js"; import "../../src/components/checkbox/checkbox.js"; import "../../src/components/checkbox-group/checkbox-group.js"; import "../../src/components/color-picker/color-picker.js"; import "../../src/components/combobox/combobox.js"; import "../../src/components/date-picker/date-picker.js"; import "../../src/components/file-upload/file-upload.js"; import "../../src/components/image-crop/image-crop.js"; import "../../src/components/input/input.js"; import "../../src/components/knob/knob.js"; import "../../src/components/mode-input/mode-input.js"; import "../../src/components/number-input/number-input.js"; import "../../src/components/password-input/password-input.js"; import "../../src/components/path-input/path-input.js"; import "../../src/components/radio/radio.js"; import "../../src/components/search/search.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/slider/slider.js"; import "../../src/components/switch/switch.js"; import "../../src/components/tags-input/tags-input.js"; import "../../src/components/textarea/textarea.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/breadcrumbs/breadcrumbs.js"; import "../../src/components/doc-tabs/doc-tabs.js"; import "../../src/components/nav-link/nav-link.js"; import "../../src/components/pagination/pagination.js"; import "../../src/components/sidebar/sidebar.js"; import "../../src/components/stepper/stepper.js"; import "../../src/components/tabs/tabs.js"; import "../../src/components/command-palette/command-palette.js"; import "../../src/components/dialog/dialog.js"; import "../../src/components/drawer/drawer.js"; import "../../src/components/menu/menu.js"; import "../../src/components/popover/popover.js"; import "../../src/components/tooltip/tooltip.js"; import "../../src/components/accordion/accordion.js"; import "../../src/components/attachment/attachment.js"; import "../../src/components/avatar/avatar.js"; import "../../src/components/badge/badge.js"; import "../../src/components/blockquote/blockquote.js"; import "../../src/components/carousel/carousel.js"; import "../../src/components/code/code.js"; import "../../src/components/icon/icon.js"; import "../../src/components/indicator/indicator.js"; import "../../src/components/kbd/kbd.js"; import "../../src/components/meter/meter.js"; import "../../src/components/qr/qr.js"; import "../../src/components/stat/stat.js"; import "../../src/components/table/table.js"; import "../../src/components/timeline/timeline.js"; import "../../src/components/alert/alert.js"; import "../../src/components/empty-state/empty-state.js"; import "../../src/components/notification/notification.js"; import "../../src/components/progress/progress.js"; import "../../src/components/pulse/pulse.js"; import "../../src/components/ring-progress/ring-progress.js"; import "../../src/components/skeleton/skeleton.js"; import "../../src/components/spinner/spinner.js"; import "../../src/components/step-dots/step-dots.js"; import "../../src/components/app-bar/app-bar.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/aspect-ratio/aspect-ratio.js"; import "../../src/components/card/card.js"; import "../../src/components/center/center.js"; import "../../src/components/container/container.js"; import "../../src/components/grid/grid.js"; import "../../src/components/group/group.js"; import "../../src/components/scroll-area/scroll-area.js"; import "../../src/components/separator/separator.js"; import "../../src/components/split/split.js"; import "../../src/components/stack/stack.js"; import "../../src/components/statusbar/statusbar.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
 <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"href_matches": "*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
@@ -180,6 +181,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <ray-nav-link label="Button" href="#button"></ray-nav-link>
 <ray-nav-link label="Button group" href="#button-group"></ray-nav-link>
 <ray-nav-link label="Icon button" href="#icon-button"></ray-nav-link>
+<ray-nav-link label="Share button" href="#share-button"></ray-nav-link>
 <ray-nav-link label="Toggle" href="#toggle"></ray-nav-link>
 <ray-nav-link label="Toggle group" href="#toggle-group"></ray-nav-link>
 </div>
@@ -279,6 +281,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <a class="side-link" href="#button">Button</a>
 <a class="side-link" href="#button-group">Button group</a>
 <a class="side-link" href="#icon-button">Icon button</a>
+<a class="side-link" href="#share-button">Share button</a>
 <a class="side-link" href="#toggle">Toggle</a>
 <a class="side-link" href="#toggle-group">Toggle group</a>
 </div>
@@ -570,6 +573,55 @@ if (location.protocol === "file:") window.__rayServeHint();
 
 <div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>The icon, centered: a ray-icon or an inline &lt;svg&gt;, both sized to the button (1.15 times its font; --ray-icon-size or the icon's size= override it).</td></tr></tbody></table></div>
 <div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>button</code></td><td>The inner button.</td></tr></tbody></table></div>
+</section>
+<section id="share-button" class="component">
+<h2>Share button</h2>
+<p class="summary">Shares a link or a text: the system share sheet in a raylang app on a phone, the browser's where there is one, else the clipboard.</p>
+<div class="example"><div class="demo-caption">The page's address, a link, a message</div>
+<div class="demo-row">
+  <ray-share-button></ray-share-button>
+  <ray-share-button url="https://elements.raylang.dev">Share</ray-share-button>
+  <ray-share-button variant="filled" text="Look at ray-elements:" url="https://elements.raylang.dev" share-title="ray-elements">
+    <ray-icon slot="left" name="share"></ray-icon>Share link
+  </ray-share-button>
+</div>
+<p class="demo-muted" style="margin: 0">In a raylang app on a phone it opens the system share sheet; in a browser with one, the browser's; elsewhere it copies the text and the link and says "Copied". Empty, it shares the page's address.</p>
+
+<div class="demo-caption">Sizes and variants</div>
+<div class="demo-row">
+  <ray-share-button size="xs"></ray-share-button>
+  <ray-share-button size="sm"></ray-share-button>
+  <ray-share-button size="md"></ray-share-button>
+  <ray-share-button size="lg"></ray-share-button>
+  <ray-share-button variant="subtle" label="Share this note"></ray-share-button>
+  <ray-share-button variant="light" radius="full" label="Share this note"></ray-share-button>
+</div>
+
+<div class="demo-caption">What happened: ray-share</div>
+<div class="demo-row">
+  <ray-share-button id="share-result" url="https://elements.raylang.dev/components/share-button.html">Share this page</ray-share-button>
+  <span class="demo-muted" id="share-said">—</span>
+</div>
+<script type="module">
+  const b = document.getElementById("share-result");
+  b.addEventListener("ray-share", (e) => {
+    document.getElementById("share-said").textContent = e.detail.result ?? "cancelled";
+  });
+</script>
+</div>
+<details class="source" data-code-src="code/share-button.html"><summary>Code</summary>
+<div class="source-switch"><ray-segmented-control size="xs" aria-label="Language" value="html" data-source-switch><option value="html">HTML</option><option value="react">React</option><option value="vue">Vue</option></ray-segmented-control></div>
+<div class="source-body"><p class="source-status"><a href="../code/share-button.html">Open the code</a></p></div></details>
+<p class="tag"><code>&lt;ray-share-button&gt;</code> &middot; <code>RayShareButton</code></p>
+<p class="note">Same properties as ray-button; variant defaults to default. Empty, a square button with the share icon.</p>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>url</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>The link to share. Without url, text or files, the page's address.</td></tr><tr><td><code>text</code></td><td><code>text</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>A message to share, before the link.</td></tr><tr><td><code>shareTitle</code></td><td><code>share-title</code></td><td>string</td><td></td><td>A title for the browser's share sheet (the system sheet of a raylang app ignores it).</td></tr><tr><td><code>files</code></td><td>&mdash;</td><td>array</td><td></td><td>File paths for the system share sheet of a raylang app (iOS; Android shares text and links only).</td></tr><tr><td><code>label</code></td><td><code>label</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Accessible name and tooltip; &quot;Share&quot; (share-button.label) when the button is empty.</td></tr><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>filled</code> | <code>light</code> | <code>outline</code> | <code>subtle</code> | <code>default</code> | <code>transparent</code> | <code>gradient</code> | <code>raised</code></td><td><code>default</code></td><td>Visual style.</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td>string</td><td><code>sm</code></td><td>Control height: xs…xl or any CSS length.</td></tr><tr><td><code>disabled</code></td><td><code>disabled</code></td><td>boolean</td><td></td><td>Not interactive.</td></tr></tbody></table></div>
+
+<div class="api"><table><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td><code>ray-share</code></td><td>After a share: &quot;shared&quot; (the sheet was shown, or the browser's finished), &quot;copied&quot; (to the clipboard; the button says so for two seconds) or null (cancelled, or nothing could take it).</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>The button's text; empty, the share icon.</td></tr><tr><td><code>left</code></td><td>Before the text: an icon (&lt;ray-icon name=&quot;share&quot;&gt;).</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>button</code></td><td>The inner button.</td></tr></tbody></table></div>
+<h3 id="share-button-texts">Texts</h3>
+<p class="note">What it writes itself, in English; <code>setStrings()</code> translates them (Getting started: Languages).</p>
+<div class="api"><table><thead><tr><th>Key</th><th>English</th></tr></thead><tbody><tr><td><code>share-button.label</code></td><td>Share</td></tr><tr><td><code>share-button.copied</code></td><td>Copied</td></tr></tbody></table></div>
 </section>
 <section id="toggle" class="component">
 <h2>Toggle</h2>

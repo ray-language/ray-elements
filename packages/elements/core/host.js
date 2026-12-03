@@ -26,6 +26,8 @@
 //     -> Promise<true>          "soft", "rigid", "selection", "success",
 //                               "warning" or "error"; components play it through
 //                               haptic() below, only once setHaptics(true))
+//   share({ text, files })     (the system share sheet: a message or a link, and
+//     -> Promise<true>          paths; share() below falls back on the browser)
 //   titlebar                   ({ height, inset } in px when the page runs under a
 //                               transparent title bar, else null: reserve `height`
 //                               at the top, `inset` at the start for the window
@@ -90,6 +92,59 @@ export function haptic(kind = "selection") {
     // A host that throws: no haptic, nothing else changes.
   }
   return true;
+}
+
+/**
+ * Shares a text, a link or files the best way there is: the system share
+ * sheet through the host ("share": a raylang app on a phone), else the
+ * browser's (navigator.share), else the clipboard (the text and the link).
+ * `files` are paths, for the host only. Resolves to "shared" (the sheet
+ * was shown, or the browser's finished), "copied", or null (cancelled in
+ * the browser's sheet, or nothing could take it).
+ * @param {{ text?: string, url?: string, title?: string, files?: string[] }} data
+ * @returns {Promise<"shared" | "copied" | null>}
+ */
+export async function share({ text = "", url = "", title = "", files = [] } = {}) {
+  const message = [text, url].filter(Boolean).join(" ");
+  if (!message && !files.length) return null;
+  if (hostCan("share")) {
+    try {
+      await current.share({ text: message, files });
+      return "shared";
+    } catch {
+      // No sheet there (a desktop, an older shell): the browser's, or the clipboard.
+    }
+  }
+  const data = { ...(title && { title }), ...(text && { text }), ...(url && { url }) };
+  if (message && typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(data))) {
+    try {
+      await navigator.share(data);
+      return "shared";
+    } catch (e) {
+      if (e?.name === "AbortError") return null;
+    }
+  }
+  return message && (await copyText(message)) ? "copied" : null;
+}
+
+/** Copies `text` to the clipboard; resolves to true when it worked. */
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // No clipboard API (or refused): a hidden field and the copy command.
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    area.remove();
+    return ok;
+  }
 }
 
 /** The title bar the page runs under ({ height, inset } px), or null. */

@@ -3,6 +3,7 @@
 import "./components/button/button.js";
 import "./components/button-group/button-group.js";
 import "./components/icon-button/icon-button.js";
+import "./components/share-button/share-button.js";
 import "./components/toggle/toggle.js";
 import "./components/toggle-group/toggle-group.js";
 import "./components/avatar-picker/avatar-picker.js";

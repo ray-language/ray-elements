@@ -313,6 +313,162 @@
       ]
     },
     {
+      "name": "ray-share-button",
+      "description": "Same properties as ray-button; variant defaults to default. Empty, a square button with the share icon.",
+      "attributes": [
+        {
+          "name": "url",
+          "description": "The link to share. Without url, text or files, the page's address."
+        },
+        {
+          "name": "text",
+          "description": "A message to share, before the link."
+        },
+        {
+          "name": "share-title",
+          "description": "A title for the browser's share sheet (the system sheet of a raylang app ignores it)."
+        },
+        {
+          "name": "label",
+          "description": "Accessible name and tooltip; \"Share\" (share-button.label) when the button is empty."
+        },
+        {
+          "name": "variant",
+          "description": "Visual style.",
+          "values": [
+            {
+              "name": "filled"
+            },
+            {
+              "name": "light"
+            },
+            {
+              "name": "outline"
+            },
+            {
+              "name": "subtle"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "transparent"
+            },
+            {
+              "name": "gradient"
+            },
+            {
+              "name": "raised"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Control height: xs…xl or any CSS length.",
+          "values": [
+            {
+              "name": "xs"
+            },
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            },
+            {
+              "name": "xl"
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "description": "Not interactive.",
+          "valueSet": "v"
+        },
+        {
+          "name": "gradient",
+          "description": "With variant=gradient: \"from to [deg]\", palette colors or CSS colors (\"teal blue 90\"). Default: the --ray-gradient-* tokens."
+        },
+        {
+          "name": "color",
+          "description": "A palette color (blue, red…) or any CSS color. Default: the primary color."
+        },
+        {
+          "name": "radius",
+          "description": "Corner radius. Default: --ray-radius-default.",
+          "values": [
+            {
+              "name": "xs"
+            },
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            },
+            {
+              "name": "xl"
+            },
+            {
+              "name": "full"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "description": "submit/reset act on the enclosing form.",
+          "values": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "submit"
+            },
+            {
+              "name": "reset"
+            }
+          ]
+        },
+        {
+          "name": "loading",
+          "description": "Shows a spinner over the content and blocks clicks.",
+          "valueSet": "v"
+        },
+        {
+          "name": "full-width",
+          "description": "Takes the whole width of its container.",
+          "valueSet": "v"
+        },
+        {
+          "name": "wrap",
+          "description": "A long label breaks into lines and the button grows from its height (min-height: the size's height). Without it, a label longer than the room ends in an ellipsis.",
+          "valueSet": "v"
+        },
+        {
+          "name": "href",
+          "description": "Renders a link instead of a button."
+        },
+        {
+          "name": "target",
+          "description": "Link target, with href."
+        },
+        {
+          "name": "name",
+          "description": "With type=submit: submitted as name=value."
+        },
+        {
+          "name": "value",
+          "description": "With type=submit: the submitted value."
+        }
+      ]
+    },
+    {
       "name": "ray-toggle",
       "description": "Click, Enter or Space flips pressed and fires change. In a form it is submitted like a checkbox: value (default \"on\") under name while pressed; reset restores the initial pressed attribute.",
       "attributes": [
@@ -4428,6 +4584,9 @@
               "name": "upload"
             },
             {
+              "name": "share"
+            },
+            {
               "name": "paperclip"
             },
             {
@@ -6044,6 +6203,9 @@
               "name": "upload"
             },
             {
+              "name": "share"
+            },
+            {
               "name": "paperclip"
             },
             {
@@ -6365,6 +6527,9 @@
             },
             {
               "name": "upload"
+            },
+            {
+              "name": "share"
             },
             {
               "name": "paperclip"
@@ -6993,6 +7158,9 @@
               "name": "upload"
             },
             {
+              "name": "share"
+            },
+            {
               "name": "paperclip"
             },
             {
@@ -7218,6 +7386,9 @@
               "name": "upload"
             },
             {
+              "name": "share"
+            },
+            {
               "name": "paperclip"
             },
             {
@@ -7409,6 +7580,9 @@
             },
             {
               "name": "upload"
+            },
+            {
+              "name": "share"
             },
             {
               "name": "paperclip"

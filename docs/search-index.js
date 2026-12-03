@@ -34,6 +34,17 @@ export default [
     "icon": "layers"
   },
   {
+    "label": "Share button",
+    "group": "Components · Buttons",
+    "description": "Shares a link or a text: the system share sheet in a raylang app on a phone, the browser's where there is one, else the clipboard.",
+    "href": "components/share-button.html",
+    "keywords": [
+      "share-button",
+      "ray-share-button"
+    ],
+    "icon": "layers"
+  },
+  {
     "label": "Toggle",
     "group": "Components · Buttons",
     "description": "A two-state button (aria-pressed): bold in a toolbar, mute, favorite. The variant is how \"on\" looks; \"off\" is always neutral, so the states differ by more than color. Has everything ray-button has and joins a ray-button-group.",

@@ -91,6 +91,51 @@ export interface RayIconButtonProps {
 /** <ray-icon-button> as a Vue component. */
 export declare const RayIconButton: DefineComponent<RayIconButtonProps>;
 
+export interface RayShareButtonProps {
+  /** The link to share. Without url, text or files, the page's address. */
+  url?: string;
+  /** A message to share, before the link. */
+  text?: string;
+  /** A title for the browser's share sheet (the system sheet of a raylang app ignores it). */
+  shareTitle?: string;
+  /** File paths for the system share sheet of a raylang app (iOS; Android shares text and links only). */
+  files?: string[];
+  /** Accessible name and tooltip; "Share" (share-button.label) when the button is empty. */
+  label?: string;
+  /** Visual style. */
+  variant?: "filled" | "light" | "outline" | "subtle" | "default" | "transparent" | "gradient" | "raised";
+  /** Control height: xs…xl or any CSS length. */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | (string & {});
+  /** Not interactive. */
+  disabled?: boolean;
+  /** With variant=gradient: "from to [deg]", palette colors or CSS colors ("teal blue 90"). Default: the --ray-gradient-* tokens. */
+  gradient?: string;
+  /** A palette color (blue, red…) or any CSS color. Default: the primary color. */
+  color?: string;
+  /** Corner radius. Default: --ray-radius-default. */
+  radius?: "xs" | "sm" | "md" | "lg" | "xl" | "full";
+  /** submit/reset act on the enclosing form. */
+  type?: "button" | "submit" | "reset";
+  /** Shows a spinner over the content and blocks clicks. */
+  loading?: boolean;
+  /** Takes the whole width of its container. */
+  fullWidth?: boolean;
+  /** A long label breaks into lines and the button grows from its height (min-height: the size's height). Without it, a label longer than the room ends in an ellipsis. */
+  wrap?: boolean;
+  /** Renders a link instead of a button. */
+  href?: string;
+  /** Link target, with href. */
+  target?: string;
+  /** With type=submit: submitted as name=value. */
+  name?: string;
+  /** With type=submit: the submitted value. */
+  value?: string;
+  /** After a share: "shared" (the sheet was shown, or the browser's finished), "copied" (to the clipboard; the button says so for two seconds) or null (cancelled, or nothing could take it). */
+  onRayShare?: (event: CustomEvent<{ result: "shared" | "copied" | null }>) => void;
+}
+/** <ray-share-button> as a Vue component. */
+export declare const RayShareButton: DefineComponent<RayShareButtonProps>;
+
 export interface RayToggleProps {
   /** On. */
   pressed?: boolean;
@@ -2789,6 +2834,7 @@ export declare const components: {
   RayButton: typeof RayButton;
   RayButtonGroup: typeof RayButtonGroup;
   RayIconButton: typeof RayIconButton;
+  RayShareButton: typeof RayShareButton;
   RayToggle: typeof RayToggle;
   RayToggleGroup: typeof RayToggleGroup;
   RayAvatarPicker: typeof RayAvatarPicker;
@@ -2894,6 +2940,7 @@ declare module "vue" {
     RayButton: typeof RayButton;
     RayButtonGroup: typeof RayButtonGroup;
     RayIconButton: typeof RayIconButton;
+    RayShareButton: typeof RayShareButton;
     RayToggle: typeof RayToggle;
     RayToggleGroup: typeof RayToggleGroup;
     RayAvatarPicker: typeof RayAvatarPicker;

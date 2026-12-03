@@ -330,7 +330,7 @@ export interface FileFilter {
 /** What the program around the page can do natively; components use it when it is there. */
 export interface Host {
   name: string;
-  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | (string & {})): boolean;
+  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | "share" | (string & {})): boolean;
   pickFiles?(options?: { title?: string; multiple?: boolean; directory?: string; filters?: FileFilter[] }): Promise<HostFile[]>;
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
@@ -339,6 +339,7 @@ export interface Host {
   setEdited?(edited: boolean): Promise<true>;
   setWindowColors?(colors: { background?: string; titlebar?: string }): Promise<true>;
   haptic?(kind: HapticKind): Promise<true>;
+  share?(data: { text?: string; files?: string[] }): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */
   titlebar?: { height: number; inset: number } | null;
   confirm?(options?: { title?: string; message?: string; confirmLabel?: string; cancelLabel?: string; style?: "" | "info" | "warning" | "error" }): Promise<boolean>;
@@ -369,6 +370,10 @@ export declare function setHaptics(on: boolean): void;
 export declare function hapticsEnabled(): boolean;
 /** Plays a system haptic through the host, only with haptics on and a host that offers it; at most one of a kind every 50 ms. True when it was asked for. */
 export declare function haptic(kind?: HapticKind): boolean;
+/** Shares a text, a link or files: the system share sheet through the host, else the browser's, else the clipboard. `files` (paths) reach the host only. */
+export declare function share(data: { text?: string; url?: string; title?: string; files?: string[] }): Promise<"shared" | "copied" | null>;
+/** Copies a text to the clipboard; true when it worked. */
+export declare function copyText(text: string): Promise<boolean>;
 /** Makes el drag the window under a host's title bar (data-ray-drag); returns the undo function. */
 export declare function dragRegion(el: Element): () => void;
 export interface EditTracker {

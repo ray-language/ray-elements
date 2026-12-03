@@ -7,7 +7,7 @@
 
 const T = window.__rayTest;
 await customElements.whenDefined("ray-file-upload");
-const { setHost, getHost, hostCan, onHostChange, HostFile, typeOfName, extensionsOfType, acceptFilters, setHaptics, hapticsEnabled, haptic } = await import("../../src/core/host.js");
+const { setHost, getHost, hostCan, onHostChange, HostFile, typeOfName, extensionsOfType, acceptFilters, setHaptics, hapticsEnabled, haptic, share } = await import("../../src/core/host.js");
 const { enableRaylang, PROTOCOL } = await import("../../src/core/raylang.js");
 const { confirmDialog } = await import("../../src/components/dialog/dialog.js");
 
@@ -614,5 +614,73 @@ T.test("haptics: off by default; on, the switch, segmented control and slider ti
   flip();
   T.eq(played.join(), "success", "off again");
   host.haptic = original;
+  box.remove();
+});
+
+// Replaces navigator's `name` for the length of `fn` (undefined removes it).
+async function withNavigator(name, value, fn) {
+  const own = Object.getOwnPropertyDescriptor(navigator, name);
+  Object.defineProperty(navigator, name, { value, configurable: true, writable: true });
+  try {
+    return await fn();
+  } finally {
+    if (own) Object.defineProperty(navigator, name, own);
+    else delete navigator[name];
+  }
+}
+
+T.test("share: the system sheet, else the browser's, else the clipboard", async (T) => {
+  const host = await enableRaylang();
+  T.ok(host.can("share"), "the program offers it");
+  let failed = false;
+  try { await host.share({ text: "https://x.dev" }); } catch { failed = true; }
+  T.ok(failed, "a desktop has no share sheet: the program answers an error");
+  const original = host.share;
+  const sent = [];
+  host.share = (d) => { sent.push(d); return Promise.resolve(true); };
+  T.eq(await share({ text: "Look:", url: "https://x.dev", files: ["/tmp/a.png"] }), "shared");
+  T.eq(JSON.stringify(sent), JSON.stringify([{ text: "Look: https://x.dev", files: ["/tmp/a.png"] }]), "the text and the link as one message, and the paths");
+  T.eq(await share({}), null, "nothing to share");
+  host.share = () => Promise.reject(new Error("share sheets are not available on the desktops"));
+  const browser = [];
+  await withNavigator("share", (d) => { browser.push(d); return Promise.resolve(); }, async () => {
+    T.eq(await share({ text: "Look:", url: "https://x.dev", title: "X" }), "shared", "the browser's sheet when the system's fails");
+  });
+  T.eq(JSON.stringify(browser), JSON.stringify([{ title: "X", text: "Look:", url: "https://x.dev" }]));
+  await withNavigator("share", () => Promise.reject(new DOMException("no", "AbortError")), async () => {
+    T.eq(await share({ url: "https://x.dev" }), null, "cancelled in the browser's sheet");
+  });
+  const copied = [];
+  await withNavigator("share", undefined, () => withNavigator("clipboard", { writeText: (t) => { copied.push(t); return Promise.resolve(); } }, async () => {
+    T.eq(await share({ text: "Look:", url: "https://x.dev" }), "copied", "else the clipboard");
+  }));
+  T.eq(copied.join(), "Look: https://x.dev");
+  host.share = original;
+});
+
+T.test("share-button: an icon when empty, the page's address, Copied", async (T) => {
+  const host = await enableRaylang();
+  const box = await mount(`<ray-share-button></ray-share-button><ray-share-button url="https://x.dev">Share</ray-share-button>`);
+  const [icon, text] = box.querySelectorAll("ray-share-button");
+  const inner = (b) => b.shadowRoot.querySelector(".button");
+  T.ok(icon.hasAttribute("data-icon-only"), "empty: the icon alone");
+  T.eq(inner(icon).getAttribute("aria-label"), "Share", "named Share");
+  T.ok(inner(icon).querySelector(".fallback svg"), "the share icon");
+  T.eq(Math.round(inner(icon).getBoundingClientRect().width), Math.round(inner(icon).getBoundingClientRect().height), "square");
+  T.ok(!text.hasAttribute("data-icon-only") && !inner(text).hasAttribute("aria-label"), "with text: its text names it");
+  const original = host.share;
+  const sent = [];
+  host.share = (d) => { sent.push(d.text); return Promise.resolve(true); };
+  const done = new Promise((r) => icon.addEventListener("ray-share", (e) => r(e.detail.result), { once: true }));
+  inner(icon).click();
+  T.eq(await done, "shared");
+  T.eq(sent.join(), location.href, "empty: the page's address");
+  host.share = () => Promise.reject(new Error("no sheet"));
+  await withNavigator("share", undefined, () => withNavigator("clipboard", { writeText: () => Promise.resolve() }, async () => {
+    T.eq(await text.share(), "copied");
+  }));
+  T.ok(text.hasAttribute("data-copied"), "it says so");
+  T.eq(text.shadowRoot.querySelector(".sr-only").textContent, "Copied", "and announces it");
+  host.share = original;
   box.remove();
 });
