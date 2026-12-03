@@ -11,7 +11,7 @@
 // never sees. In a browser, or when the program does not answer (its loop
 // does not call bridge.handle), it resolves to null and nothing changes.
 
-import { setHost, HostFile } from "./host.js";
+import { setHost, setHaptics, HostFile } from "./host.js";
 import { chartTheme, onChartThemeChange } from "./charts.js";
 import { getTheme } from "./core.js";
 import { getString, defineStrings } from "./strings.js";
@@ -39,8 +39,11 @@ const MAC_BUTTONS = 78;
  * theme's background color, so a resize or a reopen never shows the other
  * theme. The title bar is tinted too when the theme is light or dark: with
  * "system" it stays the system's, so the page keeps following the system.
+ * `haptics` (default false) turns on the components' haptics: a tick on a
+ * switch, a segmented control, a stepped slider (setHaptics() does it later).
  */
-export function enableRaylang({ timeout = 2000, ray = globalThis.ray, windowColors = true } = {}) {
+export function enableRaylang({ timeout = 2000, ray = globalThis.ray, windowColors = true, haptics } = {}) {
+  if (haptics !== undefined) setHaptics(haptics);
   if (ray !== globalThis.ray) return connect(ray, timeout, windowColors);
   enabling ??= connect(ray, timeout, windowColors);
   return enabling;
@@ -96,6 +99,9 @@ async function connect(ray, timeout, windowColors) {
         throw e;
       }
       return chosen;
+    },
+    haptic(kind) {
+      return call("haptic", { kind: String(kind) });
     },
     setEdited(edited) {
       return call("set_edited", { edited: Boolean(edited) });

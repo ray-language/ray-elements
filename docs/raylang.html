@@ -201,6 +201,13 @@ and menu too (iOS 17.4 or later for the menu), in an app bundled with
 raylang 1.27.120 or later. When the system cannot show them (an older
 shell or iOS), the page asks with its own dialog or menu.</p>
 
+<p>Haptics are opt-in: <code>enableRaylang({ haptics: true })</code> (or <code>setHaptics(true)</code>
+later, for a setting of the app) makes <code>ray-switch</code> tap as it flips, and
+<code>ray-segmented-control</code> and a stepped <code>ray-slider</code> (40 steps or fewer; a
+finer one only at its ends) tick on a change. <code>haptic(kind)</code> plays one from
+the app's own code. Phones and the macOS Force Touch trackpad feel them;
+elsewhere, and in a browser, nothing happens.</p>
+
 <p>For menus, keep one <code>Native</code> for the whole loop, declare the menus through it
 and use <code>route()</code>, which turns an item run from the palette into the same
 <code>&quot;menu&quot;</code> event the menu bar sends:</p>
@@ -331,6 +338,11 @@ dialogs.</p>
 <td><code>edited</code></td>
 <td><code>true</code></td>
 </tr>
+<tr>
+<td><code>haptic</code></td>
+<td><code>kind</code> (<code>light</code>, <code>medium</code>, <code>heavy</code>, <code>soft</code>, <code>rigid</code>, <code>selection</code>, <code>success</code>, <code>warning</code>, <code>error</code>)</td>
+<td><code>true</code></td>
+</tr>
 </tbody>
 </table>
 
@@ -373,6 +385,11 @@ dialogs.</p>
 <td><code>ray-sidebar</code>, app header</td>
 <td>in a <code>full_content</code> window, reserve <code>window.ray.titlebar_height</code> and mark the header as the drag handle (<code>data-ray-drag</code>), so the page runs under a transparent macOS title bar</td>
 <td>window kind <code>full_content</code></td>
+</tr>
+<tr>
+<td>Haptics (opt-in)</td>
+<td><code>ray-switch</code>, <code>ray-segmented-control</code> and a stepped <code>ray-slider</code> tick; <code>haptic(kind)</code> for the app's own</td>
+<td><code>ui.haptic</code></td>
 </tr>
 <tr>
 <td>Transparency</td>

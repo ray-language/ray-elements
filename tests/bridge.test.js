@@ -7,7 +7,7 @@
 
 const T = window.__rayTest;
 await customElements.whenDefined("ray-file-upload");
-const { setHost, getHost, hostCan, onHostChange, HostFile, typeOfName, extensionsOfType, acceptFilters } = await import("../../src/core/host.js");
+const { setHost, getHost, hostCan, onHostChange, HostFile, typeOfName, extensionsOfType, acceptFilters, setHaptics, hapticsEnabled, haptic } = await import("../../src/core/host.js");
 const { enableRaylang, PROTOCOL } = await import("../../src/core/raylang.js");
 const { confirmDialog } = await import("../../src/components/dialog/dialog.js");
 
@@ -569,4 +569,50 @@ T.test("a native call that fails falls back to the page: confirmDialog, ray-menu
   menu.open = false;
   box.remove();
   setHost(before);
+});
+
+T.test("haptics: off by default; on, the switch, segmented control and slider tick", async (T) => {
+  const host = await enableRaylang();
+  T.ok(host.can("haptic"), "the program offers it");
+  T.eq(await host.haptic("selection"), true, "the program plays it");
+  const original = host.haptic;
+  const played = [];
+  host.haptic = (kind) => { played.push(kind); return Promise.resolve(true); };
+  const gap = () => new Promise((r) => setTimeout(r, 60));
+  const box = await mount(`
+    <ray-switch label="Wi-Fi"></ray-switch>
+    <ray-segmented-control value="a"><option value="a">A</option><option value="b">B</option></ray-segmented-control>
+    <ray-slider label="Steps" min="0" max="4" value="0"></ray-slider>
+    <ray-slider label="Fine" min="0" max="100" step="0.5" value="50"></ray-slider>`);
+  const sw = box.querySelector("ray-switch");
+  const flip = () => sw.shadowRoot.querySelector("input").click();
+  T.eq(hapticsEnabled(), false, "off by default");
+  flip();
+  T.eq(played.length, 0, "nothing until an app turns them on");
+  await enableRaylang({ haptics: true });
+  T.ok(hapticsEnabled(), "enableRaylang({ haptics: true })");
+  flip();
+  T.eq(played.join(), "light", "the switch: a light tap");
+  box.querySelector("ray-segmented-control").shadowRoot.querySelector('[data-value="b"]').click();
+  T.eq(played.at(-1), "selection", "the segmented control: a tick");
+  const range = (el) => el.shadowRoot.querySelector("input");
+  const slide = async (el, v) => { await gap(); range(el).value = String(v); range(el).dispatchEvent(new Event("input", { bubbles: true, composed: true })); };
+  const [steps, fine] = box.querySelectorAll("ray-slider");
+  played.length = 0;
+  await slide(steps, 1);
+  await slide(steps, 2);
+  T.eq(played.length, 2, "a stepped slider ticks on each step");
+  played.length = 0;
+  await slide(fine, 60);
+  await slide(fine, 100);
+  T.eq(played.length, 1, "a fine one only at its end");
+  played.length = 0;
+  T.eq(haptic("success"), true);
+  T.eq(haptic("success"), false, "at most one of a kind every 50 ms");
+  setHaptics(false);
+  await gap();
+  flip();
+  T.eq(played.join(), "success", "off again");
+  host.haptic = original;
+  box.remove();
 });
