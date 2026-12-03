@@ -4,7 +4,7 @@
 export * from "./core/core.js";
 export { FormControl, FieldControl, fieldTemplate, fieldStyles, boxStyles } from "./core/form.js";
 export { Floating, floatingStyles } from "./core/floating.js";
-export { COLORS, VARIANT_TOKENS, applyColor, spaceValue, sizeStyles, radiusStyles, variantStyles, loaderStyles, srOnlyStyles, overlayStyles, applyOverlayBlur } from "./core/styles.js";
+export { COLORS, VARIANT_TOKENS, applyColor, spaceValue, sizeStyles, radiusStyles, variantStyles, loaderStyles, srOnlyStyles, overlayStyles, applyOverlayBlur, reducedTransparency } from "./core/styles.js";
 export { place, pointRect, autoUpdate } from "./core/position.js";
 export { scrollerOf, watchScroll } from "./core/scroll.js";
 export { tabbables, focusFirst } from "./core/focus.js";
@@ -13,5 +13,5 @@ export { duration, motionAllowed, play, playAll, collapseOut, POP_OUT } from "./
 export { dismissable } from "./core/dismiss.js";
 export { matchesHotkey, formatHotkey } from "./core/hotkey.js";
 export { CHART_SERIES, chartTheme, onChartThemeChange, withAlpha } from "./core/charts.js";
-export { setHost, getHost, hostCan, onHostChange, HostFile, typeOfName, extensionsOfType, acceptFilters, titlebar, dragRegion, trackEdits } from "./core/host.js";
+export { setHost, getHost, hostCan, onHostChange, HostFile, typeOfName, extensionsOfType, acceptFilters, titlebar, dragRegion, trackEdits, setHaptics, hapticsEnabled, haptic } from "./core/host.js";
 export { enableRaylang, PROTOCOL } from "./core/raylang.js";

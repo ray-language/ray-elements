@@ -22,6 +22,10 @@
 //                               chosen, null when dismissed or replaced)
 //   setEdited(edited)          (the window's "unsaved changes" mark)
 //     -> Promise<true>
+//   haptic(kind)               (a short system haptic: "light", "medium", "heavy",
+//     -> Promise<true>          "soft", "rigid", "selection", "success",
+//                               "warning" or "error"; components play it through
+//                               haptic() below, only once setHaptics(true))
 //   titlebar                   ({ height, inset } in px when the page runs under a
 //                               transparent title bar, else null: reserve `height`
 //                               at the top, `inset` at the start for the window
@@ -51,6 +55,41 @@ export function hostCan(op) {
 export function onHostChange(cb) {
   listeners.add(cb);
   return () => listeners.delete(cb);
+}
+
+// Haptics are opt-in: an app turns them on (setHaptics, or enableRaylang's
+// `haptics`); until then haptic() does nothing.
+let haptics = false;
+const lastHaptic = new Map();
+// The shortest gap between two haptics of a kind: a drag never buzzes.
+const HAPTIC_GAP = 50;
+
+/** Turns the components' haptics on or off (off by default). */
+export function setHaptics(on) {
+  haptics = Boolean(on);
+}
+
+/** Whether the components' haptics are on. */
+export function hapticsEnabled() {
+  return haptics;
+}
+
+/**
+ * Plays a short system haptic through the host ("light", "selection",
+ * "success"…): only with haptics on and a host that offers "haptic", at
+ * most one of a kind every 50 ms. Never throws; true when it was asked for.
+ */
+export function haptic(kind = "selection") {
+  if (!haptics || !hostCan("haptic")) return false;
+  const now = performance.now();
+  if (now - (lastHaptic.get(kind) ?? -Infinity) < HAPTIC_GAP) return false;
+  lastHaptic.set(kind, now);
+  try {
+    Promise.resolve(current.haptic(kind)).catch(() => {});
+  } catch {
+    // A host that throws: no haptic, nothing else changes.
+  }
+  return true;
 }
 
 /** The title bar the page runs under ({ height, inset } px), or null. */

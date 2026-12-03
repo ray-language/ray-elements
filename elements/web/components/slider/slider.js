@@ -15,6 +15,10 @@ import { css, define, taperPosition, taperValue } from "../../core/core.js";
 import { applyColor, sizeStyles } from "../../core/styles.js";
 import { inlineKey } from "../../core/direction.js";
 import { FieldControl, fieldStyles } from "../../core/form.js";
+import { haptic } from "../../core/host.js";
+
+// A slider ticks on every step up to this many steps; a finer one only at its ends.
+const TICK_STEPS = 40;
 
 const styles = css`
   /* The thumb: --_ta across the track, --_tl along it; its look from the
@@ -207,6 +211,8 @@ export class RaySlider extends FieldControl {
       this._commit();
     });
     c.addEventListener("change", (e) => this.forward(e));
+    // The user's input (the range's own, composed, and the drag's): a tick.
+    this.addEventListener("input", () => this.#tick());
     c.addEventListener("keydown", (e) => this.#key(e));
     root.addEventListener("pointerdown", (e) => this.#down(e));
     root.addEventListener("wheel", (e) => this.#wheel(e), { passive: false });
@@ -301,6 +307,19 @@ export class RaySlider extends FieldControl {
     if (this.#tapered()) {
       if (this.#at(Number(c.value) / RES) !== this.value) c.value = String(Math.round(this.#pos(this.value) * RES));
     } else if (Number(c.value) !== this.value) c.value = String(this.value);
+  }
+
+  #ticked;
+
+  // With haptics on (core/host.js): a tick per step on a stepped slider, and
+  // only at the ends on a fine one, where a tick per step would buzz.
+  #tick() {
+    const v = this.value;
+    if (v === this.#ticked) return;
+    this.#ticked = v;
+    const min = this.min ?? 0, max = this.max ?? 100, step = this.step ?? 1;
+    const fine = this.#tapered() || !(step > 0) || (max - min) / step > TICK_STEPS;
+    if (!fine || v <= min || v >= max) haptic("selection");
   }
 
   #home() {

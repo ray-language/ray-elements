@@ -76,6 +76,13 @@ and menu too (iOS 17.4 or later for the menu), in an app bundled with
 raylang 1.27.120 or later. When the system cannot show them (an older
 shell or iOS), the page asks with its own dialog or menu.
 
+Haptics are opt-in: `enableRaylang({ haptics: true })` (or `setHaptics(true)`
+later, for a setting of the app) makes `ray-switch` tap as it flips, and
+`ray-segmented-control` and a stepped `ray-slider` (40 steps or fewer; a
+finer one only at its ends) tick on a change. `haptic(kind)` plays one from
+the app's own code. Phones and the macOS Force Touch trackpad feel them;
+elsewhere, and in a browser, nothing happens.
+
 For menus, keep one `Native` for the whole loop, declare the menus through it
 and use `route()`, which turns an item run from the palette into the same
 `"menu"` event the menu bar sends:
@@ -176,6 +183,7 @@ dialogs.
 | `popup_menu` | `id`, `items` (`title`, `enabled`, `checked`, `separator`) | `true` once shown; the choice comes later as the page event `ray-elements:menu` (`{id, index}`), nothing when dismissed |
 | `window_colors` | `background`, `titlebar` (`#rrggbb`, `""` = system) | `true` |
 | `set_edited` | `edited` | `true` |
+| `haptic` | `kind` (`light`, `medium`, `heavy`, `soft`, `rigid`, `selection`, `success`, `warning`, `error`) | `true` |
 
 ### What the components get
 
@@ -187,6 +195,7 @@ dialogs.
 | `ray-menu` | `native` attribute: opens as the system's menu, at the pointer on a desktop and, on a phone, at the point pressed (`context`) or under the trigger; the choice arrives as `ray-select` | `ui.popup_menu`, `ui.popup_menu_at` |
 | `confirmDialog()` | asks with the native, modal dialog instead of a `ray-dialog` (the system alert on a phone) | `ui.confirm`, `ui.message_styled` |
 | `ray-sidebar`, app header | in a `full_content` window, reserve `window.ray.titlebar_height` and mark the header as the drag handle (`data-ray-drag`), so the page runs under a transparent macOS title bar | window kind `full_content` |
+| Haptics (opt-in) | `ray-switch`, `ray-segmented-control` and a stepped `ray-slider` tick; `haptic(kind)` for the app's own | `ui.haptic` |
 | Transparency | the system's "reduce transparency" (macOS, iOS, Windows; WebKit has no `prefers-reduced-transparency`) marks the page with `data-ray-reduce-transparency` and `--ray-reduce-transparency: 1`, also when it changes while the app runs: dialog backdrops lose their blur, `ray-carousel`'s buttons and `ray-bottom-nav glass` turn solid | `ui.reduce_transparency`, the `"reduce_transparency"` event |
 | Theme | when the user picks light, dark or a primary color, the window background and title bar follow, so a resize or reopen never flashes the other theme | `ui.set_background`, `ui.set_titlebar_color` |
 | Forms | optional `edited` tracking: a dirty form marks the window as edited (the macOS dot) | `ui.set_edited` |

@@ -6,6 +6,7 @@ import { css, define } from "../../core/core.js";
 import { inlineKey } from "../../core/direction.js";
 import { applyColor, sizeStyles, radiusStyles } from "../../core/styles.js";
 import { FormControl } from "../../core/form.js";
+import { haptic } from "../../core/host.js";
 
 const styles = css`
   /* max-width and min-width 0: a block, grid or flex parent narrower than the labels shrinks it. */
@@ -253,6 +254,7 @@ export class RaySegmentedControl extends FormControl {
     this.value = value;
     this._buttons.find((b) => b.dataset.value === value)?.focus();
     if (user && changed) {
+      haptic("selection");
       this.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
       this.dispatchEvent(new Event("change", { bubbles: true }));
     }

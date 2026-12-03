@@ -3,6 +3,7 @@
 
 import { css, define } from "../../core/core.js";
 import { RayCheckbox, checkTemplate } from "../checkbox/checkbox.js";
+import { haptic } from "../../core/host.js";
 
 const styles = css`
   :host {
@@ -40,6 +41,12 @@ const styles = css`
 export class RaySwitch extends RayCheckbox {
   static styles = [...RayCheckbox.styles, styles];
   static template = checkTemplate(`<span class="indicator" part="track" aria-hidden="true"><span class="thumb" part="thumb"></span></span>`, `role="switch"`);
+
+  wire() {
+    super.wire();
+    // A light tap as it flips (with haptics on: core/host.js).
+    this.control.addEventListener("change", () => haptic("light"));
+  }
 }
 
 define("ray-switch", RaySwitch);

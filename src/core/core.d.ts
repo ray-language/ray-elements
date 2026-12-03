@@ -330,7 +330,7 @@ export interface FileFilter {
 /** What the program around the page can do natively; components use it when it is there. */
 export interface Host {
   name: string;
-  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | (string & {})): boolean;
+  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | (string & {})): boolean;
   pickFiles?(options?: { title?: string; multiple?: boolean; directory?: string; filters?: FileFilter[] }): Promise<HostFile[]>;
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
@@ -338,6 +338,7 @@ export interface Host {
   popupMenu?(items: { title?: string; enabled?: boolean; checked?: boolean; separator?: boolean }[], at?: { x: number; y: number }): Promise<number | null>;
   setEdited?(edited: boolean): Promise<true>;
   setWindowColors?(colors: { background?: string; titlebar?: string }): Promise<true>;
+  haptic?(kind: HapticKind): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */
   titlebar?: { height: number; inset: number } | null;
   confirm?(options?: { title?: string; message?: string; confirmLabel?: string; cancelLabel?: string; style?: "" | "info" | "warning" | "error" }): Promise<boolean>;
@@ -360,6 +361,14 @@ export declare function hostCan(op: string): boolean;
 export declare function onHostChange(cb: (host: Host | null) => void): () => void;
 /** The title bar the page runs under ({ height, inset } px), or null. */
 export declare function titlebar(): { height: number; inset: number } | null;
+/** A system haptic: an impact, a picker's tick, or a notification pattern. */
+export type HapticKind = "light" | "medium" | "heavy" | "soft" | "rigid" | "selection" | "success" | "warning" | "error";
+/** Turns the components' haptics on or off (off by default). */
+export declare function setHaptics(on: boolean): void;
+/** Whether the components' haptics are on. */
+export declare function hapticsEnabled(): boolean;
+/** Plays a system haptic through the host, only with haptics on and a host that offers it; at most one of a kind every 50 ms. True when it was asked for. */
+export declare function haptic(kind?: HapticKind): boolean;
 /** Makes el drag the window under a host's title bar (data-ray-drag); returns the undo function. */
 export declare function dragRegion(el: Element): () => void;
 export interface EditTracker {
@@ -389,4 +398,4 @@ export interface RaylangHost extends Host {
  * In a std/ui window whose program calls elements/bridge's handle(), installs the
  * raylang host; null in a browser or when the program does not answer in `timeout` ms.
  */
-export declare function enableRaylang(options?: { timeout?: number; ray?: unknown; windowColors?: boolean }): Promise<RaylangHost | null>;
+export declare function enableRaylang(options?: { timeout?: number; ray?: unknown; windowColors?: boolean; haptics?: boolean }): Promise<RaylangHost | null>;
