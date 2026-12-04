@@ -12,6 +12,7 @@ extends = "FieldControl"
 
 [ray-select.properties.value]
 type = "string"
+default = ""
 description = "Selected value."
 
 [ray-select.properties.data]

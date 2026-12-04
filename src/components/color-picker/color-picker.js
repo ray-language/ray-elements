@@ -272,7 +272,7 @@ const pickerStyles = css`
 
 export class RayColorPicker extends FormControl {
   static properties = {
-    value: { type: String },
+    value: { type: String, default: "" },
     format: { type: String, reflect: true, default: "hex" },
     swatches: { type: String },
     swatchesPerRow: { type: Number, default: 7 },
@@ -545,7 +545,7 @@ const inputStyles = css`
 export class RayColorInput extends FieldControl {
   static properties = {
     ...FieldControl.fieldProperties,
-    value: { type: String },
+    value: { type: String, default: "" },
     format: { type: String, reflect: true, default: "hex" },
     swatches: { type: String },
     swatchesPerRow: { type: Number, default: 7 },

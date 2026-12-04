@@ -395,3 +395,32 @@ T.test("chartTheme: resolved colors per theme, withAlpha, change events", async 
   core.setTheme("system", { persist: false });
   box.remove();
 });
+
+// --- form values --------------------------------------------------------------
+
+T.test("text form controls: value is \"\" before any input, created by code or in markup", async (T) => {
+  const tags = ["ray-input", "ray-search", "ray-password-input", "ray-path-input", "ray-mode-input", "ray-textarea", "ray-select", "ray-date-picker", "ray-color-input", "ray-color-picker", "ray-radio-group", "ray-segmented-control"];
+  await Promise.all(tags.map((t) => customElements.whenDefined(t)));
+  for (const t of tags) {
+    T.eq(document.createElement(t).value, "", `${t}: loose`);
+    const el = document.createElement(t);
+    document.body.append(el);
+    await el.updateComplete;
+    T.eq(el.value, "", `${t}: in the document`);
+    el.remove();
+  }
+  // The unset value still means "unset": the markup's choice is taken.
+  const box = await mount(`<form>
+    <ray-radio-group name="r"><ray-radio value="a"></ray-radio><ray-radio value="b" checked></ray-radio></ray-radio-group>
+    <ray-segmented-control name="s"><option value="x">X</option><option value="y">Y</option></ray-segmented-control>
+    <ray-select name="l"><option value="p">P</option><option value="q" selected>Q</option></ray-select>
+    <ray-textarea name="t">Text</ray-textarea>
+  </form>`);
+  await T.settle();
+  const f = new FormData(box.querySelector("form"));
+  T.eq([f.get("r"), f.get("s"), f.get("l"), f.get("t")].join(), "b,x,q,Text", "checked radio, first segment, selected option, text content");
+  const empty = await mount(`<form><ray-radio-group name="r"><ray-radio value="a"></ray-radio></ray-radio-group></form>`);
+  T.eq(new FormData(empty.querySelector("form")).has("r"), false, "a radio group with none checked submits nothing");
+  box.remove();
+  empty.remove();
+});
