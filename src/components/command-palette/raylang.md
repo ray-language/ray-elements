@@ -3,7 +3,8 @@ With `native-menus` and [the native bridge](RAYLANG.md#using-the-bridge), the pa
 ```ray
 let n = bridge.system();
 bridge.menu(n, "File", [ui.item("new", "New window", "cmd+n"), ui.item("open", "Open…", "cmd+o")])?;
-for raw in ui.events() {
+while (true) {
+    let raw = ui.next_event()?;
     let e = match (bridge.route(n, raw)) {
         Option.Some(e) => e,
         Option.None => continue,

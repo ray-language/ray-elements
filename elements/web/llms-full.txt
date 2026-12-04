@@ -1512,8 +1512,9 @@ Browse… shows only in a `std/ui` window with [the native bridge](https://eleme
 ```
 
 ```ray
-// The program's side: ui.events() through bridge.handle, then the form arrives as usual.
-for e in ui.events() {
+// The program's side: every event through bridge.handle, then the form arrives as usual.
+while (true) {
+    let e = ui.next_event()?;
     if (bridge.handle(e)) {
         continue;
     }
@@ -2567,7 +2568,8 @@ With `native-menus` and [the native bridge](https://elements.raylang.dev/raylang
 ```ray
 let n = bridge.system();
 bridge.menu(n, "File", [ui.item("new", "New window", "cmd+n"), ui.item("open", "Open…", "cmd+o")])?;
-for raw in ui.events() {
+while (true) {
+    let raw = ui.next_event()?;
     let e = match (bridge.route(n, raw)) {
         Option.Some(e) => e,
         Option.None => continue,
@@ -3235,7 +3237,7 @@ Import: `import "@raylang/elements/icon";` · Category: Data display
 
 #### `<ray-icon>` (RayIcon, extends RayElement)
 
-setIcons({ name: '<svg…>' }) replaces or adds icons (SVG markup or an SVGElement, drawn with currentColor); iconNames() lists them. An icon may have a filled version for a state (filled; "<name>:filled" in setIcons; iconNames({ filled: true }) lists them). The components draw roles ("ui.close", "ui.remove", "ui.expand"…; iconAliases()), each its glyph until the app registers the role: setIcons({ "ui.remove": … }) changes only the chips' ×. Sizes follow the font unless size; --ray-icon-size and --ray-icon-stroke tune the whole system.
+setIcons({ name: '<svg…>' }) replaces or adds icons; it and iconNames(), iconAliases() and getIcon() come from @raylang/elements/core (import { setIcons } from "@raylang/elements/core"), not from this subpath, which only defines the element. setIcons() takes SVG markup or an SVGElement, drawn with currentColor; iconNames() lists them. An icon may have a filled version for a state (filled; "<name>:filled" in setIcons; iconNames({ filled: true }) lists them). The components draw roles ("ui.close", "ui.remove", "ui.expand"…; iconAliases()), each its glyph until the app registers the role: setIcons({ "ui.remove": … }) changes only the chips' ×. Sizes follow the font unless size; --ray-icon-size and --ray-icon-stroke tune the whole system.
 
 Properties:
 
@@ -3651,7 +3653,7 @@ Parts (`::part()`):
 
 #### `<ray-toaster>` (RayToaster, extends RayElement)
 
-Created by notify() when missing; add one yourself to choose its position. A stack (newest in front, older ones peeking behind) that spreads into a list on hover or keyboard focus; on touch screens a tap expands it, a tap outside collapses it, and a sideways swipe dismisses a toast. Auto-close pauses while expanded. Full width on phones.
+Created by notify() when missing; add one yourself to choose its position. A stack (newest in front, older ones peeking behind) that spreads into a list on hover or keyboard focus; on touch screens a tap expands it, a tap outside collapses it, and a sideways swipe dismisses a toast. Auto-close pauses while expanded. Full width on phones. It keeps clear of the safe-area insets and, at the top, of a full_content window's title bar (--ray-titlebar-height); --ray-toaster-offset (a CSS length, on the toaster or an ancestor) moves it further from its edge, past an app's own top or bottom bar.
 
 Properties:
 
@@ -4340,7 +4342,7 @@ semantic:
 - `--ray-muted`: #f8f9fa / #2e2e2e
 - `--ray-subtle`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
 - `--ray-sidebar`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
-- `--ray-muted-foreground`: color-mix(in srgb, #495057 50%, #868e96) / color-mix(in srgb, #b8b8b8 75%, #828282)
+- `--ray-muted-foreground`: color-mix(in srgb, #495057 60%, #868e96) / color-mix(in srgb, #b8b8b8 75%, #828282)
 - `--ray-accent`: #f1f3f5 / color-mix(in srgb, #ffffff 6%, transparent)
 - `--ray-accent-foreground`: #212529 / #f1f3f5
 - `--ray-destructive`: #c92a2a
@@ -4367,7 +4369,7 @@ chart:
 - `--ray-chart-7`: #0b7285 / #22b8cf
 - `--ray-chart-8`: #868e96
 - `--ray-chart-grid`: #e9ecef / #2e2e2e
-- `--ray-chart-axis`: color-mix(in srgb, #495057 50%, #868e96)
+- `--ray-chart-axis`: color-mix(in srgb, #495057 60%, #868e96)
 - `--ray-chart-text`: #212529
 - `--ray-chart-tooltip`: #ffffff
 - `--ray-chart-tooltip-text`: #212529
@@ -4382,8 +4384,8 @@ code:
 - `--ray-code-string`: #1864ab
 - `--ray-code-keyword`: #a61e4d
 - `--ray-code-number`: color-mix(in srgb, #d9480f 78%, #000000)
-- `--ray-code-comment`: color-mix(in srgb, #495057 50%, #868e96)
-- `--ray-code-punctuation`: color-mix(in srgb, #495057 50%, #868e96)
+- `--ray-code-comment`: color-mix(in srgb, #495057 60%, #868e96)
+- `--ray-code-punctuation`: color-mix(in srgb, #495057 60%, #868e96)
 - `--ray-code-function`: #364fc7
 - `--ray-code-type`: color-mix(in srgb, #087f5b 90%, #000000)
 - `--ray-code-added`: color-mix(in srgb, #2b8a3e 80%, #000000)

@@ -9,11 +9,40 @@ change the API.
 
 ### Added
 
-- `ray-command-palette` results that depend on what is typed (a
-  calculation, a search in the program): a `ray-query` event
-  (`detail.query`) on every keystroke, and `always: true` on an action
-  lists it whatever the query, before the matches. Assigning `actions`
-  again (now or when an answer arrives) keeps the active action active.
+### Changed
+
+- The color conversion code (`definePrimary`'s color math) is no longer in
+  every bundle: `core.js` only needed it to restore a stored custom primary on
+  load, and `definePrimary()` now stores the worked-out shades, so restoring
+  them needs no color math. A component alone is about 1.7 KB gzip smaller
+  (`ray-qr`: 12.9 → 11.2 KB; `ray-button` + `ray-icon`: 11.7 → 9.9 KB).
+  A custom primary stored by an older version is not restored once (the page
+  shows the default primary until `definePrimary()` runs again).
+
+### Fixed
+
+- The raylang examples (README of the `elements` package, RAYLANG.md,
+  `bridge.ray`, the command palette and path input pages) looped with
+  `for e in ui.events()`, which does not compile (`ui.events()` is a
+  channel); they now loop on `ui.next_event()`.
+- The `ray-icon` page says that `setIcons()`, `iconNames()`,
+  `iconAliases()` and `getIcon()` come from `@raylang/elements/core`, not
+  from the `icon` subpath.
+- The text form controls give `value === ""` until something is typed or
+  chosen, created by code or in markup, as their `string` type says (they
+  gave `undefined`): `ray-input`, `ray-search`, `ray-password-input`,
+  `ray-path-input`, `ray-mode-input`, `ray-textarea`, `ray-select`,
+  `ray-date-picker`, `ray-color-input`, `ray-color-picker`,
+  `ray-radio-group` and `ray-segmented-control`. A radio group with none
+  checked still submits nothing. (`ray-avatar-picker` keeps `null` and
+  `ray-combobox` its `string | string[]`.)
+- Secondary text on a filled field reaches WCAG AA in the light scheme: an
+  unselected `ray-segmented-control` label on its track over `--ray-muted`
+  gave 4.4:1 (and 4.3:1 on a darker app background). `--ray-muted-foreground`
+  is a step darker in light (`#686f76` → `#616970`); dark is unchanged.
+  The token checks measure it on a field over each surface
+  (`"muted-foreground on field over muted"`: a translucent background can
+  now be measured over a given surface).
 
 ## [0.39.0] - 2026-12-04
 

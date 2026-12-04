@@ -375,7 +375,8 @@ if (location.protocol === "file:") window.__rayServeHint();
 
 <pre class="code"><code><span class="tk-keyword">let</span> n = bridge.system();
 bridge.menu(n, <span class="tk-string">&quot;File&quot;</span>, [ui.item(<span class="tk-string">&quot;new&quot;</span>, <span class="tk-string">&quot;New window&quot;</span>, <span class="tk-string">&quot;cmd+n&quot;</span>), ui.item(<span class="tk-string">&quot;open&quot;</span>, <span class="tk-string">&quot;Open…&quot;</span>, <span class="tk-string">&quot;cmd+o&quot;</span>)])?;
-<span class="tk-keyword">for</span> raw <span class="tk-keyword">in</span> ui.events() {
+<span class="tk-keyword">while</span> (<span class="tk-keyword">true</span>) {
+    <span class="tk-keyword">let</span> raw = ui.next_event()?;
     <span class="tk-keyword">let</span> e = <span class="tk-keyword">match</span> (bridge.route(n, raw)) {
         Option.Some(e) =&gt; e,
         Option.None =&gt; <span class="tk-keyword">continue</span>,

@@ -45,7 +45,8 @@ once that version is tagged):
 import std/ui;
 import elements/bridge;
 
-for e in ui.events() {
+while (true) {
+    let e = ui.next_event()?;
     if (bridge.handle(e)) {
         continue;   // a ray-elements request, already answered
     }
@@ -90,7 +91,8 @@ and use `route()`, which turns an item run from the palette into the same
 ```ray
 let n = bridge.system();
 bridge.menu(n, "File", [ui.item("new", "New", "cmd+n"), ui.item("open", "Open…", "cmd+o")])?;
-for raw in ui.events() {
+while (true) {
+    let raw = ui.next_event()?;
     let e = match (bridge.route(n, raw)) {
         Option.Some(e) => e,      // for the app
         Option.None => continue,  // answered by the bridge
@@ -118,7 +120,8 @@ The window: open it with `o.kind = "full_content"` and `enableRaylang()` sets
 `--ray-titlebar-height` and `--ray-titlebar-inset` (the room for the macOS
 window buttons) on `<html>`; a `ray-app-shell` then makes its header the title
 bar (taller, indented, dragging the window) or, with `layout="alt"` or no
-header, starts its navbar and main below it. `dragRegion(el)` does the same
+header, starts its navbar and main below it; a `ray-toaster` at the top
+starts below it too. `dragRegion(el)` does the same
 for any element of your own. `enableRaylang()` also keeps the window's
 background and title bar in the theme's background color (`windowColors:
 false` to opt out), and `trackEdits(form)` marks the window as edited while
@@ -156,7 +159,8 @@ A small protocol between the page and the program, with two halves:
 import std/ui;
 import elements/bridge;
 
-for e in ui.events() {
+while (true) {
+    let e = ui.next_event()?;
     if (bridge.handle(e)) {
         continue;   // a ray-elements request, already answered
     }
@@ -250,7 +254,8 @@ import elements/bridge;
 fn main() -> int {
     ui.mount_embed_at("", "assets").unwrap();   // the app's page ([native] embed)
     let h = ui.open("App", "ray://app/index.html", 960, 640).unwrap();
-    for e in ui.events() {
+    while (true) {
+        let e = ui.next_event().unwrap();
         if (bridge.handle(e)) {
             continue;
         }

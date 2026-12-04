@@ -608,9 +608,9 @@ T.test("radio group: required, checked attribute, disabled group", async (T) => 
   T.eq(g.value, "1", "setting checked sets the group's value");
   T.eq([one.checked, two.checked].join(), "true,false", "at once");
   one.checked = false;
-  T.eq(g.value, undefined, "unchecking the chosen radio clears the group");
+  T.eq(g.value, "", "unchecking the chosen radio clears the group");
   two.checked = false;
-  T.eq(g.value, undefined, "unchecking another radio changes nothing");
+  T.eq(g.value, "", "unchecking another radio changes nothing");
   T.eq(changes, 0, "no events, as on a native radio");
   two.checked = true;
   await T.settle();
