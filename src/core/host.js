@@ -35,6 +35,9 @@
 //                               not read it; selected: an index)
 //   onTab(cb)                  (cb(index) on a tap on a tab of that bar;
 //     -> unsubscribe            returns the function that stops it)
+//   setAccent(color)           (the app's accent on the system's pieces of a
+//     -> Promise<true>          phone app: the selected tab, the bar buttons,
+//                               the alerts; "#rrggbb", "" = the app's default)
 //   titlebar                   ({ height, inset } in px when the page runs under a
 //                               transparent title bar, else null: reserve `height`
 //                               at the top, `inset` at the start for the window

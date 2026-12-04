@@ -19,20 +19,23 @@
 // native: in a raylang app on a phone (core/raylang.js), the system's tab
 // bar takes its place (UITabBar on iOS, Material's on Android): its
 // destinations, labels, badges and icons, an item's native-icon
-// ("sf:house.fill") first and its own icon drawn as an image otherwise. A
-// tap there clicks the item, so value, change, links and actions work the
-// same; where the system has no bar, this one shows.
+// ("sf:house.fill") first and its own icon drawn as an image otherwise,
+// the selected tab in the color of the current item here (`color`, or the
+// theme's primary), again when the theme changes. A tap there clicks the
+// item, so value, change, links and actions work the same; where the system
+// has no bar, this one shows.
 // hide-on-scroll slides it away while the content scrolls down (the
 // scroller of its ray-app-shell, `scroll-target` or the window); `fixed`
 // pins it to the bottom of the window. Clear of the home indicator
 // (safe-area inset).
 
-import { RayElement, css, define, defineStrings } from "../../core/core.js";
+import { RayElement, css, define, defineStrings, onThemeChange } from "../../core/core.js";
 import { applyColor, reducedTransparency } from "../../core/styles.js";
 import { scrollerOf, watchScroll } from "../../core/scroll.js";
 import { duration, easing, motionAllowed } from "../../core/motion.js";
 import { getHost, hostCan, onHostChange } from "../../core/host.js";
 import { getIcon, onIconsChange } from "../../core/icons.js";
+import { parseColor, toHex } from "../../core/color.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
 const STRINGS = {
@@ -370,6 +373,8 @@ export class RayBottomNav extends RayElement {
   #nativeOn = false;
   #stopTab = null;
   #stopHost = null;
+  #stopTheme = null;
+  #accentSent = "";
 
   constructor() {
     super();
@@ -409,6 +414,7 @@ export class RayBottomNav extends RayElement {
     super.connectedCallback();
     queueMicrotask(() => this._watch());
     this.#stopHost ??= onHostChange(() => this._nativeSync());
+    this.#stopTheme ??= onThemeChange(() => this._nativeSync());
   }
 
   disconnectedCallback() {
@@ -417,6 +423,8 @@ export class RayBottomNav extends RayElement {
     this.#stop = null;
     this.#stopHost?.();
     this.#stopHost = null;
+    this.#stopTheme?.();
+    this.#stopTheme = null;
     this._nativeSync();
   }
 
@@ -464,6 +472,7 @@ export class RayBottomNav extends RayElement {
     const host = getHost();
     if (!(this.native && this.isConnected && !this.hidden && hostCan("tab_bar"))) {
       if (this.#nativeOn) host?.tabBar?.([]).catch(() => {});
+      this.#tint(host, "");
       this.#nativeOff();
       return;
     }
@@ -477,7 +486,12 @@ export class RayBottomNav extends RayElement {
     })));
     const selected = items.findIndex((i) => i.active);
     const sent = JSON.stringify([tabs, selected]);
-    if (run !== this.#nativeRun || sent === this.#nativeSent) return;
+    if (run !== this.#nativeRun) return;
+    if (sent === this.#nativeSent) {
+      // The same tabs (a theme change): only the color may be new.
+      if (this.#nativeOn) this.#tint(host, this.#accent());
+      return;
+    }
     this.#nativeSent = sent;
     try {
       await host.tabBar(tabs, selected);
@@ -490,6 +504,29 @@ export class RayBottomNav extends RayElement {
     this.#nativeOn = true;
     this.setAttribute("data-native", "");
     this.#stopTab ??= host.onTab((index) => this.#tapped(index));
+    this.#tint(host, this.#accent());
+  }
+
+  // The system's accent (the selected tab), when it changed; "" gives the
+  // app's default back.
+  #tint(host, color) {
+    if (color === this.#accentSent || !hostCan("accent")) return;
+    this.#accentSent = color;
+    host.setAccent(color).catch(() => {});
+  }
+
+  // "#rrggbb" of the current item's color here ("" when it cannot be read).
+  #accent() {
+    const probe = document.createElement("span");
+    applyColor(probe, this.color);
+    probe.style.color = "var(--_light-color)";
+    this.shadowRoot.append(probe);
+    try {
+      const rgb = parseColor(getComputedStyle(probe).color);
+      return rgb ? toHex(rgb) : "";
+    } finally {
+      probe.remove();
+    }
   }
 
   // The page's bar again; `sent` (what failed) is not tried until it changes.

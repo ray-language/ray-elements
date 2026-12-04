@@ -7,6 +7,18 @@ change the API.
 
 ## [Unreleased]
 
+### Changed
+
+- `ray-bottom-nav native`: the system's tab bar marks the selected tab in the
+  color the current item has on the page (the bar's `color`, or the theme's
+  primary) instead of the system's blue, and again when the theme changes. It
+  is the app's accent while the bar shows (on iOS, also the alerts and the
+  bar buttons); the app's default comes back when it goes. It needs a shell
+  of raylang 1.27.122 or later. The bridge gains the `accent` operation
+  (`ui.set_accent`) and the host `setAccent(color)`.
+- `elements/bridge`: `Native` has a new field, `accent` (`system()` fills
+  it; a fake of your own needs it).
+
 ## [0.37.0] - 2026-12-03
 
 ### Added
