@@ -3,7 +3,8 @@
 // tagged "ray-elements"; handle() answers those requests and leaves any other event
 // to the app, so the bridge sits in front of the app's own protocol:
 //
-//   for e in ui.events() {
+//   while (true) {
+//       let e = ui.next_event()?;
 //       if (bridge.handle(e)) {
 //           continue;
 //       }
@@ -19,7 +20,8 @@
 //
 //   let n = bridge.system();
 //   bridge.menu(n, "File", [ui.item("new", "New", "cmd+n"), ui.item("open", "Open…", "cmd+o")])?;
-//   for raw in ui.events() {
+//   while (true) {
+//       let raw = ui.next_event()?;
 //       let e = match (bridge.route(n, raw)) {
 //           Option.Some(e) => e,      // the app's (a palette run arrives as kind "menu")
 //           Option.None => continue,  // answered by the bridge

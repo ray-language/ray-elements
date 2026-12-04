@@ -35,7 +35,7 @@ export class RayRadioGroup extends FormControl {
   static delegatesFocus = false;
   static properties = {
     name: { type: String, reflect: true },
-    value: { type: String },
+    value: { type: String, default: "" },
     label: { type: String },
     description: { type: String },
     error: { type: String },
@@ -81,7 +81,7 @@ export class RayRadioGroup extends FormControl {
   update() {
     const radios = this.radios;
     // A radio marked `checked` in the markup sets the initial value.
-    if (this.value === undefined) {
+    if (!this.hasValue("value")) {
       const marked = radios.find((r) => r.hasAttribute("checked"));
       if (marked) {
         this.commitProperty("value", marked.value);
@@ -114,7 +114,7 @@ export class RayRadioGroup extends FormControl {
     // Inherited by the radios (custom properties cross into the light DOM children).
     applyColor(this, this.color);
 
-    this.internals.setFormValue(this.value ?? null);
+    this.internals.setFormValue(this.hasValue("value") ? this.value : null);
     if (this.required && !this.value) {
       this.internals.setValidity({ valueMissing: true }, "Please select one of these options.", radios[0]);
     } else {

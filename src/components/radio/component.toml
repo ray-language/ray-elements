@@ -13,6 +13,7 @@ extends = "FormControl"
 
 [ray-radio-group.properties.value]
 type = "string"
+default = ""
 description = "Value of the checked radio. Initial: the value attribute, or a radio with the checked attribute."
 
 [ray-radio-group.properties.name]

@@ -13,6 +13,7 @@ extends = "FieldControl"
 
 [ray-textarea.properties.value]
 type = "string"
+default = ""
 description = "Current value."
 
 [ray-textarea.properties.rows]

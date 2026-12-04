@@ -29,7 +29,7 @@ const PASSTHROUGH = ["placeholder", "autocomplete", "minlength", "maxlength", "s
 export class RayTextarea extends FieldControl {
   static properties = {
     ...FieldControl.fieldProperties,
-    value: { type: String },
+    value: { type: String, default: "" },
     rows: { type: Number, default: 3 },
     autosize: { type: Boolean, reflect: true },
     maxRows: { type: Number },
@@ -61,7 +61,7 @@ export class RayTextarea extends FieldControl {
     }
     // Initial value: the attribute, else the element's text (like <textarea>).
     this._default = this.getAttribute("value") ?? this.textContent ?? "";
-    if (this.value === undefined) this.commitProperty("value", this._default);
+    if (!this.hasValue("value")) this.commitProperty("value", this._default);
     this.control.addEventListener("input", () => {
       this.commitProperty("value", this.control.value);
       this._commit();

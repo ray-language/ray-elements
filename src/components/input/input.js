@@ -31,7 +31,7 @@ export class RayInput extends FieldControl {
   static properties = {
     ...FieldControl.fieldProperties,
     type: { type: String, reflect: true, default: "text" },
-    value: { type: String },
+    value: { type: String, default: "" },
     placeholder: { type: String },
     readonly: { type: Boolean, reflect: true },
     autofocus: { type: Boolean },

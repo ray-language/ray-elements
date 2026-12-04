@@ -31,6 +31,7 @@ summary = "Keyboard: arrows move the area's thumb (saturation, brightness) or a 
 
 [ray-color-picker.properties.value]
 type = "string"
+default = ""
 description = "The color, written in format. Any color is accepted and rewritten in format. The value attribute is the initial value (restored on form reset)."
 
 [ray-color-picker.properties.format]
@@ -122,6 +123,7 @@ summary = "Type any CSS color (it becomes the value as soon as it is valid; inva
 
 [ray-color-input.properties.value]
 type = "string"
+default = ""
 description = "The color, written in format. The value attribute is the initial value (restored on form reset)."
 
 [ray-color-input.properties.format]
