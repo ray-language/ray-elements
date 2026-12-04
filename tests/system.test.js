@@ -342,6 +342,20 @@ T.test("chartTheme: resolved colors per theme, withAlpha, change events", async 
   T.eq(dark.scheme, "dark", "a dark subtree");
   T.ok(dark.series[0] !== light.series[0], "dark series differ");
   T.eq(charts.withAlpha("#1c7ed6", 0.2), "rgba(28, 126, 214, 0.2)");
+  T.eq(charts.withAlpha("oklch(62.8% 0.2577 29.23)", 0.5), "rgba(255, 0, 0, 0.5)", "oklch");
+  T.eq(charts.withAlpha("rgb(28 126 214 / 40%)", 0.2), "rgba(28, 126, 214, 0.2)", "the alpha is replaced");
+  T.ok(/^rgba\(\d+, \d+, \d+, 0.3\)$/.test(charts.withAlpha("color(display-p3 0.2 0.5 0.9)", 0.3)), "display-p3");
+  let threw = null;
+  try { charts.withAlpha("not a color", 0.2); } catch (e) { threw = e; }
+  T.ok(threw instanceof TypeError, "not a color: a TypeError, not a wrong color");
+  // A token overridden with a modern color reaches the library as hex.
+  box.firstElementChild.style.setProperty("--ray-chart-1", "oklch(62.8% 0.2577 29.23)");
+  box.firstElementChild.style.setProperty("--ray-chart-2", "color-mix(in oklch, #ff0000 50%, transparent)");
+  const custom = charts.chartTheme(box.firstElementChild);
+  T.eq(custom.series[0], "#ff0000", "an oklch() token as #rrggbb");
+  T.ok(/^rgba\(\d+, \d+, \d+, 0.5\)$/.test(custom.series[1]), `a translucent one as rgba(): ${custom.series[1]}`);
+  box.firstElementChild.style.removeProperty("--ray-chart-1");
+  box.firstElementChild.style.removeProperty("--ray-chart-2");
   let got = null;
   const stop = charts.onChartThemeChange((t) => { got = t; });
   core.setTheme("dark", { persist: false });

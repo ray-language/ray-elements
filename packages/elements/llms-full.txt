@@ -4832,7 +4832,7 @@ export interface ChartTheme {
 export declare function chartTheme(el?: Element): ChartTheme;
 /** Calls cb with the new chart theme whenever the theme changes; returns a stop function. */
 export declare function onChartThemeChange(cb: (theme: ChartTheme) => void, el?: Element): () => void;
-/** A color with an alpha, as rgba(): withAlpha("#1c7ed6", 0.2). */
+/** Any CSS color (oklch(), display-p3… clipped to sRGB) with an alpha, as rgba(): withAlpha("#1c7ed6", 0.2). Throws a TypeError for a string that is not a color. */
 export declare function withAlpha(color: string, alpha: number): string;
 
 // --- scrolling ---------------------------------------------------------------

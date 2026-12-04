@@ -7,58 +7,38 @@
 // current theme of an element, and onChartThemeChange() tells when to redraw.
 
 import { onThemeChange, resolvedTheme } from "./core.js";
+import { parseColor, toHex } from "./color.js";
 
 /** Number of series colors (--ray-chart-1 … --ray-chart-8). */
 export const CHART_SERIES = 8;
 
-let ctx = null;
-
 /**
- * A computed CSS color as "#rrggbb" (opaque) or "rgba(r, g, b, a)" — what every
- * canvas accepts. Computed values come as rgb()/rgba() or, for color-mix() and
- * friends, as color(srgb r g b / a), which WebKit's canvas does not take:
- * parsed here rather than trusted to the canvas.
+ * A CSS color as "#rrggbb" (opaque) or "rgba(r, g, b, a)": what every canvas
+ * library reads. Computed colors may be oklch(), lab(), color(srgb …) or
+ * color(display-p3 …), which Chart.js and others do not parse, nor every
+ * canvas: the browser converts them (clipped to sRGB).
  */
 function normalize(color) {
-  const c = String(color).trim();
-  let rgba = null;
-  const srgb = c.match(/^color\(srgb\s+([^)]+)\)$/i);
-  const fn = c.match(/^rgba?\(([^)]+)\)$/i);
-  if (srgb) {
-    const [chan, alpha] = srgb[1].split("/");
-    const [r, g, b] = chan.trim().split(/\s+/).map((x) => Number(x) * 255);
-    rgba = [r, g, b, alpha === undefined ? 1 : Number(alpha)];
-  } else if (fn) {
-    const parts = fn[1].replace("/", " ").split(/[\s,]+/).filter(Boolean).map(Number);
-    rgba = [parts[0], parts[1], parts[2], parts.length > 3 ? parts[3] : 1];
-  }
-  if (!rgba || rgba.some((x) => Number.isNaN(x))) {
-    // Anything else (a named color, hex): let the canvas serialize it.
-    ctx ??= document.createElement("canvas").getContext("2d");
-    ctx.fillStyle = "#000000";
-    ctx.fillStyle = c;
-    return ctx.fillStyle;
-  }
-  const [r, g, b, a] = rgba.map((x, i) => (i < 3 ? Math.round(Math.min(255, Math.max(0, x))) : x));
-  if (a >= 1) return `#${[r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
-  return `rgba(${r}, ${g}, ${b}, ${a})`;
+  const c = rgbOf(color);
+  return c.a >= 1 ? toHex(c) : rgba(c, Math.round(c.a * 100) / 100);
 }
+
+function rgbOf(color) {
+  const c = parseColor(String(color ?? ""));
+  if (!c) throw new TypeError(`ray-elements charts: "${color}" is not a CSS color`);
+  return c;
+}
+
+const rgba = ({ r, g, b }, a) => `rgba(${[r, g, b].map((x) => Math.round(x * 255)).join(", ")}, ${a})`;
 
 /**
  * A color with an alpha, for area fills and highlights: withAlpha("#1c7ed6", 0.2).
+ * Any CSS color (oklch(), color(display-p3 …)…, clipped to sRGB); a string
+ * that is not a color throws a TypeError.
  * @returns {string} rgba(...)
  */
 export function withAlpha(color, alpha) {
-  const c = normalize(color);
-  const hex = c.startsWith("#") ? c : null;
-  let r, g, b;
-  if (hex) {
-    const n = parseInt(hex.slice(1), 16);
-    [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  } else {
-    [r, g, b] = c.match(/[\d.]+/g).map(Number);
-  }
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  return rgba(rgbOf(color), alpha);
 }
 
 /**
