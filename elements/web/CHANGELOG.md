@@ -7,6 +7,16 @@ change the API.
 
 ## [Unreleased]
 
+### Changed
+
+- The color conversion code (`definePrimary`'s color math) is no longer in
+  every bundle: `core.js` only needed it to restore a stored custom primary on
+  load, and `definePrimary()` now stores the worked-out shades, so restoring
+  them needs no color math. A component alone is about 1.7 KB gzip smaller
+  (`ray-qr`: 12.9 → 11.2 KB; `ray-button` + `ray-icon`: 11.7 → 9.9 KB).
+  A custom primary stored by an older version is not restored once (the page
+  shows the default primary until `definePrimary()` runs again).
+
 ## [0.39.0] - 2026-12-04
 
 ### Fixed
