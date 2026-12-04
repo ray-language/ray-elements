@@ -539,6 +539,14 @@ T.test("raylang: a window with its own title bar tints it only for a chosen them
     await T.settle();
     T.ok(!("titlebar" in last()), "and left alone afterwards");
     setPrimary(null, { persist: false });
+    // A theme whose background is a modern color still paints the window.
+    document.documentElement.style.setProperty("--ray-background", "oklch(62.8% 0.2577 29.23)");
+    setTheme("dark", { persist: false });
+    await T.settle();
+    T.eq(last().background, "#ff0000", "an oklch() background reaches the window as #rrggbb");
+    document.documentElement.style.removeProperty("--ray-background");
+    setTheme("system", { persist: false });
+    await T.settle();
   } finally {
     setHost(real);
   }

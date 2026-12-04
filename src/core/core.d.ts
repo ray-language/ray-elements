@@ -40,7 +40,8 @@ export declare function getPrimary(el?: Element): string | null;
 export declare function setPrimary(color: string | null, options?: { el?: Element; persist?: boolean }): void;
 export declare function onThemeChange(cb: (detail: ThemeDetail) => void): () => void;
 /**
- * Makes any CSS color the primary (data-primary="custom"): ten OKLCH shades,
+ * Makes any CSS color the primary (data-primary="custom"): hex, rgb(), oklch(),
+ * lab(), color(display-p3 …), color-mix()… (clipped to sRGB). Ten OKLCH shades,
  * white or black text by contrast; warns below WCAG AA.
  */
 export declare function definePrimary(

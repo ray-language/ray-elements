@@ -87,7 +87,7 @@ Vue `v-model`: `value` (updated on input).
 
 Exports (from `@raylang/elements/color-picker` and `@raylang/elements`):
 
-- `function parseColorValue(input: string | null | undefined): Rgba | null`: A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color) as channels and alpha, or null.
+- `function parseColorValue(input: string | null | undefined): Rgba | null`: A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color: oklch(), lab(), color(display-p3 …), color-mix()…, clipped to sRGB) as channels and alpha, or null.
 - `function formatColor(color: Rgba, format?: ColorFormat): string`: Channels and alpha as a string in a format (default hex).
 
 Types:
