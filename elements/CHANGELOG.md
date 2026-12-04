@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-04
+
 ### Fixed
 
 - Modern CSS colors are read everywhere the library converts a color:
