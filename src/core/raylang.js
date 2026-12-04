@@ -119,6 +119,9 @@ async function connect(ray, timeout, windowColors) {
       tabListeners.add(cb);
       return () => tabListeners.delete(cb);
     },
+    setAccent(color) {
+      return call("accent", { color: String(color) });
+    },
     haptic(kind) {
       return call("haptic", { kind: String(kind) });
     },

@@ -332,7 +332,7 @@ export interface FileFilter {
 /** What the program around the page can do natively; components use it when it is there. */
 export interface Host {
   name: string;
-  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | "share" | "tab_bar" | (string & {})): boolean;
+  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | "share" | "tab_bar" | "accent" | (string & {})): boolean;
   pickFiles?(options?: { title?: string; multiple?: boolean; directory?: string; filters?: FileFilter[] }): Promise<HostFile[]>;
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
@@ -346,6 +346,8 @@ export interface Host {
   tabBar?(items: { title?: string; icon?: string; image?: string; badge?: string; enabled?: boolean }[], selected?: number): Promise<true>;
   /** Calls `cb(index)` on a tap on a tab of that bar; returns the unsubscribe function. */
   onTab?(cb: (index: number) => void): () => void;
+  /** The app's accent on the system's pieces of a phone app ("#rrggbb"; "" = the app's default). */
+  setAccent?(color: string): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */
   titlebar?: { height: number; inset: number } | null;
   confirm?(options?: { title?: string; message?: string; confirmLabel?: string; cancelLabel?: string; style?: "" | "info" | "warning" | "error" }): Promise<boolean>;
@@ -1632,7 +1634,7 @@ export declare class RayBottomNav extends RayElement {
   glass: boolean | undefined;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed: boolean | undefined;
-  /** In a raylang app on a phone (core/raylang.js; a shell of raylang 1.27.120+, and on Android [android] material = true), the system's tab bar shows instead of this one: up to 5 items, their labels, badges (a dot as •), disabled state and icons (native-icon first, else the item's icon drawn as an image). A tap there clicks the item, so value, change, links and actions work as here. Where the system has no bar (a desktop, a browser, an older shell) this one shows. hidden removes the system's bar too. */
+  /** In a raylang app on a phone (core/raylang.js; a shell of raylang 1.27.120+, and on Android [android] material = true), the system's tab bar shows instead of this one: up to 5 items, their labels, badges (a dot as •), disabled state and icons (native-icon first, else the item's icon drawn as an image); the selected tab in the current item's color (color, or the theme's primary; raylang 1.27.122+), which is the app's accent while the bar shows. A tap there clicks the item, so value, change, links and actions work as here. Where the system has no bar (a desktop, a browser, an older shell) this one shows. hidden removes the system's bar too. */
   native: boolean | undefined;
   /** A selector of the element whose scrolling it follows (default: its shell's, else the window). */
   scrollTarget: string | undefined;

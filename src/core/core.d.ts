@@ -330,7 +330,7 @@ export interface FileFilter {
 /** What the program around the page can do natively; components use it when it is there. */
 export interface Host {
   name: string;
-  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | "share" | "tab_bar" | (string & {})): boolean;
+  can(op: "pick_files" | "pick_path" | "confirm" | "menu_items" | "run_menu" | "popup_menu" | "window_colors" | "set_edited" | "haptic" | "share" | "tab_bar" | "accent" | (string & {})): boolean;
   pickFiles?(options?: { title?: string; multiple?: boolean; directory?: string; filters?: FileFilter[] }): Promise<HostFile[]>;
   pickPath?(options?: { mode?: "open" | "folder" | "save"; title?: string; directory?: string; suggested?: string; filters?: FileFilter[] }): Promise<string | null>;
   menuItems?(): Promise<HostMenuItem[]>;
@@ -344,6 +344,8 @@ export interface Host {
   tabBar?(items: { title?: string; icon?: string; image?: string; badge?: string; enabled?: boolean }[], selected?: number): Promise<true>;
   /** Calls `cb(index)` on a tap on a tab of that bar; returns the unsubscribe function. */
   onTab?(cb: (index: number) => void): () => void;
+  /** The app's accent on the system's pieces of a phone app ("#rrggbb"; "" = the app's default). */
+  setAccent?(color: string): Promise<true>;
   /** Set when the page runs under a transparent title bar (px). */
   titlebar?: { height: number; inset: number } | null;
   confirm?(options?: { title?: string; message?: string; confirmLabel?: string; cancelLabel?: string; style?: "" | "info" | "warning" | "error" }): Promise<boolean>;

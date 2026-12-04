@@ -349,6 +349,11 @@ dialogs.</p>
 <td><code>true</code> once shown (an error on the desktops); a tap comes later as the page event <code>ray-elements:tab</code> (<code>{index}</code>)</td>
 </tr>
 <tr>
+<td><code>accent</code></td>
+<td><code>color</code> (<code>#rrggbb</code>, <code>&quot;&quot;</code> = the app's default)</td>
+<td><code>true</code> (no effect on the desktops; an error on an older phone shell)</td>
+</tr>
+<tr>
 <td><code>haptic</code></td>
 <td><code>kind</code> (<code>light</code>, <code>medium</code>, <code>heavy</code>, <code>soft</code>, <code>rigid</code>, <code>selection</code>, <code>success</code>, <code>warning</code>, <code>error</code>)</td>
 <td><code>true</code></td>
@@ -398,8 +403,8 @@ dialogs.</p>
 </tr>
 <tr>
 <td><code>ray-bottom-nav</code></td>
-<td><code>native</code> attribute: on a phone, the system's tab bar takes its place (its items, labels, badges; <code>native-icon=&quot;sf:…&quot;</code> or the item's icon drawn as an image); a tap clicks the item, so <code>change</code> and links work as before</td>
-<td><code>ui.tab_bar</code>, the <code>&quot;tab&quot;</code> event, <code>ui.mount_bytes</code></td>
+<td><code>native</code> attribute: on a phone, the system's tab bar takes its place (its items, labels, badges; <code>native-icon=&quot;sf:…&quot;</code> or the item's icon drawn as an image); a tap clicks the item, so <code>change</code> and links work as before; the selected tab takes the bar's color (the theme's primary by default)</td>
+<td><code>ui.tab_bar</code>, the <code>&quot;tab&quot;</code> event, <code>ui.mount_bytes</code>, <code>ui.set_accent</code></td>
 </tr>
 <tr>
 <td><code>ray-share-button</code> (new)</td>
@@ -492,7 +497,7 @@ elements = &quot;git+https://github.com/ray-language/elements@v0.3.0&quot;
 with Vite: <code>import &quot;@raylang/elements/button&quot;</code>,
 <code>import { enableRaylang } from &quot;@raylang/elements/core&quot;</code>. The package's
 <code>ray.toml</code> declares it (<code>[web] package = &quot;web&quot;</code>), and raylang (the package
-needs 1.27.120 or later) does the rest, under <code>ray run</code> and in a native binary:</p>
+needs 1.27.122 or later) does the rest, under <code>ray run</code> and in a native binary:</p>
 
 <ul>
 <li>it serves the package at <code>ray://app/node_modules/@raylang/elements/</code>, where
