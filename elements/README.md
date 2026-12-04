@@ -32,7 +32,8 @@ import elements/bridge;
 fn main() -> int {
     ui.mount_embed_at("", "assets").unwrap(); // the app's own page ([native] embed)
     let h = ui.open("App", "ray://app/index.html", 960, 640).unwrap();
-    for e in ui.events() {
+    while (true) {
+        let e = ui.next_event().unwrap();
         if (bridge.handle(e)) {
             continue;                         // a ray-elements request, answered
         }

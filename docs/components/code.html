@@ -323,13 +323,14 @@ if (location.protocol === "file:") window.__rayServeHint();
 <p class="page-intro">A block of source code: header with file name and language, copy button, line numbers, highlighted lines, diff lines, wrapping and a &quot;show more&quot; height. A small built-in highlighter, or any library through setHighlighter(), painted with the --ray-code-* tokens.</p>
 <p class="page-source"><a href="https://github.com/ray-language/ray-elements/tree/main/src/components/code">Source on GitHub</a></p>
 <div class="example"><div class="demo-caption">A file</div>
-<ray-code language="ray" filename="src/main.ray" line-numbers highlight="6-8"><script type="text/plain">
+<ray-code language="ray" filename="src/main.ray" line-numbers highlight="6-9"><script type="text/plain">
 import std/ui;
 
 fn main() -> int {
     let h = ui.open("Ray Remote", "ray://app/index.html", 960, 640).unwrap();
     // The page asks; the program answers.
-    for e in ui.events() {
+    while (true) {
+        let e = ui.next_event().unwrap();
         if let Option.Some((id, body)) = ui.as_request(e) {
             ui.reply(h, id, "pong: ${body}");
         }

@@ -7,6 +7,16 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- The raylang examples (README of the `elements` package, RAYLANG.md,
+  `bridge.ray`, the command palette and path input pages) looped with
+  `for e in ui.events()`, which does not compile (`ui.events()` is a
+  channel); they now loop on `ui.next_event()`.
+- The `ray-icon` page says that `setIcons()`, `iconNames()`,
+  `iconAliases()` and `getIcon()` come from `@raylang/elements/core`, not
+  from the `icon` subpath.
+
 ## [0.39.0] - 2026-12-04
 
 ### Fixed
