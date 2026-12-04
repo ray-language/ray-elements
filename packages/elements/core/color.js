@@ -34,9 +34,26 @@ function fromCanvas(v) {
     return { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
   }
   const m = v.match(/rgba?\(([^)]+)\)/);
-  if (!m) return null;
-  const [r, g, b] = m[1].split(",").map((x) => Number(x.trim()) / 255);
-  return { r, g, b };
+  if (m) {
+    const [r, g, b] = m[1].split(",").map((x) => Number(x.trim()) / 255);
+    return { r, g, b };
+  }
+  // What a color-mix() or a wide-gamut color serializes to: "color(srgb r g b)"
+  // in 0…1, read as is; another space, by painting a pixel (always sRGB).
+  const srgb = v.match(/^color\(srgb\s+([^)/]+)/i);
+  if (srgb) {
+    const [r, g, b] = srgb[1].trim().split(/\s+/).map(Number);
+    if (![r, g, b].some(Number.isNaN)) return { r, g, b };
+  }
+  return v.startsWith("color(") ? fromPixel(v) : null;
+}
+
+function fromPixel(v) {
+  const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  c.fillStyle = v;
+  c.fillRect(0, 0, 1, 1);
+  const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
+  return { r: r / 255, g: g / 255, b: b / 255 };
 }
 
 export function toHex({ r, g, b }) {

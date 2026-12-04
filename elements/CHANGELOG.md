@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-bottom-nav native` left the system's tab bar in the system's blue
+  in the light theme with a primary whose color there is a `color-mix()`
+  (teal, among others): the color parser (`definePrimary`, the window and
+  accent colors) did not read the `color(srgb r g b)` a computed
+  `color-mix()` gives.
+
 ## [0.38.0] - 2026-12-04
 
 ### Changed
