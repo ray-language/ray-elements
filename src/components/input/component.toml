@@ -25,6 +25,7 @@ extends = "FieldControl"
 
 [ray-input.properties.value]
 type = "string"
+default = ""
 description = "Current value. The value attribute is the initial value (restored on form reset)."
 
 [ray-input.properties.type]

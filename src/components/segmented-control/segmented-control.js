@@ -72,7 +72,7 @@ export class RaySegmentedControl extends FormControl {
   static delegatesFocus = false;
   static properties = {
     name: { type: String, reflect: true },
-    value: { type: String },
+    value: { type: String, default: "" },
     data: { attribute: false },
     disabled: { type: Boolean, reflect: true },
     size: { type: String, reflect: true, default: "sm" },
@@ -129,7 +129,7 @@ export class RaySegmentedControl extends FormControl {
   update(changed) {
     if (changed.has("data") || !this._buttons) this._render();
     const items = this.items;
-    if (!items.some((i) => i.value === this.value && !i.disabled)) {
+    if (!this.hasValue("value") || !items.some((i) => i.value === this.value && !i.disabled)) {
       const first = items.find((i) => !i.disabled);
       if (first) this.commitProperty("value", first.value);
     }
@@ -146,7 +146,7 @@ export class RaySegmentedControl extends FormControl {
     this._stack();
     const label = this.getAttribute("aria-label");
     if (label) this.root.setAttribute("aria-label", label);
-    this.internals.setFormValue(this.value ?? null);
+    this.internals.setFormValue(this.hasValue("value") ? this.value : null);
     this._moveIndicator();
   }
 

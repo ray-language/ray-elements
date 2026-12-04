@@ -45,7 +45,8 @@ once that version is tagged):
 import std/ui;
 import elements/bridge;
 
-for e in ui.events() {
+while (true) {
+    let e = ui.next_event()?;
     if (bridge.handle(e)) {
         continue;   // a ray-elements request, already answered
     }
@@ -90,7 +91,8 @@ and use `route()`, which turns an item run from the palette into the same
 ```ray
 let n = bridge.system();
 bridge.menu(n, "File", [ui.item("new", "New", "cmd+n"), ui.item("open", "Open…", "cmd+o")])?;
-for raw in ui.events() {
+while (true) {
+    let raw = ui.next_event()?;
     let e = match (bridge.route(n, raw)) {
         Option.Some(e) => e,      // for the app
         Option.None => continue,  // answered by the bridge
@@ -157,7 +159,8 @@ A small protocol between the page and the program, with two halves:
 import std/ui;
 import elements/bridge;
 
-for e in ui.events() {
+while (true) {
+    let e = ui.next_event()?;
     if (bridge.handle(e)) {
         continue;   // a ray-elements request, already answered
     }
@@ -251,7 +254,8 @@ import elements/bridge;
 fn main() -> int {
     ui.mount_embed_at("", "assets").unwrap();   // the app's page ([native] embed)
     let h = ui.open("App", "ray://app/index.html", 960, 640).unwrap();
-    for e in ui.events() {
+    while (true) {
+        let e = ui.next_event().unwrap();
         if (bridge.handle(e)) {
             continue;
         }

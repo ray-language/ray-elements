@@ -1,11 +1,12 @@
 <pre class="code" data-source="html"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>A file<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
-<span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-code</span> <span class="tk-attr">language</span>=<span class="tk-string">&quot;ray&quot;</span> <span class="tk-attr">filename</span>=<span class="tk-string">&quot;src/main.ray&quot;</span> <span class="tk-attr">line-numbers</span> <span class="tk-attr">highlight</span>=<span class="tk-string">&quot;6-8&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;text/plain&quot;</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-code</span> <span class="tk-attr">language</span>=<span class="tk-string">&quot;ray&quot;</span> <span class="tk-attr">filename</span>=<span class="tk-string">&quot;src/main.ray&quot;</span> <span class="tk-attr">line-numbers</span> <span class="tk-attr">highlight</span>=<span class="tk-string">&quot;6-9&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;text/plain&quot;</span><span class="tk-punctuation">&gt;</span>
 <span class="tk-keyword">import</span> std/ui;
 
 fn main() -&gt; int {
     <span class="tk-keyword">let</span> h = ui.open(<span class="tk-string">&quot;Ray Remote&quot;</span>, <span class="tk-string">&quot;ray://app/index.html&quot;</span>, <span class="tk-number">960</span>, <span class="tk-number">640</span>).unwrap();
     <span class="tk-comment">// The page asks; the program answers.</span>
-    <span class="tk-keyword">for</span> e <span class="tk-keyword">in</span> ui.events() {
+    <span class="tk-keyword">while</span> (<span class="tk-keyword">true</span>) {
+        <span class="tk-keyword">let</span> e = ui.next_event().unwrap();
         <span class="tk-keyword">if</span> <span class="tk-keyword">let</span> Option.Some((id, body)) = ui.as_request(e) {
             ui.reply(h, id, <span class="tk-string">&quot;pong: ${body}&quot;</span>);
         }
@@ -115,13 +116,14 @@ setHighlighter((code, lang) =&gt; codeToHtml(code, { lang, theme }));
   <span class="tk-keyword">return</span> (
     &lt;&gt;
       &lt;div className=<span class="tk-string">&quot;demo-caption&quot;</span>&gt;A file&lt;/div&gt;
-      &lt;RayCode language=<span class="tk-string">&quot;ray&quot;</span> filename=<span class="tk-string">&quot;src/main.ray&quot;</span> lineNumbers highlight=<span class="tk-string">&quot;6-8&quot;</span> code={<span class="tk-string">`
+      &lt;RayCode language=<span class="tk-string">&quot;ray&quot;</span> filename=<span class="tk-string">&quot;src/main.ray&quot;</span> lineNumbers highlight=<span class="tk-string">&quot;6-9&quot;</span> code={<span class="tk-string">`
       import std/ui;
 
       fn main() -&gt; int {
           let h = ui.open(&quot;Ray Remote&quot;, &quot;ray://app/index.html&quot;, 960, 640).unwrap();
           // The page asks; the program answers.
-          for e in ui.events() {
+          while (true) {
+              let e = ui.next_event().unwrap();
               if let Option.Some((id, body)) = ui.as_request(e) {
                   ui.reply(h, id, &quot;pong: \${body}&quot;);
               }
@@ -223,13 +225,14 @@ setHighlighter((code, lang) =&gt; codeToHtml(code, { lang, theme }));
 <span class="tk-comment">&lt;!-- The live example's &lt;script&gt;/&lt;style&gt; is left out: bind data with :prop and listen with @event. --&gt;</span>
 <span class="tk-punctuation">&lt;</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span>
   <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>A file<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
-  <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayCode</span> <span class="tk-attr">language</span>=<span class="tk-string">&quot;ray&quot;</span> <span class="tk-attr">filename</span>=<span class="tk-string">&quot;src/main.ray&quot;</span> <span class="tk-attr">line-numbers</span> <span class="tk-attr">highlight</span>=<span class="tk-string">&quot;6-8&quot;</span> <span class="tk-attr">:code</span>=<span class="tk-string">&quot;`
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayCode</span> <span class="tk-attr">language</span>=<span class="tk-string">&quot;ray&quot;</span> <span class="tk-attr">filename</span>=<span class="tk-string">&quot;src/main.ray&quot;</span> <span class="tk-attr">line-numbers</span> <span class="tk-attr">highlight</span>=<span class="tk-string">&quot;6-9&quot;</span> <span class="tk-attr">:code</span>=<span class="tk-string">&quot;`
   import std/ui;
 
   fn main() -&gt; int {
       let h = ui.open(&amp;quot;Ray Remote&amp;quot;, &amp;quot;ray://app/index.html&amp;quot;, 960, 640).unwrap();
       // The page asks; the program answers.
-      for e in ui.events() {
+      while (true) {
+          let e = ui.next_event().unwrap();
           if let Option.Some((id, body)) = ui.as_request(e) {
               ui.reply(h, id, &amp;quot;pong: \${body}&amp;quot;);
           }

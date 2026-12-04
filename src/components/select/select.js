@@ -116,7 +116,7 @@ const CHEVRON = `<span class="chevron" aria-hidden="true" data-ray-icon="ui.expa
 export class RaySelect extends FieldControl {
   static properties = {
     ...FieldControl.fieldProperties,
-    value: { type: String },
+    value: { type: String, default: "" },
     placeholder: { type: String },
     data: { attribute: false },
     open: { type: Boolean, reflect: true },
@@ -191,7 +191,7 @@ export class RaySelect extends FieldControl {
     const empty = this.$(".empty");
     if (empty) empty.textContent = this.t("select.empty");
     const c = this.control;
-    if (this.value !== undefined && c.value !== this.value) c.value = this.value;
+    if (this.hasValue("value") && c.value !== this.value) c.value = this.value;
     // The system's picker takes the tap on the model; otherwise the model is
     // inert, so a tap the host's delegated focus would hand to its first
     // focusable element (the model) cannot open the system's picker too.
@@ -239,7 +239,7 @@ export class RaySelect extends FieldControl {
   // Rebuilds the model <select> from `data` or the light-DOM options, then the listbox.
   _renderOptions() {
     const c = this.control;
-    const keep = this.value ?? c.value;
+    const keep = this.hasValue("value") ? this.value : c.value;
     c.replaceChildren();
     if (this.placeholder) {
       const p = new Option(this.placeholder, "");
@@ -265,7 +265,7 @@ export class RaySelect extends FieldControl {
     } else if (this.placeholder && ![...this.children].some((o) => o.selected && o.hasAttribute("selected"))) {
       c.value = "";
     }
-    if (this.value === undefined || c.value !== this.value) this.commitProperty("value", c.value);
+    if (!this.hasValue("value") || c.value !== this.value) this.commitProperty("value", c.value);
     this._commit();
     this._renderList();
     this._paintValue();

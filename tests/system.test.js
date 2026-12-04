@@ -294,6 +294,35 @@ T.test("definePrimary: an oklch() or display-p3 brand color", async (T) => {
   core.setPrimary(null, { persist: false });
 });
 
+T.test("definePrimary: persisted worked out, restored on load without color math", async (T) => {
+  const root = document.documentElement;
+  const keys = ["ray-elements:primary", "ray-elements:primary-color"];
+  const saved = keys.map((k) => localStorage.getItem(k));
+  try {
+    const r = core.definePrimary("oklch(52% 0.13 145)");
+    const stored = JSON.parse(localStorage.getItem("ray-elements:primary-color"));
+    T.eq(stored.hex, core.getCustomPrimary(), "the hex is stored");
+    T.eq([...Array(10).keys()].map((i) => stored.vars[i]).join(), r.shades.join(), "the shades are stored");
+    T.eq(stored.vars.filled, r.filled, "the filled shade is stored");
+    const shade = root.style.getPropertyValue("--ray-custom-src-5");
+    // A fresh copy of core.js runs the restore, as on a reload.
+    core.setPrimary(null, { persist: false });
+    for (let i = 0; i < 10; i++) root.style.removeProperty(`--ray-custom-src-${i}`);
+    const fresh = await import(`../../src/core/core.js?restore=${Date.now()}`);
+    T.eq(root.getAttribute("data-primary"), "custom", "restored as custom");
+    T.eq(root.style.getPropertyValue("--ray-custom-src-5"), shade, "with its shades");
+    T.eq(fresh.getCustomPrimary(), stored.hex, "getCustomPrimary after a reload");
+    // An entry stored by an older version (the color as given) is skipped.
+    core.setPrimary(null, { persist: false });
+    localStorage.setItem("ray-elements:primary-color", "#7c3aed");
+    await import(`../../src/core/core.js?legacy=${Date.now()}`);
+    T.eq(root.getAttribute("data-primary"), null, "an old entry leaves the default");
+  } finally {
+    keys.forEach((k, i) => (saved[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, saved[i])));
+    core.setPrimary(null, { persist: false });
+  }
+});
+
 T.test("definePrimary: light colors get black text; subtrees; invalid input", async (T) => {
   const y = core.definePrimary("#facc15", { persist: false });
   T.eq(core.getCustomPrimary(), "#facc15", "getCustomPrimary: the color given");
@@ -365,4 +394,33 @@ T.test("chartTheme: resolved colors per theme, withAlpha, change events", async 
   stop();
   core.setTheme("system", { persist: false });
   box.remove();
+});
+
+// --- form values --------------------------------------------------------------
+
+T.test("text form controls: value is \"\" before any input, created by code or in markup", async (T) => {
+  const tags = ["ray-input", "ray-search", "ray-password-input", "ray-path-input", "ray-mode-input", "ray-textarea", "ray-select", "ray-date-picker", "ray-color-input", "ray-color-picker", "ray-radio-group", "ray-segmented-control"];
+  await Promise.all(tags.map((t) => customElements.whenDefined(t)));
+  for (const t of tags) {
+    T.eq(document.createElement(t).value, "", `${t}: loose`);
+    const el = document.createElement(t);
+    document.body.append(el);
+    await el.updateComplete;
+    T.eq(el.value, "", `${t}: in the document`);
+    el.remove();
+  }
+  // The unset value still means "unset": the markup's choice is taken.
+  const box = await mount(`<form>
+    <ray-radio-group name="r"><ray-radio value="a"></ray-radio><ray-radio value="b" checked></ray-radio></ray-radio-group>
+    <ray-segmented-control name="s"><option value="x">X</option><option value="y">Y</option></ray-segmented-control>
+    <ray-select name="l"><option value="p">P</option><option value="q" selected>Q</option></ray-select>
+    <ray-textarea name="t">Text</ray-textarea>
+  </form>`);
+  await T.settle();
+  const f = new FormData(box.querySelector("form"));
+  T.eq([f.get("r"), f.get("s"), f.get("l"), f.get("t")].join(), "b,x,q,Text", "checked radio, first segment, selected option, text content");
+  const empty = await mount(`<form><ray-radio-group name="r"><ray-radio value="a"></ray-radio></ray-radio-group></form>`);
+  T.eq(new FormData(empty.querySelector("form")).has("r"), false, "a radio group with none checked submits nothing");
+  box.remove();
+  empty.remove();
 });

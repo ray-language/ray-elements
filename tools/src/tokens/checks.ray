@@ -1,6 +1,8 @@
 // Contrast checks over the resolved tokens, in both schemes.
 //
-// [checks] aa pairs ("fg on bg") must reach 4.5:1 — they are errors.
+// [checks] aa pairs ("fg on bg") must reach 4.5:1 — they are errors. A
+// translucent bg sits on the background, or on the surface after "over"
+// ("muted-foreground on field over muted").
 // For every palette color, `contrast on filled`, `light-color on light`
 // (over the background) and `outline on background` (outline text) are
 // measured as warnings: some hues cannot reach AA
@@ -23,10 +25,15 @@ pub fn run(m: Model) -> Result<Report, string> {
     for pair in m.aa_checks {
         let parts = pair.split(" on ");
         if (parts.len() != 2) {
-            return Result.Err("checks.aa: '${pair}' is not '<fg> on <bg>'");
+            return Result.Err("checks.aa: '${pair}' is not '<fg> on <bg>' or '<fg> on <bg> over <surface>'");
         }
+        let bg = parts[1].split(" over ");
+        if (bg.len() > 2) {
+            return Result.Err("checks.aa: '${pair}' has more than one 'over'");
+        }
+        let under = if (bg.len() == 2) { bg[1].trim() } else { "" };
         for scheme in ["light", "dark"] {
-            let r = measure(m, parts[0].trim(), parts[1].trim(), "", scheme)?;
+            let r = measure(m, parts[0].trim(), bg[0].trim(), under, scheme)?;
             if (r < AA) {
                 rep.errors.push("${pair} (${scheme}): ${contrast.show(r)}:1 < 4.5:1");
             }
