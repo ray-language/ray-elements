@@ -43,7 +43,7 @@ Texts (`setStrings`; English):
 - `share-button.label`: Share
 - `share-button.copied`: Copied
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.39.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.40.0.
 
 ## Example
 

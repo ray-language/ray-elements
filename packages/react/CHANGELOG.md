@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-04
+
 ### Added
 
 - `ray-toaster` keeps clear of a `full_content` window's title bar at the
