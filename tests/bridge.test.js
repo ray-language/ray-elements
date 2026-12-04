@@ -770,3 +770,49 @@ T.test("bottom-nav native: the system's tab bar, taps click the items", async (T
   host.tabBar = original;
   host.setAccent = originalAccent;
 });
+
+T.test("bottom-nav native: a sync during a pending tab_bar still finishes the bar", async (T) => {
+  const host = await enableRaylang();
+  const original = host.tabBar;
+  const calls = [];
+  // The system answers when the test says so.
+  host.tabBar = (items) => new Promise((resolve) => calls.push({ items, resolve }));
+  const box = await mount(`<ray-bottom-nav>
+    <ray-bottom-nav-item value="home" label="Home" icon="home"></ray-bottom-nav-item>
+    <ray-bottom-nav-item value="inbox" label="Inbox" icon="inbox"></ray-bottom-nav-item>
+  </ray-bottom-nav>`);
+  const nav = box.querySelector("ray-bottom-nav");
+  const wait = () => new Promise((r) => setTimeout(r, 50));
+  nav.native = true;
+  await wait();
+  T.eq(calls.length, 1, "the first call is on its way");
+  // The page touches the bar again (a translation, a value) with the same tabs.
+  nav.querySelector('[value="home"]').label = "Home";
+  nav._nativeSync();
+  await wait();
+  T.eq(calls.length, 1, "the same tabs are not sent twice");
+  calls[0].resolve(true);
+  await wait();
+  T.ok(nav.hasAttribute("data-native"), "the system's bar takes over once it answers");
+  const change = changed(nav);
+  document.dispatchEvent(new CustomEvent("ray-elements:tab", { detail: { index: 1 } }));
+  await change;
+  T.eq(nav.value, "inbox", "and its taps arrive");
+  await wait();
+  calls.forEach((c) => c.resolve(true));
+  // Hidden while a call is on its way: the system's bar is taken away.
+  calls.length = 0;
+  nav.querySelector('[value="inbox"]').badge = "2";
+  await wait();
+  T.eq(calls.length, 1, "a new badge on its way");
+  nav.hidden = true;
+  await wait();
+  T.eq(calls[calls.length - 1].items.length, 0, "hidden meanwhile: the bar is removed");
+  calls.forEach((c) => c.resolve(true));
+  await wait();
+  T.ok(!nav.hasAttribute("data-native"), "and the late answer does not bring it back");
+  host.tabBar = original;
+  box.remove();
+  await wait();
+  calls.forEach((c) => c.resolve(true));
+});
