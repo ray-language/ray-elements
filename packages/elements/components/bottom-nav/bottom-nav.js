@@ -371,6 +371,7 @@ export class RayBottomNav extends RayElement {
   #nativeSent = "";
   #nativeRun = 0;
   #nativeOn = false;
+  #nativePending = 0;
   #stopTab = null;
   #stopHost = null;
   #stopTheme = null;
@@ -471,7 +472,8 @@ export class RayBottomNav extends RayElement {
     const run = ++this.#nativeRun;
     const host = getHost();
     if (!(this.native && this.isConnected && !this.hidden && hostCan("tab_bar"))) {
-      if (this.#nativeOn) host?.tabBar?.([]).catch(() => {});
+      // Also while a call is on its way: the system's bar may be up already.
+      if (this.#nativeOn || this.#nativePending) host?.tabBar?.([]).catch(() => {});
       this.#tint(host, "");
       this.#nativeOff();
       return;
@@ -493,14 +495,21 @@ export class RayBottomNav extends RayElement {
       return;
     }
     this.#nativeSent = sent;
+    // A sync that starts while this call is on its way, with the same tabs,
+    // leaves the rest to it: so this one finishes whenever what it sent is
+    // still what the bar should show (#nativeSent), even if it is not the
+    // last run. Newer tabs, or the bar turned off, change #nativeSent.
+    this.#nativePending++;
     try {
       await host.tabBar(tabs, selected);
     } catch {
       // No system bar here (a desktop, an older shell): this one shows.
-      if (run === this.#nativeRun) this.#nativeOff(sent);
+      if (this.#nativeSent === sent) this.#nativeOff(sent);
       return;
+    } finally {
+      this.#nativePending--;
     }
-    if (run !== this.#nativeRun) return;
+    if (this.#nativeSent !== sent) return;
     this.#nativeOn = true;
     this.setAttribute("data-native", "");
     this.#stopTab ??= host.onTab((index) => this.#tapped(index));

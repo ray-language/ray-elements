@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-bottom-nav native` could show both bars, with the system's ignoring
+  taps, when the page changed the bar (its labels, its value) while the first
+  `tab_bar` call was on its way, as a page that translates itself at start
+  does. That call now finishes the switch whenever what it sent is still
+  current; and hiding the bar meanwhile takes the system's away.
+
 ## [0.38.0] - 2026-12-04
 
 ### Changed
