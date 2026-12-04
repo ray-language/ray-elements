@@ -208,6 +208,22 @@ const hexToRgb = (hex) => {
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 };
 
+T.test("parseColor: hex, rgb(), names, and the color(srgb) of a computed color-mix()", async (T) => {
+  const { parseColor, toHex } = await import("../../src/core/color.js");
+  const hex = (c) => { const rgb = parseColor(c); return rgb ? toHex(rgb) : null; };
+  T.eq(hex("#2e7d32"), "#2e7d32");
+  T.eq(hex("rgb(46, 125, 50)"), "#2e7d32");
+  T.eq(hex("rebeccapurple"), "#663399");
+  T.eq(hex("color(srgb 0.18 0.49 0.196)"), "#2e7d32", "color(srgb r g b)");
+  T.eq(hex("color(srgb 1 0 0 / 0.5)"), "#ff0000", "with alpha");
+  const probe = document.createElement("span");
+  probe.style.color = "color-mix(in srgb, #000000 50%, #ffffff)";
+  document.body.append(probe);
+  T.eq(hex(getComputedStyle(probe).color), "#808080", "a computed color-mix()");
+  probe.remove();
+  T.eq(parseColor("not a color"), null);
+});
+
 T.test("definePrimary: shades, primary and text color on the document", async (T) => {
   const r = core.definePrimary("#7c3aed", { persist: false });
   T.eq(r.shades.length, 10);

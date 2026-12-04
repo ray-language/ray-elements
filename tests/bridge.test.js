@@ -720,6 +720,12 @@ T.test("bottom-nav native: the system's tab bar, taps click the items", async (T
   await wait();
   T.eq(accents[accents.length - 1], "#c62828", "the bar's own color");
   nav.color = undefined;
+  // Teal's light-theme color is a color-mix(): it reaches the bar too.
+  setTheme("light", { persist: false });
+  setPrimary("teal", { persist: false });
+  await wait();
+  T.ok(/^#[0-9a-f]{6}$/.test(accents[accents.length - 1]), `teal in the light theme: ${accents[accents.length - 1]}`);
+  setTheme("system", { persist: false });
   setPrimary(null, { persist: false });
   await wait();
   const last = () => sent[sent.length - 1];
