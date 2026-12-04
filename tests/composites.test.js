@@ -476,6 +476,54 @@ T.test("palette: hotkey, filter, combobox ARIA, run, close", async (T) => {
   restore();
 });
 
+T.test("palette: results from the query (ray-query, always), the active one kept", async (T) => {
+  const restore = silencePagePalettes();
+  const box = await mount(`<ray-command-palette hotkey=""></ray-command-palette>`);
+  const p = box.querySelector("ray-command-palette");
+  const base = [
+    { id: "new", label: "New file", group: "File" },
+    { id: "run", label: "Run program", group: "Raylang" },
+    { id: "test", label: "Run tests", group: "Raylang" },
+  ];
+  p.actions = base;
+  const queries = [];
+  p.addEventListener("ray-query", (e) => {
+    queries.push(e.detail.query);
+    // A computed result: it matches no word of the query, but is listed first.
+    if (e.detail.query === "2*3") p.actions = [{ id: "calc", label: "= 6", group: "Calculator", always: true }, ...base];
+  });
+  p.show();
+  await T.settle();
+  const labels = () => [...p.shadowRoot.querySelectorAll('[role="option"]')].map((o) => o.querySelector(".label").textContent).join();
+  const type = async (text) => {
+    p.input.value = text;
+    p.input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    await T.settle();
+  };
+  await type("2*3");
+  T.eq(queries.join(), "2*3", "ray-query with what was typed");
+  T.eq(labels(), "= 6", "an always action is listed whatever the query");
+  p.query = "x";
+  await T.settle();
+  T.eq(queries.join(), "2*3", "not fired when the query is set by code");
+  await type("run");
+  T.eq(labels(), "= 6,Run program,Run tests", "always first, then the matches");
+  key(p.input, "ArrowDown");
+  key(p.input, "ArrowDown");
+  const active = () => p.shadowRoot.getElementById(p.input.getAttribute("aria-activedescendant"))?.querySelector(".label").textContent;
+  T.eq(active(), "Run tests");
+  // Results that arrive later for the same query: new objects, same ids.
+  p.actions = [{ id: "note", label: "Run notes", group: "Notes", always: true }, ...base.map((a) => ({ ...a }))];
+  await T.settle();
+  T.eq(labels(), "Run notes,Run program,Run tests");
+  T.eq(active(), "Run tests", "the active action stays active");
+  await type("run p");
+  T.eq(active(), "Run notes", "typing starts from the top again");
+  p.hide();
+  box.remove();
+  restore();
+});
+
 T.test("palette: two palettes, one hotkey: only one opens", async (T) => {
   const restore = silencePagePalettes();
   const box = await mount(`<ray-command-palette></ray-command-palette><ray-command-palette></ray-command-palette>`);

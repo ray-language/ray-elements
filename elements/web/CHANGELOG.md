@@ -9,11 +9,6 @@ change the API.
 
 ### Added
 
-- `ray-toaster` keeps clear of a `full_content` window's title bar at the
-  top (`--ray-titlebar-height`, set by `enableRaylang()`), and
-  `--ray-toaster-offset` (a CSS length) moves it further from its edge,
-  past an app's own top or bottom bar.
-
 ### Changed
 
 - The color conversion code (`definePrimary`'s color math) is no longer in

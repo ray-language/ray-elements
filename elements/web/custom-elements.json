@@ -15295,7 +15295,7 @@
           "name": "RayCommandPalette",
           "tagName": "ray-command-palette",
           "customElement": true,
-          "description": "Running an action fires ray-select and calls its onSelect. The best matches come first, grouped.",
+          "description": "Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. Results that depend on what is typed (a calculation, a search in the program): listen to ray-query and assign actions again, at once or when the answer arrives (check that detail.query is still the query); an action with always: true is listed whatever the query, before the matches, and the active action stays active when actions change. palette.addEventListener(\"ray-query\", async (e) => { const found = await search(e.detail.query); if (palette.query === e.detail.query) palette.actions = [...base, ...found.map((f) => ({ id: f.id, label: f.title, group: \"Notes\", always: true }))]; });",
           "superclass": {
             "name": "RayElement"
           },
@@ -15588,6 +15588,13 @@
                 "text": "CustomEvent<{ action: CommandAction }>"
               },
               "description": "An action was run."
+            },
+            {
+              "name": "ray-query",
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "description": "The user typed: assign actions for the new query (now or later)."
             },
             {
               "name": "ray-open",

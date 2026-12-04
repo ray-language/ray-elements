@@ -6,7 +6,7 @@ Import: `import "@raylang/elements/command-palette";` · Category: Overlays
 
 ## `<ray-command-palette>` (RayCommandPalette, extends RayElement)
 
-Running an action fires ray-select and calls its onSelect. The best matches come first, grouped.
+Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. Results that depend on what is typed (a calculation, a search in the program): listen to ray-query and assign actions again, at once or when the answer arrives (check that detail.query is still the query); an action with always: true is listed whatever the query, before the matches, and the active action stays active when actions change. palette.addEventListener("ray-query", async (e) => { const found = await search(e.detail.query); if (palette.query === e.detail.query) palette.actions = [...base, ...found.map((f) => ({ id: f.id, label: f.title, group: "Notes", always: true }))]; });
 
 Properties:
 
@@ -28,6 +28,7 @@ Properties:
 Events:
 
 - `ray-select` (detail `{ action: CommandAction }`): An action was run.
+- `ray-query` (detail `{ query: string }`): The user typed: assign actions for the new query (now or later).
 - `ray-open`: After it opened.
 - `ray-close`: After it closed.
 
@@ -52,7 +53,7 @@ Exports (from `@raylang/elements/command-palette` and `@raylang/elements`):
 
 Types:
 
-- `{ id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void }`: An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched.
+- `{ id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void }`: An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query).
 
 Texts (`setStrings`; English):
 
@@ -101,7 +102,7 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
   <span id="demo-palette-out" style="color: var(--ray-muted-foreground); font-size: var(--ray-font-size-sm)"></span>
 </div>
 <ray-command-palette id="demo-palette" hotkey=""></ray-command-palette>
-<p class="demo-muted" style="margin: 0">On this site <ray-kbd size="xs">⌘K</ray-kbd> belongs to the docs search in the header — another <code>ray-command-palette</code>, over the components and guides. This one has <code>hotkey=""</code> and opens with the button.</p>
+<p class="demo-muted" style="margin: 0">On this site <ray-kbd size="xs">⌘K</ray-kbd> belongs to the docs search in the header — another <code>ray-command-palette</code>, over the components and guides. This one has <code>hotkey=""</code> and opens with the button; type <code>2*(3+4)</code> for a result computed from the query (<code>ray-query</code> and <code>always</code>).</p>
 <script type="module">
   const palette = document.getElementById("demo-palette");
   const say = (text) => { document.getElementById("demo-palette-out").textContent = text; };
@@ -117,6 +118,21 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
     { id: "list", label: "List releases", description: "/repos/ray/releases", group: "Requests", prefix: method("GET", "green"), onSelect: () => say("GET") },
     { id: "create", label: "Create release", description: "/repos/ray/releases", group: "Requests", prefix: method("POST", "blue"), onSelect: () => say("POST") },
   ];
+  // Results computed from the query: an arithmetic expression gives its value.
+  const base = palette.actions;
+  palette.addEventListener("ray-query", (e) => {
+    const q = e.detail.query.trim();
+    const value = /^[\d\s.+\-*/()]+$/.test(q) && /\d/.test(q) ? calc(q) : null;
+    palette.actions = value === null ? base : [{ id: "calc", label: `= ${value}`, description: q, group: "Calculator", icon: "terminal", always: true, onSelect: () => say(`${q} = ${value}`) }, ...base];
+  });
+  function calc(expr) {
+    try {
+      const v = Function(`"use strict"; return (${expr});`)();
+      return Number.isFinite(v) ? Math.round(v * 1e10) / 1e10 : null;
+    } catch {
+      return null;
+    }
+  }
   function method(name, color) {
     const badge = document.createElement("ray-badge");
     Object.assign(badge, { size: "xs", color, variant: "light" });

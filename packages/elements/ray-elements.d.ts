@@ -1946,11 +1946,11 @@ export declare class RayTabPanel extends RayElement {
 }
 
 // --- Command palette (command-palette)
-/** An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. */
-export type CommandAction = { id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void };
+/** An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query). */
+export type CommandAction = { id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void };
 /** How well an action matches a query (0 = not at all). */
 export declare function score(action: CommandAction, query: string): number;
-/** <ray-command-palette> Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. */
+/** <ray-command-palette> Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. Results that depend on what is typed (a calculation, a search in the program): listen to ray-query and assign actions again, at once or when the answer arrives (check that detail.query is still the query); an action with always: true is listed whatever the query, before the matches, and the active action stays active when actions change. palette.addEventListener("ray-query", async (e) => { const found = await search(e.detail.query); if (palette.query === e.detail.query) palette.actions = [...base, ...found.map((f) => ({ id: f.id, label: f.title, group: "Notes", always: true }))]; }); */
 export declare class RayCommandPalette extends RayElement {
   /** Shown. */
   open: boolean | undefined;
@@ -1996,6 +1996,8 @@ export declare class RayCommandPalette extends RayElement {
 export interface RayCommandPaletteEventMap extends HTMLElementEventMap {
   /** An action was run. */
   "ray-select": CustomEvent<{ action: CommandAction }>;
+  /** The user typed: assign actions for the new query (now or later). */
+  "ray-query": CustomEvent<{ query: string }>;
   /** After it opened. */
   "ray-open": CustomEvent<unknown>;
   /** After it closed. */
