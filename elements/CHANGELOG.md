@@ -7,6 +7,16 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- Secondary text on a filled field reaches WCAG AA in the light scheme: an
+  unselected `ray-segmented-control` label on its track over `--ray-muted`
+  gave 4.4:1 (and 4.3:1 on a darker app background). `--ray-muted-foreground`
+  is a step darker in light (`#686f76` → `#616970`); dark is unchanged.
+  The token checks measure it on a field over each surface
+  (`"muted-foreground on field over muted"`: a translucent background can
+  now be measured over a given surface).
+
 ## [0.39.0] - 2026-12-04
 
 ### Fixed

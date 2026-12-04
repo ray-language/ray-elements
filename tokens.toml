@@ -33,6 +33,12 @@ aa = [
     "muted-foreground on muted",
     "muted-foreground on background",
     "muted-foreground on sidebar",
+    # A filled field (a search box, a segmented control's track) on each
+    # surface it sits on: placeholders and unselected labels.
+    "muted-foreground on field",
+    "muted-foreground on field over muted",
+    "muted-foreground on field over subtle",
+    "muted-foreground on field over card",
     "accent-foreground on accent",
     "destructive-foreground on destructive",
     "success on background",
@@ -403,9 +409,10 @@ dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"
 light = "color-mix(in srgb, {gray.0} 70%, {white})"
 dark = "color-mix(in srgb, {dark.6} 30%, {dark.9})"
 # Secondary text (descriptions, placeholders, captions): clearly dimmer than
-# foreground, still AA on background, card and muted.
+# foreground, still AA on background, card and muted, and on a field (its
+# veil) over any of them: 60% gray.7, as 50% gave 4.4:1 on a field over muted.
 [semantic.muted-foreground]
-light = "color-mix(in srgb, {gray.7} 50%, {gray.6})"
+light = "color-mix(in srgb, {gray.7} 60%, {gray.6})"
 dark = "color-mix(in srgb, {dark.1} 75%, {dark.2})"
 
 # The hover and focus surface (menu items, nav links, tabs, close buttons):
