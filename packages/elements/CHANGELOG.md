@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.38.1] - 2026-12-04
+
 ### Fixed
 
 - `ray-bottom-nav native` left the system's tab bar in the system's blue
