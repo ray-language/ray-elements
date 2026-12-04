@@ -19,14 +19,17 @@ let ctx = null;
  * @param {string} input
  * @param {Element} [el]
  */
-export function parseColor(input, el) {
+export function parseColor(input, el = document.body ?? document.documentElement) {
   let v = typeof input === "string" ? input.trim() : "";
-  if (/light-dark\(|currentcolor|var\(/i.test(v)) v = computed(v, el);
-  if (!v) return null;
+  if (/light-dark\(|currentcolor|var\(/i.test(v)) {
+    const probe = document.createElement("span");
+    probe.style.color = v;
+    el.append(probe);
+    v = probe.style.color && getComputedStyle(probe).color;
+    probe.remove();
+  }
+  if (!v || !CSS.supports("color", v)) return null;
   ctx ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  // A sentinel tells an invalid color (fillStyle keeps the previous value)
-  // apart; two, for an input that is one of them.
-  if (!["#010203", "#040506"].some((s) => ((ctx.fillStyle = s), (ctx.fillStyle = v), ctx.fillStyle !== s))) return null;
   // The browser converts it: paint a pixel and read it back. A translucent
   // pixel keeps less precision, so the channels come from the opaque color.
   const a = pixel(v)[3] / 255;
@@ -42,19 +45,6 @@ function pixel(style, fallback) {
   ctx.fillStyle = style;
   ctx.fillRect(0, 0, 1, 1);
   return ctx.getImageData(0, 0, 1, 1).data;
-}
-
-// The computed color of `v` in `el`, "" when it is not a color.
-function computed(v, el = document.body ?? document.documentElement) {
-  const probe = document.createElement("span");
-  probe.style.color = v;
-  if (!probe.style.color) return "";
-  el.append(probe);
-  try {
-    return getComputedStyle(probe).color;
-  } finally {
-    probe.remove();
-  }
 }
 
 export function toHex({ r, g, b }) {
