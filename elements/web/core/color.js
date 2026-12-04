@@ -1,4 +1,4 @@
-// Color math for definePrimary(): parse any CSS color, build a ten-shade
+// Color math for definePrimary(): read any CSS color (the browser converts it), build a ten-shade
 // scale in OKLCH (perceptually even lightness, same hue), and measure WCAG
 // contrast. OKLab from Björn Ottosson (https://bottosson.github.io/posts/oklab/).
 
@@ -10,35 +10,51 @@ const CHROMA = [0.12, 0.25, 0.45, 0.65, 0.8, 0.92, 1, 1, 0.95, 0.88];
 let ctx = null;
 
 /**
- * Any CSS color the browser understands ("#7c3aed", "rebeccapurple",
- * "oklch(60% 0.2 280)") as sRGB channels 0…1, or null if it is not a color.
+ * Any CSS color the browser understands, as sRGB channels and alpha, all
+ * 0…1, or null if it is not a color: hex, rgb(), hsl(), names, and the
+ * modern ones (oklch(), oklab(), lab(), lch(), color(display-p3 …),
+ * color-mix(), relative colors). A wide-gamut color is clipped to sRGB.
+ * light-dark(), currentcolor and var() depend on an element: they resolve
+ * against `el` (default: the document's body).
+ * @param {string} input
+ * @param {Element} [el]
  */
-export function parseColor(input) {
-  if (typeof input !== "string" || !input.trim()) return null;
-  ctx ??= document.createElement("canvas").getContext("2d");
-  // A sentinel tells an invalid color (fillStyle keeps the previous value) apart.
-  for (const sentinel of ["#010203", "#040506"]) {
-    ctx.fillStyle = sentinel;
-    ctx.fillStyle = input.trim();
-    const v = ctx.fillStyle;
-    if (v !== sentinel) return fromCanvas(v);
-  }
-  // Both sentinels survived: the input is one of them, or invalid.
-  const t = input.trim().toLowerCase();
-  return t === "#010203" || t === "#040506" ? fromCanvas(t) : null;
+export function parseColor(input, el) {
+  let v = typeof input === "string" ? input.trim() : "";
+  if (/light-dark\(|currentcolor|var\(/i.test(v)) v = computed(v, el);
+  if (!v) return null;
+  ctx ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  // A sentinel tells an invalid color (fillStyle keeps the previous value)
+  // apart; two, for an input that is one of them.
+  if (!["#010203", "#040506"].some((s) => ((ctx.fillStyle = s), (ctx.fillStyle = v), ctx.fillStyle !== s))) return null;
+  // The browser converts it: paint a pixel and read it back. A translucent
+  // pixel keeps less precision, so the channels come from the opaque color.
+  const a = pixel(v)[3] / 255;
+  const [r, g, b] = pixel(a < 1 ? `rgb(from ${v} r g b / 1)` : v, v);
+  return { r: r / 255, g: g / 255, b: b / 255, a };
 }
 
-function fromCanvas(v) {
-  if (v.startsWith("#")) {
-    const n = parseInt(v.slice(1), 16);
-    return { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
+// The RGBA bytes of one pixel painted with `style` (`fallback` when the
+// browser does not take it).
+function pixel(style, fallback) {
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = fallback ?? style;
+  ctx.fillStyle = style;
+  ctx.fillRect(0, 0, 1, 1);
+  return ctx.getImageData(0, 0, 1, 1).data;
+}
+
+// The computed color of `v` in `el`, "" when it is not a color.
+function computed(v, el = document.body ?? document.documentElement) {
+  const probe = document.createElement("span");
+  probe.style.color = v;
+  if (!probe.style.color) return "";
+  el.append(probe);
+  try {
+    return getComputedStyle(probe).color;
+  } finally {
+    probe.remove();
   }
-  // rgb()/rgba() in 0…255, or the color(srgb r g b) of a computed
-  // color-mix() in 0…1.
-  const m = v.match(/rgba?\(([^)]+)\)|^color\(srgb ([^)/]+)/);
-  if (!m) return null;
-  const [r, g, b] = m[1] ? m[1].split(",").map((x) => x / 255) : m[2].trim().split(/\s+/).map(Number);
-  return { r, g, b };
 }
 
 export function toHex({ r, g, b }) {
@@ -101,7 +117,8 @@ export function shades(rgb) {
 }
 
 function luminance(hex) {
-  const { r, g, b } = fromCanvas(hex);
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n >> 16, n >> 8, n].map((x) => (x & 255) / 255);
   return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
 }
 

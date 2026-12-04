@@ -16,7 +16,7 @@ description = "sRGB channels and alpha, all 0…1."
 
 [component.exports.parseColorValue]
 ts = "function parseColorValue(input: string | null | undefined): Rgba | null"
-description = "A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color) as channels and alpha, or null."
+description = "A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color: oklch(), lab(), color(display-p3 …), color-mix()…, clipped to sRGB) as channels and alpha, or null."
 
 [component.exports.formatColor]
 ts = "function formatColor(color: Rgba, format?: ColorFormat): string"

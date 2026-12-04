@@ -42,7 +42,8 @@ export declare function getPrimary(el?: Element): string | null;
 export declare function setPrimary(color: string | null, options?: { el?: Element; persist?: boolean }): void;
 export declare function onThemeChange(cb: (detail: ThemeDetail) => void): () => void;
 /**
- * Makes any CSS color the primary (data-primary="custom"): ten OKLCH shades,
+ * Makes any CSS color the primary (data-primary="custom"): hex, rgb(), oklch(),
+ * lab(), color(display-p3 …), color-mix()… (clipped to sRGB). Ten OKLCH shades,
  * white or black text by contrast; warns below WCAG AA.
  */
 export declare function definePrimary(
@@ -713,7 +714,7 @@ export declare class RayCheckboxGroup extends FormControl {
 export type ColorFormat = "hex" | "hexa" | "rgb" | "rgba" | "hsl" | "hsla";
 /** sRGB channels and alpha, all 0…1. */
 export type Rgba = { r: number; g: number; b: number; a: number };
-/** A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color) as channels and alpha, or null. */
+/** A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color: oklch(), lab(), color(display-p3 …), color-mix()…, clipped to sRGB) as channels and alpha, or null. */
 export declare function parseColorValue(input: string | null | undefined): Rgba | null;
 /** Channels and alpha as a string in a format (default hex). */
 export declare function formatColor(color: Rgba, format?: ColorFormat): string;

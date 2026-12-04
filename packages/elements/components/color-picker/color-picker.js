@@ -97,7 +97,8 @@ function alphaOf(token) {
  * A color string as sRGB channels and alpha, all 0…1, or null. Reads hex
  * (3, 4, 6 or 8 digits, # optional), rgb()/rgba(), hsl()/hsla() (commas or
  * spaces, alpha after a slash or a fourth value) and any other CSS color the
- * browser knows (named colors, oklch()…; alpha 1).
+ * browser knows (named colors, oklch(), lab(), color(display-p3 …),
+ * color-mix()…; a wide-gamut color is clipped to sRGB).
  */
 export function parseColorValue(input) {
   const s = String(input ?? "").trim().toLowerCase();
@@ -120,8 +121,7 @@ export function parseColorValue(input) {
     const h = ((parseFloat(parts[0]) % 360) + 360) % 360;
     return { ...hslToRgb({ h, s: channel(parts[1], 100), l: channel(parts[2], 100) }), a };
   }
-  const rgb = parseColor(s);
-  return rgb ? { ...rgb, a: 1 } : null;
+  return parseColor(String(input).trim());
 }
 
 const round = (x, d = 0) => Number(x.toFixed(d));

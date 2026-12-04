@@ -512,7 +512,7 @@ export function setPrimary(color, { el = document.documentElement, persist = el 
  * @returns {{ shades: string[], contrast: "white" | "black", ratio: number, aa: boolean }}
  */
 export function definePrimary(color, { el = document.documentElement, persist = el === document.documentElement } = {}) {
-  const rgb = parseColor(color);
+  const rgb = parseColor(color, el);
   if (!rgb) throw new TypeError(`definePrimary: "${color}" is not a CSS color`);
   customColors.set(el, toHex(rgb));
   const scale = shades(rgb);

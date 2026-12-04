@@ -3928,7 +3928,7 @@
         {
           "kind": "function",
           "name": "parseColorValue",
-          "description": "A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color) as channels and alpha, or null."
+          "description": "A color string (hex with 3/4/6/8 digits, rgb(a), hsl(a), or any CSS color: oklch(), lab(), color(display-p3 …), color-mix()…, clipped to sRGB) as channels and alpha, or null."
         },
         {
           "kind": "function",

@@ -33,6 +33,9 @@ T.test("color: parse and format in every format", async (T) => {
   T.eq(formatColor(parseColorValue("tomato"), "hex"), "#ff6347", "named colors");
   T.eq(parseColorValue("not a color"), null);
   T.eq(parseColorValue("rgb(1, 2)"), null, "too few channels");
+  T.eq(formatColor(parseColorValue("oklch(62.8% 0.2577 29.23)"), "hex"), "#ff0000", "oklch");
+  T.eq(formatColor(parseColorValue("oklch(62.8% 0.2577 29.23 / 50%)"), "hexa"), "#ff000080", "oklch with alpha");
+  T.ok(parseColorValue("color(display-p3 0.2 0.5 0.9)"), "display-p3");
 });
 
 T.test("color-picker: value, format, keyboard, events", async (T) => {

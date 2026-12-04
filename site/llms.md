@@ -158,8 +158,9 @@ green a check, red an error, yellow a warning, others info).
   `data-theme="light"` | `"dark"`; change the primary color with
   `data-primary="violet"` (a palette color).
 - From JS: `setTheme("light" | "dark" | "system")`, `setPrimary("violet")`,
-  `definePrimary("#7c3aed")` (any brand color: builds the ten shades and
-  checks contrast), `onThemeChange(cb)`. `<ray-theme-toggle>` is the switch.
+  `definePrimary("#7c3aed")` (any brand color, in any CSS format:
+  `oklch(55% 0.2 290)`, `color(display-p3 …)`…; builds the ten shades in
+  sRGB and checks contrast), `onThemeChange(cb)`. `<ray-theme-toggle>` is the switch.
 - App-wide defaults for a component: `configure({ defaults: { "ray-button":
   { variant: "light" } } })`.
 - Surfaces: `--ray-background` (the page), `--ray-card` (cards, dialogs,

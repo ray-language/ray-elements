@@ -222,6 +222,41 @@ T.test("parseColor: hex, rgb(), names, and the color(srgb) of a computed color-m
   T.eq(hex(getComputedStyle(probe).color), "#808080", "a computed color-mix()");
   probe.remove();
   T.eq(parseColor("not a color"), null);
+  T.eq(parseColor(""), null);
+});
+
+T.test("parseColor: modern colors (oklch, lab, display-p3, color-mix, light-dark, alpha)", async (T) => {
+  const { parseColor, toHex } = await import("../../src/core/color.js");
+  // Within a step of rounding per channel: each browser converts on its own.
+  const near = (c, want, label, el) => {
+    const rgb = parseColor(c, el);
+    const n = parseInt(want.slice(1), 16);
+    const ok = rgb && [(n >> 16) & 255, (n >> 8) & 255, n & 255].every((x, i) => Math.abs(Math.round([rgb.r, rgb.g, rgb.b][i] * 255) - x) <= 2);
+    T.ok(ok, `${label}: ${c} -> ${rgb ? toHex(rgb) : null}, want ${want}`);
+  };
+  near("oklch(62.8% 0.2577 29.23)", "#ff0000", "oklch");
+  near("oklab(0.628 0.2249 0.1258)", "#ff0000", "oklab");
+  near("lab(54.29% 80.8 69.89)", "#ff0000", "lab (D50)");
+  near("lch(54.29% 106.84 40.85)", "#ff0000", "lch (D50)");
+  near("color(display-p3 0.9175 0.2003 0.1386)", "#ff0000", "display-p3");
+  near("color-mix(in oklch, white 100%, black)", "#ffffff", "color-mix in oklch");
+  near("hwb(120 0% 50%)", "#008000", "hwb");
+  const p3 = parseColor("color(display-p3 0 1 0)");
+  T.ok(p3 && p3.g === 1 && p3.r <= 0.01, "out of sRGB: clipped");
+  T.eq(parseColor("#2e7d32").a, 1, "opaque");
+  const half = parseColor("#2e7d3280");
+  T.ok(Math.abs(half.a - 0.5) < 0.01 && toHex(half) === "#2e7d32", `alpha kept, channels exact: ${toHex(half)} ${half.a}`);
+  T.eq(parseColor("transparent").a, 0, "transparent");
+  const box = document.createElement("div");
+  box.style.cssText = "color: #c62828; color-scheme: dark; --brand: oklch(62.8% 0.2577 29.23)";
+  document.body.append(box);
+  near("currentcolor", "#c62828", "currentcolor, against the element", box);
+  near("light-dark(#ffffff, #000000)", "#000000", "light-dark, the element's scheme", box);
+  near("var(--brand)", "#ff0000", "var()", box);
+  box.style.colorScheme = "light";
+  near("light-dark(#ffffff, #000000)", "#ffffff", "light-dark, light", box);
+  box.remove();
+  T.eq(parseColor("oklch(nonsense)"), null, "invalid");
 });
 
 T.test("definePrimary: shades, primary and text color on the document", async (T) => {
@@ -248,6 +283,15 @@ T.test("definePrimary: shades, primary and text color on the document", async (T
   T.ok(contrastRatio(o.shades[i - 1], "#ffffff") < 4.5, "the closest one that passes");
   core.setPrimary(null, { persist: false });
   T.eq(T.computed("background: var(--ray-primary)"), "rgb(25, 113, 194)", "back to blue");
+});
+
+T.test("definePrimary: an oklch() or display-p3 brand color", async (T) => {
+  const r = core.definePrimary("oklch(52% 0.13 145)", { persist: false });
+  T.eq(r.shades.length, 10, "ten shades");
+  T.ok(r.shades.every((h) => /^#[0-9a-f]{6}$/.test(h)), "in sRGB hex");
+  T.eq(core.getPrimary(), "custom");
+  T.ok(core.definePrimary("color(display-p3 0.2 0.5 0.9)", { persist: false }).shades.length === 10, "display-p3");
+  core.setPrimary(null, { persist: false });
 });
 
 T.test("definePrimary: light colors get black text; subtrees; invalid input", async (T) => {
