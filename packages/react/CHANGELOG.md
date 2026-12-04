@@ -9,6 +9,11 @@ change the API.
 
 ### Fixed
 
+- `ray-bottom-nav native` left the system's tab bar in the system's blue
+  in the light theme with a primary whose color there is a `color-mix()`
+  (teal, among others): the color parser (`definePrimary`, the window and
+  accent colors) did not read the `color(srgb r g b)` a computed
+  `color-mix()` gives.
 - `ray-bottom-nav native` could show both bars, with the system's ignoring
   taps, when the page changed the bar (its labels, its value) while the first
   `tab_bar` call was on its way, as a page that translates itself at start

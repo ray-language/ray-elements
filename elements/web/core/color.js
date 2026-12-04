@@ -33,9 +33,11 @@ function fromCanvas(v) {
     const n = parseInt(v.slice(1), 16);
     return { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
   }
-  const m = v.match(/rgba?\(([^)]+)\)/);
+  // rgb()/rgba() in 0…255, or the color(srgb r g b) of a computed
+  // color-mix() in 0…1.
+  const m = v.match(/rgba?\(([^)]+)\)|^color\(srgb ([^)/]+)/);
   if (!m) return null;
-  const [r, g, b] = m[1].split(",").map((x) => Number(x.trim()) / 255);
+  const [r, g, b] = m[1] ? m[1].split(",").map((x) => x / 255) : m[2].trim().split(/\s+/).map(Number);
   return { r, g, b };
 }
 
