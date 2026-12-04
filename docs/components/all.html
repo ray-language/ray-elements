@@ -3192,7 +3192,7 @@ if (location.protocol === "file:") window.__rayServeHint();
   <span id="demo-palette-out" style="color: var(--ray-muted-foreground); font-size: var(--ray-font-size-sm)"></span>
 </div>
 <ray-command-palette id="demo-palette" hotkey=""></ray-command-palette>
-<p class="demo-muted" style="margin: 0">On this site <ray-kbd size="xs">⌘K</ray-kbd> belongs to the docs search in the header — another <code>ray-command-palette</code>, over the components and guides. This one has <code>hotkey=""</code> and opens with the button.</p>
+<p class="demo-muted" style="margin: 0">On this site <ray-kbd size="xs">⌘K</ray-kbd> belongs to the docs search in the header — another <code>ray-command-palette</code>, over the components and guides. This one has <code>hotkey=""</code> and opens with the button; type <code>2*(3+4)</code> for a result computed from the query (<code>ray-query</code> and <code>always</code>).</p>
 <script type="module">
   const palette = document.getElementById("demo-palette");
   const say = (text) => { document.getElementById("demo-palette-out").textContent = text; };
@@ -3208,6 +3208,21 @@ if (location.protocol === "file:") window.__rayServeHint();
     { id: "list", label: "List releases", description: "/repos/ray/releases", group: "Requests", prefix: method("GET", "green"), onSelect: () => say("GET") },
     { id: "create", label: "Create release", description: "/repos/ray/releases", group: "Requests", prefix: method("POST", "blue"), onSelect: () => say("POST") },
   ];
+  // Results computed from the query: an arithmetic expression gives its value.
+  const base = palette.actions;
+  palette.addEventListener("ray-query", (e) => {
+    const q = e.detail.query.trim();
+    const value = /^[\d\s.+\-*/()]+$/.test(q) && /\d/.test(q) ? calc(q) : null;
+    palette.actions = value === null ? base : [{ id: "calc", label: `= ${value}`, description: q, group: "Calculator", icon: "terminal", always: true, onSelect: () => say(`${q} = ${value}`) }, ...base];
+  });
+  function calc(expr) {
+    try {
+      const v = Function(`"use strict"; return (${expr});`)();
+      return Number.isFinite(v) ? Math.round(v * 1e10) / 1e10 : null;
+    } catch {
+      return null;
+    }
+  }
   function method(name, color) {
     const badge = document.createElement("ray-badge");
     Object.assign(badge, { size: "xs", color, variant: "light" });
@@ -3239,10 +3254,10 @@ bridge.menu(n, <span class="tk-string">&quot;File&quot;</span>, [ui.item(<span c
 <p>Declare the menus with <code>bridge.menu</code> (and change them with <code>bridge.replace_menu</code> and <code>bridge.set_menu_item</code>) so the palette knows them.</p>
 </div>
 <p class="tag"><code>&lt;ray-command-palette&gt;</code> &middot; <code>RayCommandPalette</code></p>
-<p class="note">Running an action fires ray-select and calls its onSelect. The best matches come first, grouped.</p>
+<p class="note">Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. Results that depend on what is typed (a calculation, a search in the program): listen to ray-query and assign actions again, at once or when the answer arrives (check that detail.query is still the query); an action with always: true is listed whatever the query, before the matches, and the active action stays active when actions change. palette.addEventListener(&quot;ray-query&quot;, async (e) =&gt; { const found = await search(e.detail.query); if (palette.query === e.detail.query) palette.actions = [...base, ...found.map((f) =&gt; ({ id: f.id, label: f.title, group: &quot;Notes&quot;, always: true }))]; });</p>
 <div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>open</code></td><td><code>open</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>Shown.</td></tr><tr><td><code>actions</code></td><td>&mdash;</td><td>array</td><td></td><td>The actions.</td></tr><tr><td><code>query</code></td><td><code>query</code></td><td>string</td><td></td><td>The search text.</td></tr><tr><td><code>placeholder</code></td><td><code>placeholder</code></td><td>string</td><td><code>Search commands…</code> <span class="text-key">(text <code>command-palette.placeholder</code>)</span></td><td>Placeholder of the search field.</td></tr><tr><td><code>hotkey</code></td><td><code>hotkey</code></td><td>string</td><td><code>mod+k</code></td><td>Toggle shortcut (mod = ⌘ on macOS, Ctrl elsewhere); empty to disable.</td></tr><tr><td><code>limit</code></td><td><code>limit</code></td><td>number</td><td><code>50</code></td><td>Maximum results.</td></tr><tr><td><code>emptyLabel</code></td><td><code>empty-label</code></td><td>string</td><td><code>Nothing found</code> <span class="text-key">(text <code>command-palette.empty</code>)</span></td><td>Text without results.</td></tr><tr><td><code>label</code></td><td><code>label</code></td><td>string</td><td><code>Command palette</code> <span class="text-key">(text <code>command-palette.label</code>)</span></td><td>Accessible name.</td></tr><tr><td><code>hideHint</code></td><td><code>hide-hint</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>No keyboard hint at the bottom.</td></tr><tr><td><code>navigateLabel</code></td><td><code>navigate-label</code></td><td>string</td><td><code>navigate</code> <span class="text-key">(text <code>command-palette.navigate</code>)</span></td><td>The keyboard hint's word for ↑↓.</td></tr><tr><td><code>runLabel</code></td><td><code>run-label</code></td><td>string</td><td><code>run</code> <span class="text-key">(text <code>command-palette.run</code>)</span></td><td>The keyboard hint's word for ↵.</td></tr><tr><td><code>closeLabel</code></td><td><code>close-label</code></td><td>string</td><td><code>close</code> <span class="text-key">(text <code>command-palette.close</code>)</span></td><td>The keyboard hint's word for esc.</td></tr><tr><td><code>nativeMenus</code></td><td><code>native-menus</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>With a native host (ray-elements/core/raylang.js in a std/ui window, menus declared with elements/bridge), also lists the app's menu bar, grouped by menu with its shortcuts (an item of a submenu under its path, &quot;File › Open Recent&quot;); running one gives the program the menu's own event.</td></tr><tr><td><code>overlayBlur</code></td><td><code>overlay-blur</code></td><td>string</td><td></td><td>Blur of the page behind: px (&quot;8&quot;), a CSS length or &quot;none&quot;. Default: --ray-overlay-blur ([overlay] blur in tokens.toml).</td></tr></tbody></table></div>
 
-<div class="api"><table><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td><code>ray-select</code></td><td>An action was run.</td></tr><tr><td><code>ray-open</code></td><td>After it opened.</td></tr><tr><td><code>ray-close</code></td><td>After it closed.</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td><code>ray-select</code></td><td>An action was run.</td></tr><tr><td><code>ray-query</code></td><td>The user typed: assign actions for the new query (now or later).</td></tr><tr><td><code>ray-open</code></td><td>After it opened.</td></tr><tr><td><code>ray-close</code></td><td>After it closed.</td></tr></tbody></table></div>
 
 <div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>dialog</code></td><td>The dialog.</td></tr><tr><td><code>input</code></td><td>The search field.</td></tr><tr><td><code>option</code></td><td>Each result.</td></tr></tbody></table></div>
 <h3 id="command-palette-texts">Texts</h3>

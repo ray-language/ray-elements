@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-command-palette` results that depend on what is typed (a
+  calculation, a search in the program): a `ray-query` event
+  (`detail.query`) on every keystroke, and `always: true` on an action
+  lists it whatever the query, before the matches. Assigning `actions`
+  again (now or when an answer arrives) keeps the active action active.
+
 ## [0.39.0] - 2026-12-04
 
 ### Fixed

@@ -15,6 +15,12 @@
 // window with core/raylang.js), it also lists the app's menu bar, grouped by
 // menu, with their shortcuts; running one gives the program the same event
 // as the menu (action.native is true, action.id is "menu:<tag>").
+//
+// Results that depend on what is typed (a calculation, a search in the
+// program): listen to ray-query ({ query }) and assign `actions` again, now
+// or when the answer arrives. An action with `always: true` is listed
+// whatever the query (it does not have to match it), before the matches;
+// the active one stays active when `actions` change.
 
 import { RayElement, css, define, getIcon, defineStrings } from "../../core/core.js";
 import { matchesHotkey, formatHotkey } from "../../core/hotkey.js";
@@ -227,6 +233,8 @@ export class RayCommandPalette extends RayElement {
     this.input.addEventListener("input", () => {
       this.commitProperty("query", this.input.value);
       this._active = 0;
+      this._typed = true;
+      this.emit("ray-query", { query: this.input.value });
     });
     this.input.addEventListener("keydown", (e) => this._key(e));
     this.list.addEventListener("click", (e) => {
@@ -280,9 +288,10 @@ export class RayCommandPalette extends RayElement {
   get results() {
     const all = (Array.isArray(this.actions) ? this.actions : []).concat(this._menuActions);
     const scored = all
-      .map((action, i) => ({ action, i, s: score(action, this.query ?? "") }))
+      .map((action, i) => ({ action, i, s: action.always ? Infinity : score(action, this.query ?? "") }))
       .filter((x) => x.s > 0);
     if ((this.query ?? "").trim()) scored.sort((a, b) => b.s - a.s || a.i - b.i);
+    else scored.sort((a, b) => (b.s === Infinity) - (a.s === Infinity) || a.i - b.i);
     const limited = scored.slice(0, this.limit ?? 50).map((x) => x.action);
     // Keep groups together, in the order their best match appears.
     const order = [];
@@ -366,8 +375,16 @@ export class RayCommandPalette extends RayElement {
   }
 
   _render() {
+    // New actions for the same query (results that arrive later) keep the
+    // active one where it is now; what is typed starts again from the top.
+    const was = this._typed ? null : this._shown[this._active];
+    this._typed = false;
     const results = this.results;
     this._shown = results;
+    if (was) {
+      const i = results.findIndex((a) => a === was || (was.id !== undefined && a.id === was.id));
+      if (i >= 0) this._active = i;
+    }
     if (this._active >= results.length) this._active = Math.max(0, results.length - 1);
     const frag = document.createDocumentFragment();
     let group = null;

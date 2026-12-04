@@ -1820,6 +1820,8 @@ export interface RayCommandPaletteOwnProps {
   overlayBlur?: string;
   /** An action was run. */
   onRaySelect?: (event: CustomEvent<{ action: Ray.CommandAction }>) => void;
+  /** The user typed: assign actions for the new query (now or later). */
+  onRayQuery?: (event: CustomEvent<{ query: string }>) => void;
   /** After it opened. */
   onRayOpen?: (event: CustomEvent<unknown>) => void;
   /** After it closed. */
