@@ -501,8 +501,22 @@ T.test("notify: shows in a live region, updates, hides, auto-closes", async (T) 
   T.eq(toaster.getAttribute("aria-live"), "polite");
   T.eq(toaster.matches(":popover-open"), true, "in the top layer");
   const sheet = toaster.shadowRoot.adoptedStyleSheets.map((s) => [...s.cssRules].map((r) => r.cssText).join("\n")).join("\n");
-  T.ok(/position\^="top"[^}]*top: env\(safe-area-inset-top, 0px\)/.test(sheet), "clear of the notch");
-  T.ok(/position\^="bottom"[^}]*bottom: env\(safe-area-inset-bottom, 0px\)/.test(sheet), "clear of the home indicator");
+  T.ok(/position\^="top"[^}]*top: calc\(env\(safe-area-inset-top, 0px\)/.test(sheet), "clear of the notch");
+  T.ok(/position\^="bottom"[^}]*bottom: calc\(env\(safe-area-inset-bottom, 0px\)/.test(sheet), "clear of the home indicator");
+  // Clear of a full_content title bar at the top, and moved by --ray-toaster-offset.
+  const root = document.documentElement;
+  const edge = () => toaster.getBoundingClientRect();
+  toaster.setAttribute("position", "top-end");
+  T.eq(Math.round(edge().top), 0, "at the top edge");
+  root.style.setProperty("--ray-titlebar-height", "28px");
+  T.eq(Math.round(edge().top), 28, "below the title bar");
+  root.style.setProperty("--ray-toaster-offset", "12px");
+  T.eq(Math.round(edge().top), 40, "and the offset");
+  toaster.setAttribute("position", "bottom-end");
+  T.eq(Math.round(innerHeight - edge().bottom), 12, "the offset at the bottom; the title bar not");
+  root.style.removeProperty("--ray-titlebar-height");
+  root.style.removeProperty("--ray-toaster-offset");
+  toaster.removeAttribute("position");
   const el = toaster.querySelector(`[data-notification-id="${id}"]`);
   T.eq(el.label, "Saved");
   T.eq(el.textContent, "On disk");
