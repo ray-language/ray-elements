@@ -4341,7 +4341,7 @@ semantic:
 - `--ray-muted`: #f8f9fa / #2e2e2e
 - `--ray-subtle`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
 - `--ray-sidebar`: color-mix(in srgb, #f8f9fa 70%, #ffffff) / color-mix(in srgb, #2e2e2e 30%, #141414)
-- `--ray-muted-foreground`: color-mix(in srgb, #495057 50%, #868e96) / color-mix(in srgb, #b8b8b8 75%, #828282)
+- `--ray-muted-foreground`: color-mix(in srgb, #495057 60%, #868e96) / color-mix(in srgb, #b8b8b8 75%, #828282)
 - `--ray-accent`: #f1f3f5 / color-mix(in srgb, #ffffff 6%, transparent)
 - `--ray-accent-foreground`: #212529 / #f1f3f5
 - `--ray-destructive`: #c92a2a
@@ -4368,7 +4368,7 @@ chart:
 - `--ray-chart-7`: #0b7285 / #22b8cf
 - `--ray-chart-8`: #868e96
 - `--ray-chart-grid`: #e9ecef / #2e2e2e
-- `--ray-chart-axis`: color-mix(in srgb, #495057 50%, #868e96)
+- `--ray-chart-axis`: color-mix(in srgb, #495057 60%, #868e96)
 - `--ray-chart-text`: #212529
 - `--ray-chart-tooltip`: #ffffff
 - `--ray-chart-tooltip-text`: #212529
@@ -4383,8 +4383,8 @@ code:
 - `--ray-code-string`: #1864ab
 - `--ray-code-keyword`: #a61e4d
 - `--ray-code-number`: color-mix(in srgb, #d9480f 78%, #000000)
-- `--ray-code-comment`: color-mix(in srgb, #495057 50%, #868e96)
-- `--ray-code-punctuation`: color-mix(in srgb, #495057 50%, #868e96)
+- `--ray-code-comment`: color-mix(in srgb, #495057 60%, #868e96)
+- `--ray-code-punctuation`: color-mix(in srgb, #495057 60%, #868e96)
 - `--ray-code-function`: #364fc7
 - `--ray-code-type`: color-mix(in srgb, #087f5b 90%, #000000)
 - `--ray-code-added`: color-mix(in srgb, #2b8a3e 80%, #000000)
