@@ -12,6 +12,7 @@ extends = "FormControl"
 
 [ray-segmented-control.properties.value]
 type = "string"
+default = ""
 description = "Selected value (default: the first enabled option)."
 
 [ray-segmented-control.properties.data]

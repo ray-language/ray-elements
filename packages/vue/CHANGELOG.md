@@ -7,6 +7,17 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- The text form controls give `value === ""` until something is typed or
+  chosen, created by code or in markup, as their `string` type says (they
+  gave `undefined`): `ray-input`, `ray-search`, `ray-password-input`,
+  `ray-path-input`, `ray-mode-input`, `ray-textarea`, `ray-select`,
+  `ray-date-picker`, `ray-color-input`, `ray-color-picker`,
+  `ray-radio-group` and `ray-segmented-control`. A radio group with none
+  checked still submits nothing. (`ray-avatar-picker` keeps `null` and
+  `ray-combobox` its `string | string[]`.)
+
 ## [0.39.0] - 2026-12-04
 
 ### Fixed

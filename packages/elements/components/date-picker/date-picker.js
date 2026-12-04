@@ -436,7 +436,7 @@ const pickerStyles = css`
 export class RayDatePicker extends FieldControl {
   static properties = {
     ...FieldControl.fieldProperties,
-    value: { type: String },
+    value: { type: String, default: "" },
     min: { type: String },
     max: { type: String },
     placeholder: { type: String, string: "date-picker.placeholder" },
