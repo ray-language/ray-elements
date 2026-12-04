@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.38.0] - 2026-12-04
+
 ### Changed
 
 - `ray-bottom-nav native`: the system's tab bar marks the selected tab in the
