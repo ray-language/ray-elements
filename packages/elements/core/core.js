@@ -514,7 +514,6 @@ export function setPrimary(color, { el = document.documentElement, persist = el 
 export function definePrimary(color, { el = document.documentElement, persist = el === document.documentElement } = {}) {
   const rgb = parseColor(color, el);
   if (!rgb) throw new TypeError(`definePrimary: "${color}" is not a CSS color`);
-  customColors.set(el, toHex(rgb));
   const scale = shades(rgb);
   const base = toHex(rgb);
   // Filled: the color itself when white text on it reaches AA; a bright color
@@ -535,15 +534,22 @@ export function definePrimary(color, { el = document.documentElement, persist = 
   const black = contrastRatio(filled, "#000000");
   const contrast = bright || black > white ? "black" : "white";
   const ratio = contrast === "white" ? white : black;
-  scale.forEach((hex, i) => el.style.setProperty(`--ray-custom-src-${i}`, hex));
-  el.style.setProperty("--ray-custom-src-contrast", contrast === "white" ? "#ffffff" : "#000000");
-  el.style.setProperty("--ray-custom-src-filled", filled);
-  el.style.setProperty("--ray-custom-src-filled-hover", hover);
-  if (persist) store(CUSTOM_KEY, color);
+  const vars = { contrast: contrast === "white" ? "#ffffff" : "#000000", filled, "filled-hover": hover };
+  scale.forEach((hex, i) => (vars[i] = hex));
+  paintCustom(el, base, vars);
+  // Stored already worked out, so restoring it on load needs no color math
+  // (and core.js no color code: color.js stays out of bundles that never call this).
+  if (persist) store(CUSTOM_KEY, JSON.stringify({ hex: base, vars }));
   setPrimary("custom", { el, persist });
   const aa = ratio >= 4.5;
   if (!aa) console.warn(`ray-elements: definePrimary("${color}"): text on the filled shade is ${ratio.toFixed(1)}:1, below WCAG AA (4.5:1)`);
   return { shades: scale, filled, contrast, ratio, aa };
+}
+
+// The custom primary's source properties (shades, filled, text) on an element.
+function paintCustom(el, hex, vars) {
+  customColors.set(el, hex);
+  for (const k in vars) el.style.setProperty(`--ray-custom-src-${k}`, vars[k]);
 }
 
 function notifyTheme(el) {
@@ -584,9 +590,14 @@ export function onThemeChange(cb) {
   }
   const primary = load(PRIMARY_KEY);
   if (!root.hasAttribute("data-primary") && primary) {
-    // A custom primary needs its shades back, not just the attribute.
-    const custom = primary === "custom" ? load(CUSTOM_KEY) : null;
-    if (custom && parseColor(custom)) definePrimary(custom, { persist: false });
-    else if (primary !== "custom") root.setAttribute("data-primary", primary);
+    // A custom primary needs its shades back, not just the attribute: they
+    // were stored worked out by definePrimary(). An unreadable entry (older
+    // versions stored the color as given) leaves the default.
+    let custom = null;
+    try {
+      custom = primary === "custom" && JSON.parse(load(CUSTOM_KEY));
+    } catch {}
+    if (custom?.vars) paintCustom(root, custom.hex, custom.vars);
+    if (primary !== "custom" || custom?.vars) root.setAttribute("data-primary", primary);
   }
 }

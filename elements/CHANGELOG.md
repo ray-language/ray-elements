@@ -7,8 +7,25 @@ change the API.
 
 ## [Unreleased]
 
+### Changed
+
+- The color conversion code (`definePrimary`'s color math) is no longer in
+  every bundle: `core.js` only needed it to restore a stored custom primary on
+  load, and `definePrimary()` now stores the worked-out shades, so restoring
+  them needs no color math. A component alone is about 1.7 KB gzip smaller
+  (`ray-qr`: 12.9 → 11.2 KB; `ray-button` + `ray-icon`: 11.7 → 9.9 KB).
+  A custom primary stored by an older version is not restored once (the page
+  shows the default primary until `definePrimary()` runs again).
+
 ### Fixed
 
+- The raylang examples (README of the `elements` package, RAYLANG.md,
+  `bridge.ray`, the command palette and path input pages) looped with
+  `for e in ui.events()`, which does not compile (`ui.events()` is a
+  channel); they now loop on `ui.next_event()`.
+- The `ray-icon` page says that `setIcons()`, `iconNames()`,
+  `iconAliases()` and `getIcon()` come from `@raylang/elements/core`, not
+  from the `icon` subpath.
 - The text form controls give `value === ""` until something is typed or
   chosen, created by code or in markup, as their `string` type says (they
   gave `undefined`): `ray-input`, `ray-search`, `ray-password-input`,

@@ -50,8 +50,9 @@ Browse… shows only in a `std/ui` window with [the native bridge](https://eleme
 ```
 
 ```ray
-// The program's side: ui.events() through bridge.handle, then the form arrives as usual.
-for e in ui.events() {
+// The program's side: every event through bridge.handle, then the form arrives as usual.
+while (true) {
+    let e = ui.next_event()?;
     if (bridge.handle(e)) {
         continue;
     }

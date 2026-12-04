@@ -178,7 +178,8 @@ once that version is tagged):</p>
 <pre class="code"><code><span class="tk-keyword">import</span> std/ui;
 <span class="tk-keyword">import</span> elements/bridge;
 
-<span class="tk-keyword">for</span> e <span class="tk-keyword">in</span> ui.events() {
+<span class="tk-keyword">while</span> (<span class="tk-keyword">true</span>) {
+    <span class="tk-keyword">let</span> e = ui.next_event()?;
     <span class="tk-keyword">if</span> (bridge.handle(e)) {
         <span class="tk-keyword">continue</span>;   <span class="tk-comment">// a ray-elements request, already answered</span>
     }
@@ -214,7 +215,8 @@ and use <code>route()</code>, which turns an item run from the palette into the 
 
 <pre class="code"><code><span class="tk-keyword">let</span> n = bridge.system();
 bridge.menu(n, <span class="tk-string">&quot;File&quot;</span>, [ui.item(<span class="tk-string">&quot;new&quot;</span>, <span class="tk-string">&quot;New&quot;</span>, <span class="tk-string">&quot;cmd+n&quot;</span>), ui.item(<span class="tk-string">&quot;open&quot;</span>, <span class="tk-string">&quot;Open…&quot;</span>, <span class="tk-string">&quot;cmd+o&quot;</span>)])?;
-<span class="tk-keyword">for</span> raw <span class="tk-keyword">in</span> ui.events() {
+<span class="tk-keyword">while</span> (<span class="tk-keyword">true</span>) {
+    <span class="tk-keyword">let</span> raw = ui.next_event()?;
     <span class="tk-keyword">let</span> e = <span class="tk-keyword">match</span> (bridge.route(n, raw)) {
         Option.Some(e) =&gt; e,      <span class="tk-comment">// for the app</span>
         Option.None =&gt; <span class="tk-keyword">continue</span>,  <span class="tk-comment">// answered by the bridge</span>
@@ -272,7 +274,8 @@ this repo), with one entry point for the app's event loop:</li>
 <pre class="code"><code><span class="tk-keyword">import</span> std/ui;
 <span class="tk-keyword">import</span> elements/bridge;
 
-<span class="tk-keyword">for</span> e <span class="tk-keyword">in</span> ui.events() {
+<span class="tk-keyword">while</span> (<span class="tk-keyword">true</span>) {
+    <span class="tk-keyword">let</span> e = ui.next_event()?;
     <span class="tk-keyword">if</span> (bridge.handle(e)) {
         <span class="tk-keyword">continue</span>;   <span class="tk-comment">// a ray-elements request, already answered</span>
     }
@@ -479,7 +482,8 @@ elements = &quot;git+https://github.com/ray-language/elements@v0.3.0&quot;
 <span class="tk-keyword">fn</span> main() -&gt; int {
     ui.mount_embed_at(<span class="tk-string">&quot;&quot;</span>, <span class="tk-string">&quot;assets&quot;</span>).unwrap();   <span class="tk-comment">// the app's page ([native] embed)</span>
     <span class="tk-keyword">let</span> h = ui.open(<span class="tk-string">&quot;App&quot;</span>, <span class="tk-string">&quot;ray://app/index.html&quot;</span>, <span class="tk-number">960</span>, <span class="tk-number">640</span>).unwrap();
-    <span class="tk-keyword">for</span> e <span class="tk-keyword">in</span> ui.events() {
+    <span class="tk-keyword">while</span> (<span class="tk-keyword">true</span>) {
+        <span class="tk-keyword">let</span> e = ui.next_event().unwrap();
         <span class="tk-keyword">if</span> (bridge.handle(e)) {
             <span class="tk-keyword">continue</span>;
         }

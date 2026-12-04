@@ -69,13 +69,14 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
 
 ```html
 <div class="demo-caption">A file</div>
-<ray-code language="ray" filename="src/main.ray" line-numbers highlight="6-8"><script type="text/plain">
+<ray-code language="ray" filename="src/main.ray" line-numbers highlight="6-9"><script type="text/plain">
 import std/ui;
 
 fn main() -> int {
     let h = ui.open("Ray Remote", "ray://app/index.html", 960, 640).unwrap();
     // The page asks; the program answers.
-    for e in ui.events() {
+    while (true) {
+        let e = ui.next_event().unwrap();
         if let Option.Some((id, body)) = ui.as_request(e) {
             ui.reply(h, id, "pong: ${body}");
         }
