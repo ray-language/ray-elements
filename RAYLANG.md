@@ -118,7 +118,8 @@ The window: open it with `o.kind = "full_content"` and `enableRaylang()` sets
 `--ray-titlebar-height` and `--ray-titlebar-inset` (the room for the macOS
 window buttons) on `<html>`; a `ray-app-shell` then makes its header the title
 bar (taller, indented, dragging the window) or, with `layout="alt"` or no
-header, starts its navbar and main below it. `dragRegion(el)` does the same
+header, starts its navbar and main below it; a `ray-toaster` at the top
+starts below it too. `dragRegion(el)` does the same
 for any element of your own. `enableRaylang()` also keeps the window's
 background and title bar in the theme's background color (`windowColors:
 false` to opt out), and `trackEdits(form)` marks the window as edited while

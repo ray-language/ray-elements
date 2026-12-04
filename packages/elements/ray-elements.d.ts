@@ -2778,7 +2778,7 @@ export interface RayNotificationEventMap extends HTMLElementEventMap {
   /** An action button was pressed; detail.index says which (notify() runs its onClick and closes it). */
   "ray-action": CustomEvent<unknown>;
 }
-/** <ray-toaster> Created by notify() when missing; add one yourself to choose its position. A stack (newest in front, older ones peeking behind) that spreads into a list on hover or keyboard focus; on touch screens a tap expands it, a tap outside collapses it, and a sideways swipe dismisses a toast. Auto-close pauses while expanded. Full width on phones. */
+/** <ray-toaster> Created by notify() when missing; add one yourself to choose its position. A stack (newest in front, older ones peeking behind) that spreads into a list on hover or keyboard focus; on touch screens a tap expands it, a tap outside collapses it, and a sideways swipe dismisses a toast. Auto-close pauses while expanded. Full width on phones. It keeps clear of the safe-area insets and, at the top, of a full_content window's title bar (--ray-titlebar-height); --ray-toaster-offset (a CSS length, on the toaster or an ancestor) moves it further from its edge, past an app's own top or bottom bar. */
 export declare class RayToaster extends RayElement {
   /** Corner of the stack: -start/-end follow the writing direction; -left/-right are sides of the screen. */
   position: "bottom-end" | "bottom-start" | "bottom-center" | "top-end" | "top-start" | "top-center" | "bottom-right" | "bottom-left" | "top-right" | "top-left";

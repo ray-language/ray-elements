@@ -237,7 +237,8 @@ of a <code>ui.submenu</code> are listed and run like the others, under their pat
 <code>--ray-titlebar-height</code> and <code>--ray-titlebar-inset</code> (the room for the macOS
 window buttons) on <code>&lt;html&gt;</code>; a <code>ray-app-shell</code> then makes its header the title
 bar (taller, indented, dragging the window) or, with <code>layout=&quot;alt&quot;</code> or no
-header, starts its navbar and main below it. <code>dragRegion(el)</code> does the same
+header, starts its navbar and main below it; a <code>ray-toaster</code> at the top
+starts below it too. <code>dragRegion(el)</code> does the same
 for any element of your own. <code>enableRaylang()</code> also keeps the window's
 background and title bar in the theme's background color (<code>windowColors: false</code> to opt out), and <code>trackEdits(form)</code> marks the window as edited while
 the form differs from what was saved:</p>
