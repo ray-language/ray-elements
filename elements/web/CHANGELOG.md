@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- On a touch screen (`pointer: coarse`) `ray-button`, `ray-icon-button`,
+  `ray-checkbox`, `ray-switch` and `ray-radio` take taps in a 44px area
+  around them when they are smaller (a `size="xs"` icon button, a
+  checkbox's box), without growing or moving anything. The size is the new
+  token `--ray-touch-target`.
+
 ## [0.40.0] - 2026-12-04
 
 ### Added

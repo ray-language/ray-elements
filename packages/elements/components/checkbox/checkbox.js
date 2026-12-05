@@ -41,6 +41,18 @@ export const checkStyles = css`
     cursor: pointer;
   }
   .control:disabled { cursor: not-allowed; }
+  /* On a touch screen the input takes taps in --ray-touch-target around the
+     box, when smaller, without growing it. A checkbox keeps its own size
+     with only insets: width and height are set. */
+  @media (pointer: coarse) {
+    .control {
+      --_t: var(--ray-touch-target, 44px);
+      inset-block: min(0px, calc(50% - var(--_t) / 2)) auto;
+      inset-inline: min(0px, calc(50% - var(--_t) / 2)) auto;
+      width: max(100%, var(--_t));
+      height: max(100%, var(--_t));
+    }
+  }
   .indicator {
     display: inline-flex;
     align-items: center;
