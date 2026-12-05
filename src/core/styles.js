@@ -73,6 +73,9 @@ export function applyGradient(el, spec) {
 /**
  * Size scale on the host: --_h (control height), --_fs (font size),
  * --_px (horizontal padding), --_gap. Default `sm`, like Mantine.
+ * --_ifs is the size of the text typed in a field: --_fs, but at least 16px
+ * on a touch screen, where iOS zooms the page into a focused field whose
+ * text is smaller.
  */
 export const sizeStyles = css`
   :host {
@@ -85,6 +88,8 @@ export const sizeStyles = css`
   :host([size="md"]) { --_h: var(--ray-control-height-md); --_fs: var(--ray-font-size-md); --_px: 1.375rem; }
   :host([size="lg"]) { --_h: var(--ray-control-height-lg); --_fs: var(--ray-font-size-lg); --_px: 1.625rem; --_gap: var(--ray-space-3); }
   :host([size="xl"]) { --_h: var(--ray-control-height-xl); --_fs: var(--ray-font-size-xl); --_px: 2rem; --_gap: var(--ray-space-3); }
+  :host { --_ifs: var(--_fs); }
+  @media (pointer: coarse) { :host { --_ifs: max(var(--_fs), 16px); } }
 `;
 
 /** Radius on the host: --_r. Default: the system-wide --ray-radius-default. */
