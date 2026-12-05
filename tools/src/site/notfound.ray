@@ -27,6 +27,7 @@ pub fn render() -> Page {
 <a href="getting-started.html"><b>Get started</b><span>Install it, load it, theme it</span></a>
 <a href="foundations.html"><b>Foundations</b><span>Colors, type, spacing, motion</span></a>
 <a href="extending.html"><b>Extending</b><span>Components of your own</span></a>
+<a href="mobile.html"><b>Mobile</b><span>Phones first</span></a>
 <a href="charts.html"><b>Charts</b><span>Chart libraries, themed</span></a>
 </nav>
 </section>

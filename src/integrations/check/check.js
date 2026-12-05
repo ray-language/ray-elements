@@ -22,6 +22,7 @@ export const RULES = {
   "missing-label": "an icon-only button without its accessible name",
   "no-filled-icon": "filled on an icon that has no filled version (the outline one is drawn)",
   "literal-color": "a literal color in CSS instead of a token",
+  "viewport-zoom": "a viewport meta that blocks pinch zoom (maximum-scale, user-scalable=no)",
 };
 
 const GLOBAL = new Set([
@@ -139,6 +140,7 @@ export function checkMarkup(source, { manifest, icons, filledIcons, allow = {}, 
     for (const a of tok.attrs) {
       attributeChecks(a, tok, el, parent, language, iconSet, allow, report);
     }
+    if (tok.name.toLowerCase() === "meta") viewport(tok, report);
     if (el?.tag === "ray-icon-button") {
       const named = tok.attrs.some((a) => ["label", "aria-label", "aria-labelledby"].includes(normalize(a.name, language).name));
       if (!named) report(tok.pos, "error", "missing-label", `<${tok.name}> needs a label: it is the button's accessible name (and its tooltip)`);
@@ -247,6 +249,21 @@ function attributeChecks(a, tok, el, parent, language, icons, allow, report) {
   // "none" (or nothing) draws no icon: a blank that keeps the alignment.
   if (attr.icon && icons && a.value !== "" && a.value !== "none" && !icons.has(a.value)) {
     report(a.pos, "warning", "unknown-icon", `no icon named "${a.value}"${hint(a.value, [...icons], "icons")} (register it with setIcons)`);
+  }
+}
+
+// The usual cure for iOS zooming into a focused field, which the fields no
+// longer need (their text is 16px or more on a touch screen), and a barrier:
+// it takes pinch zoom away from the reader (WCAG 1.4.4, 200%).
+function viewport(tok, report) {
+  const attr = (n) => tok.attrs.find((a) => a.name.toLowerCase() === n);
+  const content = attr("content");
+  if (attr("name")?.value?.toLowerCase() !== "viewport" || !content?.value || content.dynamic) return;
+  const blocked = content.value.split(/[,;]/).map((p) => p.split("=").map((s) => s.trim().toLowerCase())).filter(([k, v]) =>
+    (k === "user-scalable" && (v === "no" || v === "0")) || (k === "maximum-scale" && Number(v) < 2));
+  if (blocked.length) {
+    const what = blocked.map(([k, v]) => `${k}=${v}`).join(", ");
+    report(content.pos, "warning", "viewport-zoom", `${what} blocks pinch zoom: remove it (the ray-elements fields keep their text at 16px on a touch screen, so iOS does not zoom into them)`);
   }
 }
 

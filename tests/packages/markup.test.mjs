@@ -117,6 +117,19 @@ test("filled: a warning when the icon has no filled version", () => {
   assert.deepEqual(checkMarkup(src, { manifest, icons: ["star", "search"], file: "a.html" }), [], "not checked without filledIcons");
 });
 
+test("viewport-zoom: a viewport meta that blocks pinch zoom", () => {
+  const meta = (content) => rules(`<meta name="viewport" content="${content}">`);
+  assert.deepEqual(meta("width=device-width, initial-scale=1, viewport-fit=cover"), []);
+  assert.deepEqual(meta("width=device-width, initial-scale=1, maximum-scale=5"), []);
+  assert.deepEqual(meta("width=device-width, initial-scale=1, maximum-scale=1"), ["1:viewport-zoom"]);
+  assert.deepEqual(meta("width=device-width, user-scalable=no"), ["1:viewport-zoom"]);
+  assert.deepEqual(meta("width=device-width,maximum-scale=1.0,user-scalable=0"), ["1:viewport-zoom"]);
+  assert.deepEqual(rules(`<meta name="description" content="maximum-scale=1">`), []);
+  const [d] = checkMarkup(`<meta name="viewport" content="width=device-width, maximum-scale=1">`, { manifest });
+  assert.equal(d.severity, "warning");
+  assert.match(d.message, /maximum-scale=1 blocks pinch zoom/);
+});
+
 test("the command: files, setIcons, JSON and the exit status", () => {
   const dir = mkdtempSync(join(tmpdir(), "ray-elements-check-"));
   try {
