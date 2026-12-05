@@ -648,6 +648,12 @@ blur = "4px"
 ring-width = "2px"
 ring-offset = "2px"
 
+# The smallest area a finger can tap (Apple's 44pt). On a touch screen
+# (pointer: coarse) a smaller button, checkbox, radio or switch takes taps
+# in this area around it, without growing.
+[touch]
+target = "44px"
+
 [duration]
 fast = "120ms"
 base = "200ms"

@@ -424,3 +424,41 @@ T.test("text form controls: value is \"\" before any input, created by code or i
   box.remove();
   empty.remove();
 });
+
+T.test("touch targets: on a touch screen small controls take taps in 44px around them, without growing", async (T) => {
+  await Promise.all(["ray-button", "ray-icon-button", "ray-checkbox", "ray-switch", "ray-radio"].map((t) => customElements.whenDefined(t)));
+  // The page has a mouse: apply the components' (pointer: coarse) rules by hand.
+  const coarse = (el) => {
+    const rules = el.shadowRoot.adoptedStyleSheets.flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSMediaRule && r.conditionText.includes("pointer: coarse"));
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(rules.flatMap((r) => [...r.cssRules].map((c) => c.cssText)).join("\n"));
+    el.shadowRoot.adoptedStyleSheets = [...el.shadowRoot.adoptedStyleSheets, sheet];
+  };
+  const cases = [
+    ["ray-button", `<ray-button size="xs">Go</ray-button>`, ".button"],
+    ["ray-icon-button", `<ray-icon-button size="xs" label="Close"><ray-icon name="x"></ray-icon></ray-icon-button>`, ".button"],
+    ["ray-checkbox", `<ray-checkbox></ray-checkbox>`, ".inner"],
+    ["ray-switch", `<ray-switch></ray-switch>`, ".inner"],
+    ["ray-radio", `<ray-radio value="a"></ray-radio>`, ".indicator"],
+  ];
+  for (const [tag, html, part] of cases) {
+    const box = await mount(`<div style="display: inline-block; padding: 40px">${html}</div>`);
+    const el = box.querySelector(tag);
+    await el.updateComplete;
+    el.scrollIntoView({ block: "center", inline: "center" });
+    const r = inner(el, part).getBoundingClientRect();
+    // Just inside the area: (44 - size) / 2 around it, less a pixel.
+    const reach = (size) => Math.max(2, (44 - size) / 2 - 1);
+    const above = [r.left + r.width / 2, r.top - reach(r.height)];
+    const before = [r.left - reach(r.width), r.top + r.height / 2];
+    T.ok(r.height < 44, `${tag}: smaller than the target (${r.height}px)`);
+    T.ok(document.elementFromPoint(...above) !== el, `${tag}: with a mouse, a tap just above misses it`);
+    coarse(el);
+    T.eq(document.elementFromPoint(...above), el, `${tag}: on a touch screen, just above`);
+    // Wider than the target (a labeled button): no wider area.
+    T.eq(document.elementFromPoint(...before) === el, r.width < 44, `${tag}: on a touch screen, just before (width ${r.width}px)`);
+    const after = inner(el, part).getBoundingClientRect();
+    T.eq([after.width, after.height].join(), [r.width, r.height].join(), `${tag}: same size`);
+    box.remove();
+  }
+});
