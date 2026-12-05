@@ -7,6 +7,15 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- The Mobile guide (`MOBILE.md`, mobile.html on the site): mobile first,
+  what the components do on a phone, the viewport meta, and the sizes,
+  spacing and layout to use; and a "Phones" section in `llms.txt`.
+- `ray-elements check` warns about a viewport meta with `maximum-scale`
+  under 2 or `user-scalable=no` (rule `viewport-zoom`): they block pinch
+  zoom.
+
 ## [0.40.0] - 2026-12-04
 
 ### Added
