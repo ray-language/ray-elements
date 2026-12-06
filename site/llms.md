@@ -181,7 +181,9 @@ green a check, red an error, yellow a warning, others info).
   `oklch(55% 0.2 290)`, `color(display-p3 …)`…; builds the ten shades in
   sRGB and checks contrast), `onThemeChange(cb)`. `<ray-theme-toggle>` is the switch.
 - App-wide defaults for a component: `configure({ defaults: { "ray-button":
-  { variant: "light" } } })`.
+  { variant: "light" } } })`. They fill what the markup and code leave unset,
+  also on the elements already on the page (the HTML's, connected when the
+  components are defined): calling it from the app's module is enough.
 - Surfaces: `--ray-background` (the page), `--ray-card` (cards, dialogs,
   drawers), `--ray-sidebar` (the app's frame: `ray-sidebar`, and your own
   header or status bar), `--ray-subtle` (the same quiet step for any
