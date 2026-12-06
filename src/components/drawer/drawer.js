@@ -23,17 +23,20 @@ const styles = css`
      them, so its background runs under the bars and its content stays clear;
      a bottom drawer stops under the status bar. A floating drawer moves away
      from them instead. --_it/--_ir/--_ib/--_il: the panel's insets;
-     --_pt/--_pr/--_pb/--_pl: its padding. */
+     --_pt/--_pr/--_pb/--_pl: its padding. The on-screen keyboard
+     (--ray-keyboard-inset, core/keyboard.js) raises the bottom edge: a
+     bottom drawer rises with it, a side drawer ends above it. */
   :host {
     display: contents; --_size: 27.5rem; --_r: 0px; --ray-surface: var(--ray-card);
     --_st: env(safe-area-inset-top, 0px); --_sr: env(safe-area-inset-right, 0px);
     --_sb: env(safe-area-inset-bottom, 0px); --_sl: env(safe-area-inset-left, 0px);
-    --_it: 0px; --_ir: 0px; --_ib: 0px; --_il: 0px;
+    --_kb: var(--ray-keyboard-inset, 0px);
+    --_it: 0px; --_ir: 0px; --_ib: var(--_kb); --_il: 0px;
   }
   :host([floating]) {
     --_r: var(--ray-radius-lg);
     --_it: calc(var(--ray-space-3) + var(--_st)); --_ir: calc(var(--ray-space-3) + var(--_sr));
-    --_ib: calc(var(--ray-space-3) + var(--_sb)); --_il: calc(var(--ray-space-3) + var(--_sl));
+    --_ib: calc(var(--ray-space-3) + max(var(--_sb), var(--_kb))); --_il: calc(var(--ray-space-3) + var(--_sl));
   }
   dialog:focus { outline: none; }
   dialog {
@@ -58,7 +61,7 @@ const styles = css`
      of the screen. A side drawer: full height, padded at the top, the bottom
      and its outer side. */
   dialog {
-    --_pt: var(--_st); --_pb: var(--_sb); --_pl: 0px; --_pr: var(--_sr);
+    --_pt: var(--_st); --_pb: max(0px, var(--_sb) - var(--_kb)); --_pl: 0px; --_pr: var(--_sr);
     inset: var(--_it) var(--_ir) var(--_ib) auto; /* physical */
     width: min(calc(var(--_size) + var(--_pl) + var(--_pr)), calc(100vw - var(--_il) - var(--_ir)));
     height: calc(100dvh - var(--_it) - var(--_ib));
@@ -100,7 +103,7 @@ const styles = css`
     --_from: translateY(-100%);
   }
   :host([position="bottom"]) dialog, :host([position="bottom"]) dialog:dir(rtl) {
-    --_pt: 0px; --_pb: var(--_sb); --_pl: var(--_sl); --_pr: var(--_sr);
+    --_pt: 0px; --_pb: max(0px, var(--_sb) - var(--_kb)); --_pl: var(--_sl); --_pr: var(--_sr);
     inset: auto var(--_ir) var(--_ib) var(--_il); /* physical */
     width: calc(100vw - var(--_il) - var(--_ir));
     height: min(calc(var(--_size) + var(--_pb)), calc(100dvh - max(var(--_it), var(--_st)) - var(--_ib)));

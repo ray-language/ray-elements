@@ -1242,6 +1242,55 @@ T.test("drawer: clear of the safe areas (finding #516)", async (T) => {
   box.remove();
 });
 
+T.test("drawer: rises with the on-screen keyboard (finding #570)", async (T) => {
+  await customElements.whenDefined("ray-drawer");
+  const { keyboardInset } = await import("../../src/core/keyboard.js");
+  T.eq(keyboardInset({ height: 500, offsetTop: 0, scale: 1 }, 800), 300, "what the visual viewport leaves out at the bottom");
+  T.eq(keyboardInset({ height: 500, offsetTop: 100, scale: 1 }, 800), 200, "less what it is scrolled down");
+  T.eq(keyboardInset({ height: 400, offsetTop: 0, scale: 2 }, 800), 0, "a zoomed page is not a keyboard");
+  T.eq(keyboardInset({ height: 780, offsetTop: 0, scale: 1 }, 800), 0, "nor a few px");
+  T.eq(keyboardInset(null, 800), 0, "no visual viewport");
+  T.eq(document.documentElement.style.getPropertyValue("--ray-keyboard-inset"), "", "unset without a keyboard");
+  const safe = "--_st: 40px; --_sr: 0px; --_sb: 30px; --_sl: 0px";
+  const box = await mount(`<ray-drawer label="Sheet" position="bottom" size="content" style="${safe}"><div style="height: 5000px"></div></ray-drawer>
+    <ray-drawer label="Side" style="${safe}"><p>x</p></ray-drawer>
+    <ray-drawer label="Floating" position="bottom" floating style="${safe}"><p>x</p></ray-drawer>`);
+  const [sheet, side, floating] = box.querySelectorAll("ray-drawer");
+  const near = (got, want, msg) => T.ok(Math.abs(got - want) <= 1, `${msg}: ${got}, want ${want}`);
+  const kb = 300;
+  document.documentElement.style.setProperty("--ray-keyboard-inset", `${kb}px`);
+  try {
+    sheet.show();
+    await T.settle();
+    let r = sheet.dialog.getBoundingClientRect();
+    near(r.bottom, window.innerHeight - kb, "a bottom sheet sits on the keyboard");
+    near(r.top, 40, "and stops under the status bar, shorter");
+    T.eq(getComputedStyle(sheet.dialog).paddingBottom, "0px", "the home indicator is under the keyboard: no padding");
+    document.documentElement.style.removeProperty("--ray-keyboard-inset");
+    await T.settle();
+    r = sheet.dialog.getBoundingClientRect();
+    near(r.bottom, window.innerHeight, "back on the bottom edge when it goes");
+    T.eq(getComputedStyle(sheet.dialog).paddingBottom, "30px");
+    document.documentElement.style.setProperty("--ray-keyboard-inset", `${kb}px`);
+    sheet.open = false;
+    await T.settle();
+    side.show();
+    await T.settle();
+    near(side.dialog.getBoundingClientRect().bottom, window.innerHeight - kb, "a side drawer ends above it");
+    side.open = false;
+    await T.settle();
+    floating.show();
+    await T.settle();
+    const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75;
+    near(window.innerHeight - floating.dialog.getBoundingClientRect().bottom, gap + kb, "a floating one keeps its gap above it");
+    floating.open = false;
+    await T.settle();
+  } finally {
+    document.documentElement.style.removeProperty("--ray-keyboard-inset");
+    box.remove();
+  }
+});
+
 T.test("drawer: size=content fits a bottom sheet to its content, up to the viewport", async (T) => {
   await customElements.whenDefined("ray-drawer");
   const box = await mount(`<ray-drawer label="Go to a date" position="bottom" size="content"><div style="height: 120px"></div></ray-drawer>

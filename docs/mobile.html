@@ -59,6 +59,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../src/core/icons.js" fetchpriority="low">
 <link rel="modulepreload" href="../src/core/strings.js" fetchpriority="low">
 <link rel="modulepreload" href="../src/core/color.js" fetchpriority="low">
+<link rel="modulepreload" href="../src/core/keyboard.js" fetchpriority="low">
 <link rel="modulepreload" href="../src/core/taper.js" fetchpriority="low">
 <link rel="modulepreload" href="../src/core/direction.js" fetchpriority="low">
 <script type="module" blocking="render">import "../src/components/icon-button/icon-button.js"; import "../src/components/select/select.js"; import "../src/components/icon/icon.js"; import "../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
@@ -168,6 +169,13 @@ then two from <code>sm</code>, four from <code>lg</code>, measured on the grid i
 <li><strong>Safe areas.</strong> <code>ray-app-bar</code>, <code>ray-bottom-nav</code>, <code>ray-drawer</code> and
 <code>ray-toaster</code> keep clear of the notch and the home indicator (with
 <code>viewport-fit=cover</code>, below).</li>
+<li><strong>The keyboard.</strong> iOS lays the on-screen keyboard over the page without
+resizing it, so whatever is fixed to the bottom ends up behind it. While
+it shows, ray-elements sets <code>--ray-keyboard-inset</code> on <code>&lt;html&gt;</code> (how much of
+the bottom it covers, measured with <code>visualViewport</code>), and <code>ray-drawer</code>
+uses it: a bottom sheet with fields rises with the keyboard, a side drawer
+ends above it. Android resizes the page instead, so there the variable
+stays unset and nothing needs to move.</li>
 </ul>
 
 <h2 id="the-page">The page</h2>
@@ -288,6 +296,10 @@ the phone knows:</p>
 <p>A text field of your own (not a ray-elements one) needs the 16px itself:
 <code>font-size: max(16px, 1em)</code>.</p>
 
+<p>A bar or panel of your own fixed to the bottom, with a field in it (a chat's
+composer), rises over the keyboard with the same variable:</p>
+
+<pre class="code"><code>.composer { <span class="tk-attr">position</span>: fixed; <span class="tk-attr">inset-inline</span>: <span class="tk-number">0</span>; <span class="tk-attr">bottom</span>: var(--ray-keyboard-inset, <span class="tk-number">0px</span>); }</code></pre>
 <h2 id="a-checklist">A checklist</h2>
 <ul>
 <li>The viewport meta above, without <code>maximum-scale</code> or <code>user-scalable</code>.</li>

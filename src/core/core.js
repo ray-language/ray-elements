@@ -5,6 +5,8 @@
 import { getIcon, mirrorsInRtl, onIconsChange } from "./icons.js";
 import { getString, onStringsChange } from "./strings.js";
 import { parseColor, shades, contrastRatio, toHex, toOklch } from "./color.js";
+// Sets --ray-keyboard-inset while the on-screen keyboard covers the page.
+import "./keyboard.js";
 
 export { setIcons, getIcon, iconNames, iconAliases } from "./icons.js";
 export { setStrings, getString, stringKeys, langOf, defineStrings } from "./strings.js";

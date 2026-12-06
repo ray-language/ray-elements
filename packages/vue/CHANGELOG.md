@@ -7,6 +7,20 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `--ray-keyboard-inset` on `<html>`: how much of the bottom of the page the
+  on-screen keyboard covers (iOS lays it over the page), measured with
+  `visualViewport`; unset when nothing does. For bars of your own fixed to
+  the bottom; the Mobile guide shows how.
+
+### Fixed
+
+- `ray-drawer` stayed behind the iOS keyboard: a bottom sheet with fields
+  (`position="bottom"`) showed only its header once a field took focus. Its
+  bottom edge now rises with the keyboard (the sheet gets shorter and its
+  body scrolls), and a side drawer ends above it.
+
 ## [0.42.0] - 2026-12-06
 
 ### Added

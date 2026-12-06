@@ -2056,7 +2056,7 @@ export interface RayDialogEventMap extends HTMLElementEventMap {
 }
 
 // --- Drawer (drawer)
-/** <ray-drawer> Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them. */
+/** <ray-drawer> Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them. The on-screen keyboard (--ray-keyboard-inset, set on <html> while it covers the page: iOS) raises its bottom edge: a bottom sheet with fields rises with it, shorter, and a side drawer ends above it. */
 export declare class RayDrawer extends RayElement {
   /** Shown. */
   open: boolean | undefined;
