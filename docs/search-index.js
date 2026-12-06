@@ -231,6 +231,21 @@ export default [
     "icon": "layers"
   },
   {
+    "label": "QR scanner (QR reader, Barcode scanner, Code scanner, Camera)",
+    "group": "Components · Inputs",
+    "description": "Reads a QR code with the camera (redeem a gift card, check a ticket, pair a device): the camera's picture with a guide, and the code's text in ray-scan. The counterpart of ray-qr. Its own decoder, no dependencies (about 8 KB gzip with the element, only where imported), or the system's BarcodeDetector where there is one; decodeQr() reads any image.",
+    "href": "components/qr-scanner.html",
+    "keywords": [
+      "qr-scanner",
+      "qr reader",
+      "barcode scanner",
+      "code scanner",
+      "camera",
+      "ray-qr-scanner"
+    ],
+    "icon": "layers"
+  },
+  {
     "label": "Radio group",
     "group": "Components · Inputs",
     "description": "One choice among options: ray-radio (or ray-radio-card) elements inside a ray-radio-group, which is the form control.",

@@ -3204,6 +3204,43 @@
       ]
     },
     {
+      "name": "ray-qr-scanner",
+      "description": "Uses the page's camera (getUserMedia): https or localhost in a browser; in a raylang app on iOS the webview's, with NSCameraUsageDescription in [app.plist] (the system asks once; raylang 1.27.125+ plays the picture inside the page). Android's raylang shell does not grant the camera yet: ray-error with reason \"unavailable\". The camera turns off when inactive, when the page is hidden and after a read (unless continuous). Show what the code holds as text too, and offer typing it: not everyone can scan.",
+      "attributes": [
+        {
+          "name": "active",
+          "description": "The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read.",
+          "valueSet": "v"
+        },
+        {
+          "name": "facing",
+          "description": "The camera: environment (the back one, for codes) or user (the front one, shown mirrored).",
+          "values": [
+            {
+              "name": "environment"
+            },
+            {
+              "name": "user"
+            }
+          ]
+        },
+        {
+          "name": "continuous",
+          "description": "Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it.",
+          "valueSet": "v"
+        },
+        {
+          "name": "torch",
+          "description": "The flashlight, where the camera has one (its button shows then).",
+          "valueSet": "v"
+        },
+        {
+          "name": "label",
+          "description": "Its accessible name (default \"QR code scanner\", translated): say what to scan."
+        }
+      ]
+    },
+    {
       "name": "ray-radio-group",
       "description": "Arrow keys move the selection, Tab enters and leaves the group.",
       "attributes": [

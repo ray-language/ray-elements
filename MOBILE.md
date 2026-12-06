@@ -116,6 +116,10 @@ the phone knows:
 <ray-input label="Code" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="done"></ray-input>
 ```
 
+To read a code (a gift card, a ticket), `<ray-qr-scanner>` uses the camera
+of the page; in a raylang app on iOS it needs `NSCameraUsageDescription` in
+`[app.plist]`. Always offer typing the code too.
+
 A text field of your own (not a ray-elements one) needs the 16px itself:
 `font-size: max(16px, 1em)`.
 

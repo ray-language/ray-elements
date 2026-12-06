@@ -1,0 +1,168 @@
+// page: docs/components/all.html
+//
+// ray-qr-scanner in the real webview: the decoder against our own encoder
+// (turned, scaled, mirrored, damaged, in shade), readFrame on a picture, and
+// the element with a stand-in camera (a canvas's stream): it reads, fires
+// ray-scan and turns the camera off; denied and missing cameras.
+
+const T = window.__rayTest;
+await customElements.whenDefined("ray-qr-scanner");
+const { qrMatrix } = await import("../../src/components/qr/qr.js");
+const { decodeQr } = await import("../../src/core/qr-decode.js");
+
+async function mount(html) {
+  const box = document.createElement("div");
+  box.innerHTML = html;
+  document.body.append(box);
+  await T.settle();
+  return box;
+}
+
+// A code drawn on a canvas: `px` a module, turned `angle` degrees, mirrored,
+// with a light-to-dark wash across it.
+function draw(text, { ecc = "M", px = 5, angle = 0, mirror = false, wash = false, size = 360, damage = 0 } = {}) {
+  const m = qrMatrix(text, { ecc });
+  for (let i = 0; i < damage; i++) {
+    const x = 9 + (i % 6);
+    const y = 9 + Math.floor(i / 6);
+    if (x < m.size - 8 && y < m.size - 8) m.modules[y][x] = !m.modules[y][x];
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext("2d");
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, size, size);
+  g.translate(size / 2, size / 2);
+  g.rotate((angle * Math.PI) / 180);
+  if (mirror) g.scale(-1, 1);
+  g.translate((-m.size * px) / 2, (-m.size * px) / 2);
+  g.fillStyle = "#111";
+  for (let y = 0; y < m.size; y++) for (let x = 0; x < m.size; x++) if (m.modules[y][x]) g.fillRect(x * px, y * px, px, px);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (wash) {
+    const grad = g.createLinearGradient(0, 0, size, 0);
+    grad.addColorStop(0, "rgb(255 255 255 / 0.35)");
+    grad.addColorStop(1, "rgb(0 0 0 / 0.45)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+  }
+  return { canvas, data: g.getImageData(0, 0, size, size), matrix: m };
+}
+
+T.test("qr decoder: reads what the encoder writes, every mode and level", async (T) => {
+  const texts = [
+    ["HELLO WORLD", "Q"],
+    ["01234567890123456789", "L"],
+    ["https://elements.raylang.dev/components/qr-scanner", "M"],
+    ["Tarjeta de regalo: 50 % en corte ✂ — ñandú", "H"],
+    ["GC-".repeat(60), "M"],
+  ];
+  for (const [text, ecc] of texts) {
+    const { data, matrix } = draw(text, { ecc, px: 3, size: 520 });
+    const found = decodeQr(data);
+    T.eq(found?.text, text, `v${matrix.version} ${matrix.ecc}: ${text.slice(0, 24)}`);
+    T.eq(found?.version, matrix.version, "its version");
+    T.eq(found?.ecc, matrix.ecc, "and level");
+  }
+  const utf = decodeQr(draw("ñ✂").data);
+  T.eq([...utf.bytes].join(), [...new TextEncoder().encode("ñ✂")].join(), "the bytes of a byte segment");
+});
+
+T.test("qr decoder: turned, mirrored, in shade, damaged; nothing where there is no code", async (T) => {
+  const text = "https://giftcard.example/redeem/8F3K-22QX";
+  for (const angle of [0, 17, 45, 90, 180, 263]) T.eq(decodeQr(draw(text, { angle }).data)?.text, text, `turned ${angle}°`);
+  T.eq(decodeQr(draw(text, { mirror: true }).data)?.text, text, "mirrored");
+  T.eq(decodeQr(draw(text, { wash: true }).data)?.text, text, "a wash of light and shade across it");
+  T.eq(decodeQr(draw(text, { ecc: "H", damage: 30 }).data)?.text, text, "30 modules wrong: the error correction repairs them");
+  const found = decodeQr(draw(text).data);
+  T.eq(found.corners.length, 4, "its corners in the image");
+  const blank = document.createElement("canvas").getContext("2d").createImageData(200, 200);
+  T.eq(decodeQr(blank), null, "a blank picture");
+  T.eq(decodeQr({ data: [], width: 0, height: 0 }), null, "no picture");
+});
+
+T.test("qr-scanner: readFrame reads a picture; ray-qr's PNG round trip", async (T) => {
+  const box = await mount(`<ray-qr-scanner></ray-qr-scanner><ray-qr size="lg" value="GIFT-8F3K-22QX"></ray-qr>`);
+  const [scanner, qr] = box.children;
+  T.eq(scanner.getAttribute("role"), "region");
+  T.eq(scanner.getAttribute("aria-label"), "QR code scanner");
+  T.eq(scanner.scanning, false, "off until active");
+  const img = await createImageBitmap(await qr.toPNG());
+  T.eq((await scanner.readFrame(img))?.text, "GIFT-8F3K-22QX", "a picture of the code");
+  T.eq((await scanner.readFrame(draw("ImageData too").data))?.text, "ImageData too", "ImageData");
+  box.remove();
+});
+
+// The camera: a canvas's stream instead of getUserMedia.
+async function withCamera(impl, fn) {
+  const md = navigator.mediaDevices;
+  const had = Boolean(md);
+  const original = md?.getUserMedia;
+  if (!had) Object.defineProperty(navigator, "mediaDevices", { value: {}, configurable: true });
+  navigator.mediaDevices.getUserMedia = impl;
+  try {
+    await fn();
+  } finally {
+    if (had) navigator.mediaDevices.getUserMedia = original;
+    else delete navigator.mediaDevices;
+  }
+}
+
+T.test("qr-scanner: active reads the camera, fires ray-scan and turns it off", async (T) => {
+  const { canvas } = draw("TICKET-0042", { px: 6, size: 400 });
+  const tracks = [];
+  let asked = null;
+  await withCamera(async (constraints) => {
+    asked = constraints;
+    const stream = canvas.captureStream(10);
+    tracks.push(...stream.getTracks());
+    // A canvas stream paints only on change: keep it moving.
+    const g = canvas.getContext("2d");
+    const tick = setInterval(() => { g.fillStyle = "rgb(255 255 255 / 0.01)"; g.fillRect(0, 0, 1, 1); }, 50);
+    stream.getTracks()[0].addEventListener("ended", () => clearInterval(tick));
+    setTimeout(() => clearInterval(tick), 8000);
+    return stream;
+  }, async () => {
+    const box = await mount(`<ray-qr-scanner label="Scan the ticket"></ray-qr-scanner>`);
+    const scanner = box.firstElementChild;
+    T.eq(scanner.getAttribute("aria-label"), "Scan the ticket");
+    const read = new Promise((resolve, reject) => {
+      scanner.addEventListener("ray-scan", (e) => resolve(e.detail), { once: true });
+      setTimeout(() => reject(new Error("no ray-scan in 6 s")), 6000);
+    });
+    scanner.active = true;
+    await T.settle();
+    T.eq(asked?.video?.facingMode?.ideal, "environment", "the back camera");
+    const detail = await read;
+    T.eq(detail.text, "TICKET-0042", "the code's text");
+    await T.settle();
+    T.eq(scanner.active, false, "one read: inactive");
+    T.eq(scanner.scanning, false, "the camera off");
+    T.ok(tracks.length && tracks.every((t) => t.readyState === "ended"), "its tracks stopped");
+    T.eq(scanner.video.srcObject, null);
+    box.remove();
+  });
+});
+
+T.test("qr-scanner: a denied or missing camera says so and fires ray-error", async (T) => {
+  await withCamera(() => Promise.reject(new DOMException("no", "NotAllowedError")), async () => {
+    const box = await mount(`<ray-qr-scanner></ray-qr-scanner>`);
+    const scanner = box.firstElementChild;
+    const err = new Promise((r) => scanner.addEventListener("ray-error", (e) => r(e.detail), { once: true }));
+    scanner.active = true;
+    const detail = await err;
+    T.eq(detail.reason, "denied");
+    T.eq(scanner.getAttribute("data-state"), "denied");
+    T.ok(scanner.shadowRoot.querySelector(".status").textContent.includes("not allowed"), "the box says it");
+    T.eq(scanner.scanning, false);
+    box.remove();
+  });
+  await withCamera(() => Promise.reject(new DOMException("none", "NotFoundError")), async () => {
+    const box = await mount(`<ray-qr-scanner active></ray-qr-scanner>`);
+    const scanner = box.firstElementChild;
+    for (let i = 0; i < 20 && !scanner.hasAttribute("data-state"); i++) await new Promise((r) => setTimeout(r, 10));
+    await new Promise((r) => setTimeout(r, 30));
+    T.eq(scanner.getAttribute("data-state"), "unavailable", "no camera");
+    box.remove();
+  });
+});

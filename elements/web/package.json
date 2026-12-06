@@ -124,6 +124,10 @@
       "types": "./ray-elements.d.ts",
       "default": "./components/path-input/path-input.js"
     },
+    "./qr-scanner": {
+      "types": "./ray-elements.d.ts",
+      "default": "./components/qr-scanner/qr-scanner.js"
+    },
     "./radio": {
       "types": "./ray-elements.d.ts",
       "default": "./components/radio/radio.js"

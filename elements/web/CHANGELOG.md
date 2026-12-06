@@ -7,6 +7,17 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-qr-scanner`: reads a QR code with the camera, the counterpart of
+  `ray-qr`. The camera's picture with a guide, the code's text in
+  `ray-scan`, the camera off after a read (or `continuous`), a flashlight
+  button where the camera has one, `ray-error` when the camera is denied or
+  missing. Its own decoder, no dependencies, where the system has no
+  `BarcodeDetector` (Safari, iOS); `decodeQr(imageData)` reads any picture
+  and `readFrame()` a photo. In a raylang app on iOS it needs
+  `NSCameraUsageDescription` in `[app.plist]`.
+
 ## [0.42.0] - 2026-12-06
 
 ### Added

@@ -285,6 +285,10 @@ the phone knows:</p>
 
 <pre class="code"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-input</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Email&quot;</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;email&quot;</span> <span class="tk-attr">autocomplete</span>=<span class="tk-string">&quot;email&quot;</span> <span class="tk-attr">enterkeyhint</span>=<span class="tk-string">&quot;next&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-input</span><span class="tk-punctuation">&gt;</span>
 <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-input</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Code&quot;</span> <span class="tk-attr">inputmode</span>=<span class="tk-string">&quot;numeric&quot;</span> <span class="tk-attr">autocomplete</span>=<span class="tk-string">&quot;one-time-code&quot;</span> <span class="tk-attr">enterkeyhint</span>=<span class="tk-string">&quot;done&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-input</span><span class="tk-punctuation">&gt;</span></code></pre>
+<p>To read a code (a gift card, a ticket), <code>&lt;ray-qr-scanner&gt;</code> uses the camera
+of the page; in a raylang app on iOS it needs <code>NSCameraUsageDescription</code> in
+<code>[app.plist]</code>. Always offer typing the code too.</p>
+
 <p>A text field of your own (not a ray-elements one) needs the 16px itself:
 <code>font-size: max(16px, 1em)</code>.</p>
 

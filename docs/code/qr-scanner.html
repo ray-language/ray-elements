@@ -1,0 +1,111 @@
+<pre class="code" data-source="html"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">style</span><span class="tk-punctuation">&gt;</span>
+  .demo-qrs { <span class="tk-attr">display</span>: grid; <span class="tk-attr">grid-template-columns</span>: minmax(<span class="tk-number">0</span>, <span class="tk-number">18rem</span>) minmax(<span class="tk-number">0</span>, <span class="tk-number">1fr</span>); <span class="tk-attr">gap</span>: var(--ray-space-5); <span class="tk-attr">align-items</span>: start; }
+  .demo-qrs p { <span class="tk-attr">margin</span>: <span class="tk-number">0</span>; <span class="tk-attr">font-size</span>: var(--ray-font-size-sm); <span class="tk-attr">color</span>: var(--ray-muted-foreground); }
+  .demo-qrs-out { <span class="tk-attr">font-family</span>: var(--ray-font-mono); <span class="tk-attr">font-size</span>: var(--ray-font-size-sm); <span class="tk-attr">overflow-wrap</span>: anywhere; }
+  <span class="tk-keyword">@media</span> (max-width: <span class="tk-number">40em</span>) { .demo-qrs { <span class="tk-attr">grid-template-columns</span>: <span class="tk-number">1fr</span>; } }
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">style</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>Redeem a card: point the camera at a code<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-qr-scanner</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Scan the gift card's code&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-qr-scanner</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-stack&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-actions&quot;</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-button</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-start&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;sm&quot;</span><span class="tk-punctuation">&gt;</span>Start the camera<span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-button</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-switch</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-cont&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Keep reading&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-switch</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>Read: <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs-out&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-out&quot;</span><span class="tk-punctuation">&gt;</span>nothing yet<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>The camera turns off after a read, unless it keeps reading. No camera here? Read the code below from its picture.<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>The decoder alone: a picture in, the text out<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-qr</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-code&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;lg&quot;</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;GIFT-8F3K-22QX&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-qr</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-stack&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-actions&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-button</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-read&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;sm&quot;</span> <span class="tk-attr">variant</span>=<span class="tk-string">&quot;default&quot;</span><span class="tk-punctuation">&gt;</span>Read this code<span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-button</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>Read: <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs-out&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-out2&quot;</span><span class="tk-punctuation">&gt;</span>—<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;module&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-keyword">const</span> scanner = document.getElementById(<span class="tk-string">&quot;demo-qrs&quot;</span>);
+  <span class="tk-keyword">const</span> out = document.getElementById(<span class="tk-string">&quot;demo-qrs-out&quot;</span>);
+  <span class="tk-keyword">const</span> start = document.getElementById(<span class="tk-string">&quot;demo-qrs-start&quot;</span>);
+  <span class="tk-keyword">const</span> sync = () =&gt; (start.textContent = scanner.active ? <span class="tk-string">&quot;Stop the camera&quot;</span> : <span class="tk-string">&quot;Start the camera&quot;</span>);
+  start.addEventListener(<span class="tk-string">&quot;click&quot;</span>, () =&gt; {
+    scanner.active = !scanner.active;
+    sync();
+  });
+  document.getElementById(<span class="tk-string">&quot;demo-qrs-cont&quot;</span>).addEventListener(<span class="tk-string">&quot;change&quot;</span>, (e) =&gt; (scanner.continuous = e.target.checked));
+  scanner.addEventListener(<span class="tk-string">&quot;ray-scan&quot;</span>, (e) =&gt; {
+    out.textContent = e.detail.text;
+    queueMicrotask(sync);
+  });
+  scanner.addEventListener(<span class="tk-string">&quot;ray-error&quot;</span>, (e) =&gt; {
+    out.textContent = <span class="tk-string">`no camera (${e.detail.reason})`</span>;
+    scanner.active = <span class="tk-keyword">false</span>;
+    sync();
+  });
+  document.getElementById(<span class="tk-string">&quot;demo-qrs-read&quot;</span>).addEventListener(<span class="tk-string">&quot;click&quot;</span>, <span class="tk-keyword">async</span> () =&gt; {
+    <span class="tk-keyword">const</span> png = <span class="tk-keyword">await</span> document.getElementById(<span class="tk-string">&quot;demo-qrs-code&quot;</span>).toPNG();
+    <span class="tk-keyword">const</span> img = <span class="tk-keyword">await</span> createImageBitmap(png);
+    <span class="tk-keyword">const</span> found = <span class="tk-keyword">await</span> scanner.readFrame(img);
+    document.getElementById(<span class="tk-string">&quot;demo-qrs-out2&quot;</span>).textContent = found ? found.text : <span class="tk-string">&quot;no code found&quot;</span>;
+  });
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">script</span><span class="tk-punctuation">&gt;</span></code></pre>
+<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> { RayQrScanner, RayButton, RaySwitch, RayQr } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
+
+<span class="tk-comment">// The live example's &lt;script&gt;/&lt;style&gt; is left out: pass data as props</span>
+<span class="tk-comment">// and listen with the on* handlers (onRayScan, onRayError, onChange…).</span>
+<span class="tk-keyword">export</span> <span class="tk-keyword">function</span> QrScannerExample() {
+  <span class="tk-keyword">return</span> (
+    &lt;&gt;
+      &lt;div className=<span class="tk-string">&quot;demo-caption&quot;</span>&gt;Redeem a card: point the camera at a code&lt;/div&gt;
+      &lt;div className=<span class="tk-string">&quot;demo-qrs&quot;</span>&gt;
+        &lt;RayQrScanner id=<span class="tk-string">&quot;demo-qrs&quot;</span> label=<span class="tk-string">&quot;Scan the gift card's code&quot;</span> /&gt;
+        &lt;div className=<span class="tk-string">&quot;demo-stack&quot;</span>&gt;
+          &lt;div className=<span class="tk-string">&quot;demo-actions&quot;</span>&gt;
+            &lt;RayButton id=<span class="tk-string">&quot;demo-qrs-start&quot;</span> size=<span class="tk-string">&quot;sm&quot;</span>&gt;Start the camera&lt;/RayButton&gt;
+            &lt;RaySwitch id=<span class="tk-string">&quot;demo-qrs-cont&quot;</span> label=<span class="tk-string">&quot;Keep reading&quot;</span> /&gt;
+          &lt;/div&gt;
+          &lt;p&gt;Read: &lt;span className=<span class="tk-string">&quot;demo-qrs-out&quot;</span> id=<span class="tk-string">&quot;demo-qrs-out&quot;</span>&gt;nothing yet&lt;/span&gt;&lt;/p&gt;
+          &lt;p&gt;The camera turns off after a read, unless it keeps reading. No camera here? Read the code below <span class="tk-keyword">from</span> its picture.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div className=<span class="tk-string">&quot;demo-caption&quot;</span>&gt;The decoder alone: a picture <span class="tk-keyword">in</span>, the text out&lt;/div&gt;
+      &lt;div className=<span class="tk-string">&quot;demo-qrs&quot;</span>&gt;
+        &lt;RayQr id=<span class="tk-string">&quot;demo-qrs-code&quot;</span> size=<span class="tk-string">&quot;lg&quot;</span> value=<span class="tk-string">&quot;GIFT-8F3K-22QX&quot;</span> /&gt;
+        &lt;div className=<span class="tk-string">&quot;demo-stack&quot;</span>&gt;
+          &lt;div className=<span class="tk-string">&quot;demo-actions&quot;</span>&gt;&lt;RayButton id=<span class="tk-string">&quot;demo-qrs-read&quot;</span> size=<span class="tk-string">&quot;sm&quot;</span> variant=<span class="tk-string">&quot;default&quot;</span>&gt;Read <span class="tk-keyword">this</span> code&lt;/RayButton&gt;&lt;/div&gt;
+          &lt;p&gt;Read: &lt;span className=<span class="tk-string">&quot;demo-qrs-out&quot;</span> id=<span class="tk-string">&quot;demo-qrs-out2&quot;</span>&gt;—&lt;/span&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<pre class="code" data-source="vue" hidden><code><span class="tk-comment">&lt;!-- app.use(RayElements) (from &quot;@raylang/vue&quot;) registers the components. --&gt;</span>
+<span class="tk-comment">&lt;!-- The live example's &lt;script&gt;/&lt;style&gt; is left out: bind data with :prop and listen with @event. --&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>Redeem a card: point the camera at a code<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayQrScanner</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Scan the gift card's code&quot;</span> /<span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-stack&quot;</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-actions&quot;</span><span class="tk-punctuation">&gt;</span>
+        <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayButton</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-start&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;sm&quot;</span><span class="tk-punctuation">&gt;</span>Start the camera<span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayButton</span><span class="tk-punctuation">&gt;</span>
+        <span class="tk-punctuation">&lt;</span><span class="tk-tag">RaySwitch</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-cont&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Keep reading&quot;</span> /<span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>Read: <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs-out&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-out&quot;</span><span class="tk-punctuation">&gt;</span>nothing yet<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>The camera turns off after a read, unless it keeps reading. No camera here? Read the code below from its picture.<span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-caption&quot;</span><span class="tk-punctuation">&gt;</span>The decoder alone: a picture in, the text out<span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs&quot;</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayQr</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-code&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;lg&quot;</span> <span class="tk-attr">value</span>=<span class="tk-string">&quot;GIFT-8F3K-22QX&quot;</span> /<span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-stack&quot;</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-actions&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;</span><span class="tk-tag">RayButton</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-read&quot;</span> <span class="tk-attr">size</span>=<span class="tk-string">&quot;sm&quot;</span> <span class="tk-attr">variant</span>=<span class="tk-string">&quot;default&quot;</span><span class="tk-punctuation">&gt;</span>Read this code<span class="tk-punctuation">&lt;/</span><span class="tk-tag">RayButton</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+      <span class="tk-punctuation">&lt;</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>Read: <span class="tk-punctuation">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-string">&quot;demo-qrs-out&quot;</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-qrs-out2&quot;</span><span class="tk-punctuation">&gt;</span>—<span class="tk-punctuation">&lt;/</span><span class="tk-tag">span</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">p</span><span class="tk-punctuation">&gt;</span>
+    <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;/</span><span class="tk-tag">div</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span></code></pre>

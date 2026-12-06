@@ -24,6 +24,7 @@ export { RayModeInput } from "./components/mode-input.js";
 export { RayNumberInput } from "./components/number-input.js";
 export { RayPasswordInput } from "./components/password-input.js";
 export { RayPathInput } from "./components/path-input.js";
+export { RayQrScanner } from "./components/qr-scanner.js";
 export { RayRadioGroup, RayRadio, RayRadioCard } from "./components/radio.js";
 export { RaySearch } from "./components/search.js";
 export { RaySegmentedControl } from "./components/segmented-control.js";
