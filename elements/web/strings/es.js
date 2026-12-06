@@ -123,6 +123,7 @@ const STRINGS = {
   "qr-scanner.denied": "La cámara no tiene permiso. Permítela en los ajustes para escanear.",
   "qr-scanner.unavailable": "No hay una cámara para escanear.",
   "qr-scanner.read": "Código leído",
+  "qr-scanner.rejected": "Código no aceptado",
   "qr-scanner.torch": "Linterna",
   "search.placeholder": "Buscar…",
   "search.clear": "Borrar búsqueda",

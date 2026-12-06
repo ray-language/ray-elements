@@ -7,10 +7,21 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-qr-scanner.reject()`: the code just read is not one the app takes
+  (an unknown card, a used ticket). The guide turns red instead of green,
+  the camera stays on (or comes back on after a single read) to scan
+  another, and that code is not reported again while it stays in sight.
+
 ### Fixed
 
 - `ray-qr-scanner`'s flashlight icon filled its whole 44px button: its SVG
   had no size. It is now 1.25rem, centered, like the other icons.
+- `ray-qr-scanner` could stay "starting" when the camera was turned on a
+  second time: it waited for the video's `play()`, which can stay pending
+  on a video that showed an earlier stream. Turning the camera on again
+  also starts a fresh session (the last code is forgotten).
 
 ## [0.43.1] - 2026-12-06
 

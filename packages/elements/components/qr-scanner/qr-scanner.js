@@ -23,6 +23,7 @@ const STRINGS = {
   "qr-scanner.denied": "The camera is not allowed. Allow it in the settings to scan.",
   "qr-scanner.unavailable": "There is no camera to scan with.",
   "qr-scanner.read": "Code read",
+  "qr-scanner.rejected": "Code not accepted",
   "qr-scanner.torch": "Flashlight",
 };
 defineStrings(STRINGS);
@@ -34,6 +35,8 @@ const READ_PX = 720;
 const EVERY_MS = 120;
 // In continuous mode, the same text again only after this long, ms.
 const REPEAT_MS = 2500;
+// How long the guide stays green after a read, or red after reject(), ms.
+const MARK_MS = { read: 600, rejected: 1200 };
 
 const styles = css`
   :host {
@@ -79,7 +82,8 @@ const styles = css`
     transition: color var(--ray-duration-fast);
   }
   :host([data-state="read"]) .guide { color: var(--ray-green-filled, #2f9e44); }
-  :host(:not([data-state="scanning"]):not([data-state="read"])) .guide { visibility: hidden; }
+  :host([data-state="rejected"]) .guide { color: var(--ray-red-filled, #e03131); }
+  :host(:not([data-state="scanning"]):not([data-state="read"]):not([data-state="rejected"])) .guide { visibility: hidden; }
   .status {
     position: absolute;
     inset: 0;
@@ -90,7 +94,7 @@ const styles = css`
     font-size: var(--ray-font-size-sm);
     line-height: var(--ray-line-height-sm, 1.45);
   }
-  .status:empty, :host([data-state="scanning"]) .status, :host([data-state="read"]) .status { display: none; }
+  .status:empty, :host([data-state="scanning"]) .status, :host([data-state="read"]) .status, :host([data-state="rejected"]) .status { display: none; }
   .torch {
     position: absolute;
     inset-block-end: var(--ray-space-3);
@@ -141,7 +145,10 @@ export class RayQrScanner extends RayElement {
   #timer = 0;
   #canvas = null;
   #detector = undefined;
-  #last = { text: "", at: 0 };
+  #last = { text: "", at: 0, rejected: false };
+  #rejected = false;
+  #rejectUntil = 0;
+  #marked = 0;
   #onVisibility = () => this.#sync();
 
   constructor() {
@@ -229,23 +236,26 @@ export class RayQrScanner extends RayElement {
     }
     this.#starting = 0;
     this.#stream = stream;
+    // A new session forgets the last code, unless reject() brought it back.
+    if (Date.now() >= this.#rejectUntil) this.#last = { text: "", at: 0, rejected: false };
     const video = this.video;
     video.srcObject = stream;
-    try {
-      await video.play();
-    } catch {
-      // Autoplay of a muted inline video is allowed; a refusal shows a still frame.
-    }
+    // Not awaited: on a video that showed an earlier stream, play() can stay
+    // pending; the reads skip frames with no picture until it plays.
+    video.play()?.catch(() => {});
     const track = stream.getVideoTracks()[0];
     const caps = track?.getCapabilities?.() ?? {};
     this.$(".torch").hidden = !caps.torch;
     this.#applyTorch();
-    this.#state("scanning", "");
+    // Back on after reject(): the guide says no first.
+    if (Date.now() < this.#rejectUntil) this.#mark("rejected");
+    else this.#state("scanning", "");
     this.#schedule();
   }
 
   #stop() {
     this.#starting = 0;
+    clearTimeout(this.#marked);
     clearTimeout(this.#timer);
     this.#timer = 0;
     this.#stream?.getTracks().forEach((t) => t.stop());
@@ -284,25 +294,58 @@ export class RayQrScanner extends RayElement {
     const found = await this.readFrame().catch(() => null);
     if (!this.#stream) return;
     if (found && this.#fresh(found.text)) {
-      this.#state("read", this.t("qr-scanner.read"));
+      this.#rejected = false;
       const go = this.emit("ray-scan", found, { cancelable: true });
-      if (!this.continuous && go) {
+      // reject() in a listener: red, and the camera stays on for another.
+      if (!this.#rejected) this.#mark("read");
+      if (!this.continuous && go && !this.#rejected) {
         // One read: the camera goes off (the light too).
         this.active = false;
         return;
       }
-      setTimeout(() => this.#stream && this.#state("scanning", ""), 600);
     }
     this.#schedule();
   }
 
+  /**
+   * The code just read is not one the app takes (an unknown card, a used
+   * ticket): the guide turns red instead of green, and the camera stays on,
+   * or comes back on after a single read, to scan another. Call it in the
+   * ray-scan listener, or later once the code is checked.
+   */
+  reject() {
+    this.#rejected = true;
+    this.#last.rejected = true;
+    this.#last.at = Date.now();
+    // A single read turned it off (or is turning it off): back on.
+    if (!this.active && this.isConnected) {
+      this.#rejectUntil = Date.now() + MARK_MS.rejected;
+      this.active = true;
+    }
+    if (this.#stream) this.#mark("rejected");
+  }
+
+  // Green after a read, red after reject(), for a moment; then scanning.
+  #mark(state) {
+    clearTimeout(this.#marked);
+    this.#state(state, this.t(`qr-scanner.${state}`));
+    this.#marked = setTimeout(() => {
+      this.#rejectUntil = 0;
+      if (this.#stream) this.#state("scanning", "");
+    }, MARK_MS[state]);
+  }
+
+  // Whether to report `text`: in continuous mode, and after reject(), the
+  // same code is reported again only once it was out of sight for a while
+  // (a rejected card still in front of the camera is not rejected again and
+  // again).
   #fresh(text) {
     const now = Date.now();
-    if (this.continuous && text === this.#last.text && now - this.#last.at < REPEAT_MS) {
+    if ((this.continuous || this.#last.rejected) && text === this.#last.text && now - this.#last.at < REPEAT_MS) {
       this.#last.at = now;
       return false;
     }
-    this.#last = { text, at: now };
+    this.#last = { text, at: now, rejected: false };
     return true;
   }
 

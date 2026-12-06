@@ -1125,7 +1125,7 @@ export interface RayQrScannerProps {
   torch?: boolean;
   /** Its accessible name (default "QR code scanner", translated): say what to scan. */
   label?: string;
-  /** A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read. */
+  /** A code was read: its text (and the bytes of its byte segments). The guide turns green, unless reject() says the app does not take it. preventDefault() keeps the camera on for another read. */
   onRayScan?: (event: CustomEvent<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }>) => void;
   /** The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code. */
   onRayError?: (event: CustomEvent<{ error: Error; reason: "denied" | "unavailable" }>) => void;

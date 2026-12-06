@@ -18,7 +18,7 @@ Properties:
 
 Events:
 
-- `ray-scan` (detail `{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }`): A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read.
+- `ray-scan` (detail `{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }`): A code was read: its text (and the bytes of its byte segments). The guide turns green, unless reject() says the app does not take it. preventDefault() keeps the camera on for another read.
 - `ray-error` (detail `{ error: Error; reason: "denied" | "unavailable" }`): The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code.
 
 Slots:
@@ -28,7 +28,7 @@ Slots:
 Parts (`::part()`):
 
 - `video`: The <video> with the camera.
-- `guide`: The square to aim at, its corners drawn; it turns green on a read.
+- `guide`: The square to aim at, its corners drawn; it turns green on a read, red on reject().
 - `status`: The message while starting, or when the camera is not available (a live region).
 - `torch`: The flashlight button.
 
@@ -36,6 +36,7 @@ Methods and properties:
 
 - `readonly video: HTMLVideoElement`: The video showing the camera.
 - `readonly scanning: boolean`: Whether the camera is on.
+- `reject(): void`: The code just read is not one the app takes (an unknown card, a used ticket): the guide turns red instead of green, and the camera stays on, or comes back on after a single read, to scan another; that code is not reported again while it stays in sight (2.5 s out of sight resets it). Call it in the ray-scan listener or later, once the code is checked.
 - `readFrame(source?: CanvasImageSource | ImageData): Promise<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] } | null>`: Reads the code in the camera's current frame, or in an image, a canvas, a video or ImageData (a photo the person picked): its text, or null.
 
 Exports (from `@raylang/elements/qr-scanner` and `@raylang/elements`):
@@ -49,6 +50,7 @@ Texts (`setStrings`; English):
 - `qr-scanner.denied`: The camera is not allowed. Allow it in the settings to scan.
 - `qr-scanner.unavailable`: There is no camera to scan with.
 - `qr-scanner.read`: Code read
+- `qr-scanner.rejected`: Code not accepted
 - `qr-scanner.torch`: Flashlight
 
 Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.43.1.

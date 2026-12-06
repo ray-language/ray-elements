@@ -44,7 +44,7 @@ description = "Its accessible name (default \"QR code scanner\", translated): sa
 
 [ray-qr-scanner.events.ray-scan]
 detail = "{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }"
-description = "A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read."
+description = "A code was read: its text (and the bytes of its byte segments). The guide turns green, unless reject() says the app does not take it. preventDefault() keeps the camera on for another read."
 
 [ray-qr-scanner.events.ray-error]
 detail = "{ error: Error; reason: \"denied\" | \"unavailable\" }"
@@ -57,7 +57,7 @@ description = "Anything over the picture (a hint, a close button), positioned by
 description = "The <video> with the camera."
 
 [ray-qr-scanner.parts.guide]
-description = "The square to aim at, its corners drawn; it turns green on a read."
+description = "The square to aim at, its corners drawn; it turns green on a read, red on reject()."
 
 [ray-qr-scanner.parts.status]
 description = "The message while starting, or when the camera is not available (a live region)."
@@ -72,6 +72,10 @@ description = "The video showing the camera."
 [ray-qr-scanner.members.scanning]
 ts = "readonly scanning: boolean"
 description = "Whether the camera is on."
+
+[ray-qr-scanner.members.reject]
+ts = "reject(): void"
+description = "The code just read is not one the app takes (an unknown card, a used ticket): the guide turns red instead of green, and the camera stays on, or comes back on after a single read, to scan another; that code is not reported again while it stays in sight (2.5 s out of sight resets it). Call it in the ray-scan listener or later, once the code is checked."
 
 [ray-qr-scanner.members.readFrame]
 ts = "readFrame(source?: CanvasImageSource | ImageData): Promise<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] } | null>"
