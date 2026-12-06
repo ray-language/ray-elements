@@ -1078,6 +1078,72 @@ export default [
     "icon": "file"
   },
   {
+    "label": "Mobile",
+    "group": "Pages",
+    "description": "Mobile first: what the components do on a phone, and the sizes, spacing and page setup to use.",
+    "href": "mobile.html",
+    "keywords": [
+      "mobile"
+    ],
+    "icon": "book"
+  },
+  {
+    "label": "What the components already do",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#what-the-components-already-do",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
+    "label": "The page",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#the-page",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
+    "label": "Sizes",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#sizes",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
+    "label": "Spacing",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#spacing",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
+    "label": "Layout",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#layout",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
+    "label": "Fields on a phone",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#fields-on-a-phone",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
+    "label": "A checklist",
+    "group": "Mobile",
+    "description": "",
+    "href": "mobile.html#a-checklist",
+    "keywords": [],
+    "icon": "file"
+  },
+  {
     "label": "Charts",
     "group": "Pages",
     "description": "Theme Chart.js, uPlot or ECharts with the ray-elements chart tokens.",

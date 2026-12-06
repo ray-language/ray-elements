@@ -106,6 +106,25 @@ reference of every component follows them.
 several elements may share the `end` slot). On narrow screens the sidebar
 becomes a drawer and the shell switches to a phone layout by itself.
 
+## Phones (mobile first)
+
+- Write the phone layout first and widen it with `min-width` media queries
+  (breakpoints as values: `36em`, `48em`, `62em`, `75em`, `88em`), or
+  `ray-grid cols="1 sm:2 lg:4"`.
+- The viewport meta is
+  `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
+  **Never** add `maximum-scale=1` or `user-scalable=no` to stop iOS zooming
+  into a field: on a touch screen the fields' text is already 16px or more,
+  and those settings take pinch zoom away from the reader.
+- Small controls already take taps in 44px (`--ray-touch-target`) on a touch
+  screen. The main action of a screen is `size="md"` and `full-width` on a
+  phone; keep `xs` controls in a row at least `--ray-space-2` apart.
+- Spacing: `--ray-space-md` from the screen's edge and between fields,
+  `--ray-space-xl` between sections. Full height is `100dvh`, not `100vh`.
+- Set `type`, `inputmode`, `enterkeyhint` and `autocomplete` on fields: they
+  pick the phone's keyboard and autofill.
+- Nothing only on hover. See the Mobile guide.
+
 ## Forms
 
 - Inputs are **form-associated**: inside a `<form>` they submit under `name`,

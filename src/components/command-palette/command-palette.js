@@ -85,6 +85,8 @@ const styles = css`
     outline: none;
   }
   input::placeholder { color: var(--ray-muted-foreground); }
+  /* iOS zooms the page into a focused field with text under 16px. */
+  @media (pointer: coarse) { input { font-size: max(var(--ray-font-size-sm), 16px); } }
   /* flex-basis auto: with only a max-height on the dialog, Safari resolves
      a 0% basis to zero and the list collapses. */
   .list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 var(--ray-space-2) var(--ray-space-2); scroll-padding: var(--ray-space-2); }

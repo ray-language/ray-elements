@@ -24,6 +24,7 @@ const NAV: [(string, string, string)] = [
     ("foundations", "foundations.html", "Foundations"),
     ("components", "components.html", "Components"),
     ("extending", "extending.html", "Extending"),
+    ("mobile", "mobile.html", "Mobile"),
     ("charts", "charts.html", "Charts"),
     ("raylang", "raylang.html", "raylang")
 ];
