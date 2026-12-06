@@ -418,6 +418,10 @@ same check from code: `import { checkMarkup } from "@raylang/elements/check"`.
 <ray-button type="submit">Save</ray-button>
 ```
 
+For phones, start from the phone layout: the viewport meta, sizes, spacing
+and what the components already do on a touch screen are in
+[MOBILE.md](MOBILE.md).
+
 `index.js` registers every component. A page that uses a few loads only those
 (each brings what it uses: `ray-icon-button` brings `ray-button`):
 

@@ -180,6 +180,12 @@ const radioStyles = css`
     border-radius: 50%;
     transition: background-color var(--ray-duration-fast) var(--ray-easing-standard), border-color var(--ray-duration-fast) var(--ray-easing-standard);
   }
+  /* On a touch screen the circle takes taps in --ray-touch-target around
+     it, when smaller, without growing. */
+  @media (pointer: coarse) {
+    .indicator { position: relative; }
+    .indicator::after { content: ""; position: absolute; inset: min(0px, calc(50% - var(--ray-touch-target, 44px) / 2)); }
+  }
   .dot { width: 40%; height: 40%; border-radius: 50%; background: var(--_contrast, var(--ray-primary-contrast)); transform: scale(0); transition: transform var(--ray-duration-fast) var(--ray-easing-standard); }
   :host([data-checked]) .indicator { background: var(--_filled, var(--ray-primary-filled)); border-color: var(--_filled, var(--ray-primary-filled)); }
   :host([data-checked]) .dot { transform: scale(1); }

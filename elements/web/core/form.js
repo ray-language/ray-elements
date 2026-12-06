@@ -164,7 +164,7 @@ export const boxStyles = css`
     margin: 0;
     padding: 0 calc(var(--_px) * 0.66);
     font: inherit;
-    font-size: var(--_fs);
+    font-size: var(--_ifs, var(--_fs));
     color: inherit;
     background: transparent;
     border: 0;

@@ -35,6 +35,7 @@ export declare const RULES: {
   "unknown-icon": string;
   "missing-label": string;
   "literal-color": string;
+  "viewport-zoom": string;
 };
 
 /** Checks one file's markup against the manifest. */
