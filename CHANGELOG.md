@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-06
+
 ### Added
 
 - `--ray-keyboard-inset` on `<html>`: how much of the bottom of the page the
