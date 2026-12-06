@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-qr-scanner` showed a black box on iOS while it still read codes: its
+  `<video>`, cloned from the component's template, was born in the
+  template's inert document, and WebKit on iOS plays such a video without
+  painting it. The video is now made with `document.createElement`, muted
+  and inline as properties too.
+
 ## [0.43.0] - 2026-12-06
 
 ### Added
