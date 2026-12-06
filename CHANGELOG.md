@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `configure({ defaults })` now also reaches the elements already on the
+  page. The ones written in the HTML connect when the components are defined,
+  before the app's module can call it, so they kept the components' own
+  defaults (a field stayed at `size="sm"`). A newer default replaces an older
+  one where it was applied; an attribute or a property set still wins.
+
 ## [0.41.0] - 2026-12-06
 
 ### Added
