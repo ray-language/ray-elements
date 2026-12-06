@@ -781,6 +781,61 @@ T.test("bottom-nav native: the system's tab bar, taps click the items", async (T
   host.setAccent = originalAccent;
 });
 
+T.test("bottom-nav native: the system's icons are the line ones, with the page's stroke", async (T) => {
+  const { setIcons } = await import("../../src/core/icons.js");
+  const line = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${d}"/></svg>`;
+  // Lines along the edges; the filled version is a solid square.
+  setIcons({
+    "test-tab": line("M2 2h20M2 22h20"),
+    "test-tab:filled": `<svg viewBox="0 0 24 24" fill="currentColor"><rect width="24" height="24"/></svg>`,
+  });
+  const host = await enableRaylang();
+  const original = host.tabBar;
+  const sent = [];
+  host.tabBar = (items) => { sent.push(items); return Promise.resolve(true); };
+  const wait = () => new Promise((r) => setTimeout(r, 50));
+  const box = await mount(`<ray-bottom-nav native>
+    <ray-bottom-nav-item value="a" label="A" icon="test-tab"></ray-bottom-nav-item>
+    <ray-bottom-nav-item value="b" label="B" icon="test-tab"></ray-bottom-nav-item>
+  </ray-bottom-nav>`);
+  const nav = box.querySelector("ray-bottom-nav");
+  await wait();
+  // How much of the image is painted, and whether its middle is.
+  const ink = async (png) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${png}`;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let sum = 0;
+    for (let i = 3; i < d.length; i += 4) sum += d[i];
+    const mid = g.getImageData(c.width / 2, c.height / 2, 1, 1).data[3];
+    return { sum, mid };
+  };
+  const first = await ink(sent[sent.length - 1][0].image);
+  T.eq(first.mid, 0, "the line version, not the filled one, even on the current tab");
+  T.eq(sent[sent.length - 1][0].image, sent[sent.length - 1][1].image, "the same image for every tab");
+  const wrap = nav.querySelector("ray-bottom-nav-item").shadowRoot.querySelector(".icon-wrap");
+  T.eq(getComputedStyle(wrap.querySelector("svg")).strokeWidth, "1.75px", "the page's stroke");
+  nav.style.setProperty("--ray-bottom-nav-icon-stroke", "4");
+  nav.style.setProperty("--ray-bottom-nav-icon-size", "2rem");
+  nav.native = false;
+  await wait();
+  T.eq(getComputedStyle(wrap.querySelector("svg")).strokeWidth, "4px", "--ray-bottom-nav-icon-stroke on the page");
+  T.eq(wrap.querySelector("svg").getBoundingClientRect().width, 32, "--ray-bottom-nav-icon-size");
+  nav.native = true;
+  await wait();
+  const thick = await ink(sent[sent.length - 1][0].image);
+  T.ok(thick.sum > first.sum * 1.8, `and on the system's bar: ${thick.sum} against ${first.sum}`);
+  host.tabBar = original;
+  box.remove();
+  await wait();
+});
+
 T.test("bottom-nav native: hidden at start and leaving the page take the system's bar away", async (T) => {
   const host = await enableRaylang();
   const original = host.tabBar;

@@ -7,6 +7,12 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `--ray-bottom-nav-icon-size` and `--ray-bottom-nav-icon-stroke` set the
+  size (1.375rem) and stroke (1.75) of `ray-bottom-nav`'s icons; they were
+  fixed inside the component. The stroke reaches the system's bar too.
+
 ### Fixed
 
 - `configure({ defaults })` now also reaches the elements already on the
@@ -24,6 +30,11 @@ change the API.
   page now removes it (and coming back from the page cache shows it again),
   and a native bar hidden from the start removes the one an earlier page
   left.
+- `ray-bottom-nav native` drew every tab of the system's bar with the
+  icon's filled version, selected or not (the system uses one image for
+  both), so an icon that has one (`home`) stayed solid among line icons. It
+  now sends the line version, with the page's stroke instead of the SVG's 2,
+  so the two bars match. `native-icon` still picks a system symbol.
 
 ## [0.41.0] - 2026-12-06
 

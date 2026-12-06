@@ -328,7 +328,7 @@ export default [
   {
     "label": "Bottom nav",
     "group": "Components · Navigation",
-    "description": "The bottom navigation of a phone app (Material's navigation bar, the iOS tab bar): three to five destinations with an icon, a label and a badge, the current one marked by a pill. Links or a value; an action button in the middle; hides on scroll.",
+    "description": "The bottom navigation of a phone app (Material's navigation bar, the iOS tab bar): three to five destinations with an icon, a label and a badge, the current one marked by a pill. Links or a value; an action button in the middle; hides on scroll. Icons are 1.375rem with a 1.75 stroke; set --ray-bottom-nav-icon-size and --ray-bottom-nav-icon-stroke to change them (the stroke reaches the system's bar too).",
     "href": "components/bottom-nav.html",
     "keywords": [
       "bottom-nav",
