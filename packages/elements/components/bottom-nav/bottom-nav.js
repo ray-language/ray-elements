@@ -48,28 +48,42 @@ defineStrings(STRINGS);
 // An item's value: its own, else its href, else its label.
 const valueOf = (item) => item.value ?? item.href ?? item.label;
 
+// The stroke of the icons on the page. Read from the bar: with the system's
+// bar on screen it is display: none, and WebKit then gives its items no
+// inherited custom properties.
+const ICON_STROKE = 1.75;
+const iconStroke = (nav) => parseFloat(getComputedStyle(nav).getPropertyValue("--ray-bottom-nav-icon-stroke")) || ICON_STROKE;
+
 // The size of the icons drawn for the system's tab bar (a template: only
 // their alpha counts), px.
 const TAB_ICON_PX = 96;
 const tabIcons = new Map();
 onIconsChange(() => tabIcons.clear());
 
-/** A registered icon as a PNG in base64 ("" when there is none). */
-function tabIcon(name) {
+/**
+ * A registered icon as a PNG in base64 ("" when there is none): its line
+ * version, as the page draws the tabs that are not current (the system uses
+ * one image for every state), with the page's stroke.
+ */
+function tabIcon(name, stroke) {
   if (!name || name === "none") return Promise.resolve("");
-  let png = tabIcons.get(name);
+  const key = `${name} ${stroke}`;
+  let png = tabIcons.get(key);
   if (!png) {
-    png = drawIcon(getIcon(name, { filled: true })).catch(() => "");
-    tabIcons.set(name, png);
+    png = drawIcon(getIcon(name), stroke).catch(() => "");
+    tabIcons.set(key, png);
   }
   return png;
 }
 
-async function drawIcon(markup) {
+async function drawIcon(markup, stroke) {
   const t = document.createElement("template");
   t.innerHTML = markup;
   const svg = t.content.querySelector("svg");
   if (!svg) return "";
+  // The stroke the page gives it (--ray-icon-stroke); an icon's own inline
+  // style still wins, as on the page.
+  if (stroke) svg.setAttribute("stroke-width", stroke);
   svg.setAttribute("width", TAB_ICON_PX);
   svg.setAttribute("height", TAB_ICON_PX);
   svg.setAttribute("color", "#000");
@@ -215,8 +229,8 @@ const itemStyles = css`
     width: 3.5rem;
     height: 2rem;
     border-radius: var(--ray-radius-full);
-    --ray-icon-size: 1.375rem;
-    --ray-icon-stroke: 1.75;
+    --ray-icon-size: var(--ray-bottom-nav-icon-size, 1.375rem);
+    --ray-icon-stroke: var(--ray-bottom-nav-icon-stroke, 1.75);
   }
   .pill {
     position: absolute;
@@ -479,10 +493,11 @@ export class RayBottomNav extends RayElement {
       return;
     }
     const items = this.items;
+    const stroke = iconStroke(this);
     const tabs = await Promise.all(items.map(async (i) => ({
       title: i.label ?? "",
       icon: i.nativeIcon ?? "",
-      image: await tabIcon(i.icon),
+      image: await tabIcon(i.icon, stroke),
       badge: i.dot ? "•" : (i.badge ?? ""),
       enabled: !i.disabled,
     })));
