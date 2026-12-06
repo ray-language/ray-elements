@@ -424,3 +424,25 @@ T.test("text form controls: value is \"\" before any input, created by code or i
   box.remove();
   empty.remove();
 });
+
+T.test("fields: the typed text follows --_ifs, at least 16px on a touch screen (no iOS focus zoom)", async (T) => {
+  const tags = ["ray-input", "ray-search", "ray-password-input", "ray-path-input", "ray-mode-input", "ray-textarea", "ray-number-input", "ray-combobox", "ray-tags-input", "ray-color-input"];
+  await Promise.all([...tags, "ray-command-palette"].map((t) => customElements.whenDefined(t)));
+  const coarse = (root) => root.adoptedStyleSheets.flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSMediaRule && r.conditionText.includes("pointer: coarse")).map((r) => r.cssText).join("\n");
+  for (const t of tags) {
+    const box = await mount(`<${t} size="xs"></${t}>`);
+    const el = box.firstElementChild;
+    await el.updateComplete;
+    el.style.setProperty("--_ifs", "23px");
+    const typed = [...el.shadowRoot.querySelectorAll("input, textarea")].filter((c) => !c.hidden && c.tabIndex !== -1 && !["range", "file", "hidden"].includes(c.type));
+    T.ok(typed.length > 0, `${t}: has a text control`);
+    for (const c of typed) T.eq(getComputedStyle(c).fontSize, "23px", `${t}: ${c.localName}#${c.id}`);
+    T.ok(/--_ifs: max\(var\(--_fs\), 16px\)/.test(coarse(el.shadowRoot)), `${t}: 16px minimum under (pointer: coarse)`);
+    box.remove();
+  }
+  const palette = document.createElement("ray-command-palette");
+  document.body.append(palette);
+  await palette.updateComplete;
+  T.ok(/max\(var\(--ray-font-size-sm\), 16px\)/.test(coarse(palette.shadowRoot)), "ray-command-palette: 16px minimum under (pointer: coarse)");
+  palette.remove();
+});
