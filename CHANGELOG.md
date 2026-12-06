@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-06
+
 ### Added
 
 - On a touch screen (`pointer: coarse`) `ray-button`, `ray-icon-button`,
