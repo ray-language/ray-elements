@@ -69,13 +69,14 @@ export class RayTextarea extends FieldControl {
     });
     this.control.addEventListener("change", (e) => this.forward(e));
     // Hidden (display: none) it cannot be measured: fit again once it shows,
-    // and when a new width rewraps the text.
+    // and when a new width rewraps the text. In the next frame: a new height
+    // inside the observer's callback is a "ResizeObserver loop" error.
     let width = -1;
     new ResizeObserver(() => {
       const w = this.control.clientWidth;
       if (w === width) return;
       width = w;
-      this._fit();
+      requestAnimationFrame(() => this._fit());
     }).observe(this);
   }
 
