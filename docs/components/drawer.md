@@ -51,7 +51,7 @@ Texts (`setStrings`; English):
 
 - `drawer.close`: Close
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.43.1.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.44.0.
 
 ## Example
 

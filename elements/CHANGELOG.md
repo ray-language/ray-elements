@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-06
+
 ### Added
 
 - `ray-qr-scanner.reject()`: the code just read is not one the app takes
