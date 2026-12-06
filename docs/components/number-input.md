@@ -66,7 +66,7 @@ Texts (`setStrings`; English):
 - `number-input.min`: The minimum is {min}.
 - `number-input.max`: The maximum is {max}.
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.42.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.43.0.
 
 ## Example
 
