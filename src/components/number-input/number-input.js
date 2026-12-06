@@ -86,6 +86,33 @@ const styles = css`
   .step:disabled { cursor: not-allowed; opacity: 0.4; }
   .up { border-start-end-radius: calc(var(--_r) - 1px); }
   .down { border-end-end-radius: calc(var(--_r) - 1px); }
+  /* controls="sides": [−] value [+], each button a square of the field's
+     height (44px wide at least on a touch screen), for a finger. */
+  :host([controls="sides"]) .steppers { display: contents; }
+  :host([controls="sides"]) .step {
+    align-self: stretch;
+    flex: none;
+    /* The box's 1px border on each side takes it from the height. */
+    width: calc(var(--_h) - 2px);
+    --ray-icon-size: 1.1em;
+  }
+  :host([controls="sides"]) .step + .step { border-top: 0; }
+  :host([controls="sides"]) .down {
+    order: -1;
+    border-inline-end: 1px solid var(--ray-input);
+    border-radius: 0;
+    border-start-start-radius: calc(var(--_r) - 1px);
+    border-end-start-radius: calc(var(--_r) - 1px);
+  }
+  :host([controls="sides"]) .up {
+    border-inline-start: 1px solid var(--ray-input);
+    border-radius: 0;
+    border-start-end-radius: calc(var(--_r) - 1px);
+    border-end-end-radius: calc(var(--_r) - 1px);
+  }
+  :host([controls="sides"][variant="filled"]) .step, :host([controls="sides"][variant="unstyled"]) .step { border-color: transparent; }
+  :host([controls="sides"]) .sizer:not([data-text]) > .control { text-align: center; }
+  @media (pointer: coarse) { :host([controls="sides"]) .step { width: max(calc(var(--_h) - 2px), var(--ray-touch-target, 44px)); } }
 `;
 
 /** A number from text with a prefix/suffix and separators; NaN if none. */
@@ -153,6 +180,7 @@ export class RayNumberInput extends FieldControl {
     decimalSeparator: { type: String, attribute: "decimal-separator", default: "." },
     placeholder: { type: String },
     hideControls: { type: Boolean, reflect: true, attribute: "hide-controls" },
+    controls: { type: String, reflect: true, default: "stack" },
     clamp: { type: String, default: "blur" },
     format: { type: String, reflect: true, default: "number" },
     readonly: { type: Boolean, reflect: true },
@@ -192,7 +220,9 @@ export class RayNumberInput extends FieldControl {
       b.addEventListener("pointerdown", (e) => {
         if (b.disabled || e.button !== 0) return;
         e.preventDefault();
-        c.focus();
+        // With a mouse the field takes the focus (the arrow keys go on);
+        // a finger does not, or the phone's keyboard would open.
+        if (e.pointerType === "mouse") c.focus();
         this.stepBy(dir);
         let delay = 400;
         const again = () => {
@@ -215,6 +245,13 @@ export class RayNumberInput extends FieldControl {
     const c = this.control;
     this.$(".up").setAttribute("aria-label", this.t("number-input.increment"));
     this.$(".down").setAttribute("aria-label", this.t("number-input.decrement"));
+    // Beside the value they read as + and −; stacked, as arrows.
+    const sides = this.controls === "sides";
+    const icons = [[".up", sides ? "plus" : "ui.increment"], [".down", sides ? "minus" : "ui.decrement"]];
+    if (icons.some(([sel, name]) => this.$(`${sel} [data-ray-icon]`).getAttribute("data-ray-icon") !== name)) {
+      for (const [sel, name] of icons) this.$(`${sel} [data-ray-icon]`).setAttribute("data-ray-icon", name);
+      this.paintIcons();
+    }
     c.readOnly = Boolean(this.readonly);
     // The number pad has no ":".
     c.inputMode = this._duration ? "text" : "decimal";

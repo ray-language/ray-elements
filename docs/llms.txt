@@ -127,6 +127,8 @@ becomes a drawer and the shell switches to a phone layout by itself.
   `--ray-space-xl` between sections. Full height is `100dvh`, not `100vh`.
 - Set `type`, `inputmode`, `enterkeyhint` and `autocomplete` on fields: they
   pick the phone's keyboard and autofill.
+- A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
+  [+], a tap steps without the keyboard), not the stacked arrows.
 - Nothing only on hover. See the Mobile guide.
 
 ## Forms

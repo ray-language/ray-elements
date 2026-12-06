@@ -116,6 +116,11 @@ the phone knows:
 <ray-input label="Code" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="done"></ray-input>
 ```
 
+A quantity a finger changes (0 to 20 services, guests) is
+`<ray-number-input controls="sides">`: − and + beside the value, big enough
+to hit, and a tap steps without opening the keyboard. The default stacked
+arrows are for a mouse.
+
 A text field of your own (not a ray-elements one) needs the 16px itself:
 `font-size: max(16px, 1em)`.
 

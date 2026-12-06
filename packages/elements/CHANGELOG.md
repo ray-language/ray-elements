@@ -7,6 +7,18 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-number-input controls="sides"`: − before the value and + after it,
+  each a square of the field's height (44px wide at least on a touch
+  screen), with the value centered: a quantity a finger can change. The
+  default, `controls="stack"`, keeps the two small arrows.
+
+### Changed
+
+- `ray-number-input`: a tap on + or − with a finger no longer focuses the
+  field, so the phone's keyboard does not open; a mouse still focuses it.
+
 ## [0.42.0] - 2026-12-06
 
 ### Added
