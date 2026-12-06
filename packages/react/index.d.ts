@@ -804,7 +804,9 @@ export interface RayModeInputOwnProps {
   position?: "start" | "end";
   /** The trigger's accessible name, read with the current mode ("Mode: File"). */
   menuLabel?: string;
-  /** With a native host (a std/ui window with the bridge), the system's menu (no descriptions there). */
+  /** With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native. */
+  native?: boolean;
+  /** Deprecated: the older name of native, which it still turns on. */
   nativeMenu?: boolean;
   /** Current value. The value attribute is the initial value (restored on form reset). */
   value?: string;

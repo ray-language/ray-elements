@@ -45,11 +45,16 @@ type = "string"
 string = "mode-input.menu"
 description = "The trigger's accessible name, read with the current mode (\"Mode: File\")."
 
+[ray-mode-input.properties.native]
+type = "boolean"
+reflect = true
+description = "With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native."
+
 [ray-mode-input.properties.nativeMenu]
 attribute = "native-menu"
 type = "boolean"
 reflect = true
-description = "With a native host (a std/ui window with the bridge), the system's menu (no descriptions there)."
+description = "Deprecated: the older name of native, which it still turns on."
 
 [ray-mode-input.events.ray-mode-change]
 detail = "{ mode: string; previous: string | null; option: ModeOption }"

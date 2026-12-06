@@ -15,7 +15,8 @@ Properties:
 - `display`: `label` | `icon` | `both`, reflects. What the trigger shows: the mode's hint or label, its icon, or both. Default: the icon when the mode has one, else the label.
 - `position`: `start` | `end`, default `start`, reflects. The side of the field the trigger sits on.
 - `menuLabel` (attribute `menu-label`): string, default `Mode` (text `mode-input.menu`). The trigger's accessible name, read with the current mode ("Mode: File").
-- `nativeMenu` (attribute `native-menu`): boolean, reflects. With a native host (a std/ui window with the bridge), the system's menu (no descriptions there).
+- `native`: boolean, reflects. With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.
+- `nativeMenu` (attribute `native-menu`): boolean, reflects. Deprecated: the older name of native, which it still turns on.
 
 Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
 

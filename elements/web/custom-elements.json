@@ -7123,11 +7123,19 @@
               "default": "Mode"
             },
             {
+              "name": "native",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.",
+              "fieldName": "native"
+            },
+            {
               "name": "native-menu",
               "type": {
                 "text": "boolean"
               },
-              "description": "With a native host (a std/ui window with the bridge), the system's menu (no descriptions there).",
+              "description": "Deprecated: the older name of native, which it still turns on.",
               "fieldName": "nativeMenu"
             },
             {
@@ -7309,11 +7317,21 @@
             },
             {
               "kind": "field",
+              "name": "native",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.",
+              "attribute": "native",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "nativeMenu",
               "type": {
                 "text": "boolean"
               },
-              "description": "With a native host (a std/ui window with the bridge), the system's menu (no descriptions there).",
+              "description": "Deprecated: the older name of native, which it still turns on.",
               "attribute": "native-menu",
               "reflects": true
             },

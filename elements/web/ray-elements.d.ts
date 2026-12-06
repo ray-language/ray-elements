@@ -1181,7 +1181,9 @@ export declare class RayModeInput extends RayInput {
   position: "start" | "end";
   /** The trigger's accessible name, read with the current mode ("Mode: File"). */
   menuLabel: string;
-  /** With a native host (a std/ui window with the bridge), the system's menu (no descriptions there). */
+  /** With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native. */
+  native: boolean | undefined;
+  /** Deprecated: the older name of native, which it still turns on. */
   nativeMenu: boolean | undefined;
   /** The modes in use. */
   readonly modes: ModeOption[];

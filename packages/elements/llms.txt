@@ -315,8 +315,8 @@ bridge every component keeps its web behavior.
 
 `native` follows one rule: automatic (`ray-select`, `ray-date-picker`:
 `native="auto"`, the system's picker on a touch screen) when the system's
-version is equivalent; an option (`ray-menu`, `ray-file-upload`,
-`ray-bottom-nav`: `native`; `ray-mode-input`: `native-menu`) when it changes what you get
+version is equivalent; an option (`ray-menu`, `ray-mode-input`,
+`ray-file-upload`, `ray-bottom-nav`: `native`) when it changes what you get
 or drops features. On a phone, turn the options on where their limits do
 not matter (a menu of plain items, a bottom nav without custom variants).
 

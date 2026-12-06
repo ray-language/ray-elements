@@ -2374,8 +2374,13 @@
           "description": "The trigger's accessible name, read with the current mode (\"Mode: File\")."
         },
         {
+          "name": "native",
+          "description": "With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.",
+          "valueSet": "v"
+        },
+        {
           "name": "native-menu",
-          "description": "With a native host (a std/ui window with the bridge), the system's menu (no descriptions there).",
+          "description": "Deprecated: the older name of native, which it still turns on.",
           "valueSet": "v"
         },
         {

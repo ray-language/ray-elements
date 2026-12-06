@@ -24,6 +24,11 @@ change the API.
   by itself (`auto`), as an option (`native`) or always, with a table of
   the components.
 
+### Changed
+
+- `ray-mode-input`'s system menu is `native`, the name `ray-menu` uses for
+  the same thing. `native-menu` still works and is deprecated.
+
 ### Fixed
 
 - iOS no longer zooms the page into a focused field: on a touch screen

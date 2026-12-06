@@ -315,8 +315,8 @@ bridge every component keeps its web behavior.
 
 `native` follows one rule: automatic (`ray-select`, `ray-date-picker`:
 `native="auto"`, the system's picker on a touch screen) when the system's
-version is equivalent; an option (`ray-menu`, `ray-file-upload`,
-`ray-bottom-nav`: `native`; `ray-mode-input`: `native-menu`) when it changes what you get
+version is equivalent; an option (`ray-menu`, `ray-mode-input`,
+`ray-file-upload`, `ray-bottom-nav`: `native`) when it changes what you get
 or drops features. On a phone, turn the options on where their limits do
 not matter (a menu of plain items, a bottom nav without custom variants).
 
@@ -1359,7 +1359,8 @@ Properties:
 - `display`: `label` | `icon` | `both`, reflects. What the trigger shows: the mode's hint or label, its icon, or both. Default: the icon when the mode has one, else the label.
 - `position`: `start` | `end`, default `start`, reflects. The side of the field the trigger sits on.
 - `menuLabel` (attribute `menu-label`): string, default `Mode` (text `mode-input.menu`). The trigger's accessible name, read with the current mode ("Mode: File").
-- `nativeMenu` (attribute `native-menu`): boolean, reflects. With a native host (a std/ui window with the bridge), the system's menu (no descriptions there).
+- `native`: boolean, reflects. With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.
+- `nativeMenu` (attribute `native-menu`): boolean, reflects. Deprecated: the older name of native, which it still turns on.
 
 Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
 
