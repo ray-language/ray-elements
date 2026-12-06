@@ -30,6 +30,13 @@ left to your page.
 - **Safe areas.** `ray-app-bar`, `ray-bottom-nav`, `ray-drawer` and
   `ray-toaster` keep clear of the notch and the home indicator (with
   `viewport-fit=cover`, below).
+- **The keyboard.** iOS lays the on-screen keyboard over the page without
+  resizing it, so whatever is fixed to the bottom ends up behind it. While
+  it shows, ray-elements sets `--ray-keyboard-inset` on `<html>` (how much of
+  the bottom it covers, measured with `visualViewport`), and `ray-drawer`
+  uses it: a bottom sheet with fields rises with the keyboard, a side drawer
+  ends above it. Android resizes the page instead, so there the variable
+  stays unset and nothing needs to move.
 
 ## The page
 
@@ -123,6 +130,13 @@ arrows are for a mouse.
 
 A text field of your own (not a ray-elements one) needs the 16px itself:
 `font-size: max(16px, 1em)`.
+
+A bar or panel of your own fixed to the bottom, with a field in it (a chat's
+composer), rises over the keyboard with the same variable:
+
+```css
+.composer { position: fixed; inset-inline: 0; bottom: var(--ray-keyboard-inset, 0px); }
+```
 
 ## A checklist
 
