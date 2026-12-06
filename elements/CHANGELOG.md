@@ -7,6 +7,13 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-textarea autosize` showed a single line, whatever its `rows`, when it
+  got its value while hidden (in a section shown later): it measured the
+  text with nothing laid out. It now keeps the rows' height until it can
+  measure, and fits again when it shows or its width changes.
+
 ## [0.41.0] - 2026-12-06
 
 ### Added
