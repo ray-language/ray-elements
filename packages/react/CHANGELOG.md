@@ -7,17 +7,22 @@ change the API.
 
 ## [Unreleased]
 
-### Fixed
-
-- `ray-menu`'s reference said its `native` menu was desktop only; it opens
-  as the system's menu on a phone too (raylang 1.27.120+), and the summary
-  now mentions it.
-
 ### Added
 
 - RAYLANG.md and `llms.txt` say when a component uses the system's control
   by itself (`auto`), as an option (`native`) or always, with a table of
   the components.
+
+### Changed
+
+- `ray-mode-input`'s system menu is `native`, the name `ray-menu` uses for
+  the same thing. `native-menu` still works and is deprecated.
+
+### Fixed
+
+- `ray-menu`'s reference said its `native` menu was desktop only; it opens
+  as the system's menu on a phone too (raylang 1.27.120+), and the summary
+  now mentions it.
 
 ## [0.40.0] - 2026-12-04
 

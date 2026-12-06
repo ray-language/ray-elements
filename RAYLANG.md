@@ -157,7 +157,7 @@ follows one rule:
 | `confirmDialog()` | the system's alert | with a native host; `native: false` keeps the `ray-dialog` |
 | `ray-path-input` | the system's file, folder or save dialog | with a native host (the only way to get a path) |
 | `ray-menu` | the system's menu (desktop and phone) | `native` |
-| `ray-mode-input` | the system's menu | `native-menu` |
+| `ray-mode-input` | the system's menu | `native` |
 | `ray-file-upload` | the system's file dialog, giving paths | `native` |
 | `ray-bottom-nav` | the system's tab bar on a phone | `native` |
 | `ray-share-button` | the system's share sheet | always (the browser's, or the clipboard, elsewhere) |

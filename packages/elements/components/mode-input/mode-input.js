@@ -17,7 +17,8 @@
 //
 // Choosing fires a cancelable ray-mode-change ({ mode, previous, option });
 // cancelling it keeps the previous mode. Alt+ArrowDown in the field opens
-// the menu. The menu is a ray-menu of radio items, native with native-menu.
+// the menu. The menu is a ray-menu of radio items, native with `native`
+// (`native-menu`, its older name, still works).
 
 import { css, define, defineStrings } from "../../core/core.js";
 import { fieldTemplate } from "../../core/form.js";
@@ -87,6 +88,8 @@ export class RayModeInput extends RayInput {
     display: { type: String, reflect: true },
     position: { type: String, reflect: true, default: "start" },
     menuLabel: { type: String, string: "mode-input.menu" },
+    native: { type: Boolean, reflect: true },
+    /** Deprecated: the older name of native. */
     nativeMenu: { type: Boolean, reflect: true },
   };
   static styles = [...RayInput.styles, styles];
@@ -175,10 +178,15 @@ export class RayModeInput extends RayInput {
     this.#renderMenu(option);
   }
 
+  /** native, or native-menu (its older name). */
+  _native() {
+    return Boolean(this.native || this.nativeMenu);
+  }
+
   #renderMenu(option) {
     const menu = this.$(".mode-menu");
     const trigger = this.$(".trigger");
-    menu.native = Boolean(this.nativeMenu);
+    menu.native = this._native();
     menu.placement = this.position === "end" ? "bottom-end" : "bottom-start";
     const display = this.display || (option?.icon ? "icon" : "label");
     trigger.querySelector(".text").textContent = display === "icon" || !option ? "" : option.hint || option.label;
@@ -199,7 +207,7 @@ export class RayModeInput extends RayInput {
     // The menu: one radio item per mode, the current one checked.
     const all = this.modes;
     // A native menu takes the item's whole text as its title: no description there.
-    const describe = !this.nativeMenu;
+    const describe = !this._native();
     const key = JSON.stringify([describe, all.map((o) => [o.value, o.label, o.description, Boolean(o.disabled)])]);
     if (menu.dataset.key !== key) {
       menu.dataset.key = key;
