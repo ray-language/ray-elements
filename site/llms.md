@@ -129,6 +129,11 @@ becomes a drawer and the shell switches to a phone layout by itself.
   keyboard covers the page; unset otherwise and on Android).
 - A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
   [+], a tap steps without the keyboard), not the stacked arrows.
+- Reading a QR code: `<ray-qr-scanner active>` and its `ray-scan` event
+  (`e.detail.text`); the camera turns off after a read. In a raylang app on
+  iOS add `NSCameraUsageDescription` to `[app.plist]`; Android's shell does
+  not grant the camera yet (`ray-error`, reason `unavailable`). Offer typing
+  the code too. `decodeQr(imageData)` reads any picture.
 - Nothing only on hover. See the Mobile guide.
 
 ## Forms

@@ -9114,6 +9114,204 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/qr-scanner/qr-scanner.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RayQrScanner",
+          "tagName": "ray-qr-scanner",
+          "customElement": true,
+          "description": "Uses the page's camera (getUserMedia): https or localhost in a browser; in a raylang app on iOS the webview's, with NSCameraUsageDescription in [app.plist] (the system asks once; raylang 1.27.125+ plays the picture inside the page). Android's raylang shell does not grant the camera yet: ray-error with reason \"unavailable\". The camera turns off when inactive, when the page is hidden and after a read (unless continuous). Show what the code holds as text too, and offer typing it: not everyone can scan.",
+          "superclass": {
+            "name": "RayElement"
+          },
+          "attributes": [
+            {
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read.",
+              "fieldName": "active"
+            },
+            {
+              "name": "facing",
+              "type": {
+                "text": "\"environment\" | \"user\""
+              },
+              "description": "The camera: environment (the back one, for codes) or user (the front one, shown mirrored).",
+              "fieldName": "facing",
+              "default": "environment"
+            },
+            {
+              "name": "continuous",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it.",
+              "fieldName": "continuous"
+            },
+            {
+              "name": "torch",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The flashlight, where the camera has one (its button shows then).",
+              "fieldName": "torch"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Its accessible name (default \"QR code scanner\", translated): say what to scan.",
+              "fieldName": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read.",
+              "attribute": "active",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "facing",
+              "type": {
+                "text": "\"environment\" | \"user\""
+              },
+              "description": "The camera: environment (the back one, for codes) or user (the front one, shown mirrored).",
+              "attribute": "facing",
+              "reflects": true,
+              "default": "environment"
+            },
+            {
+              "kind": "field",
+              "name": "continuous",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it.",
+              "attribute": "continuous",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "torch",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The flashlight, where the camera has one (its button shows then).",
+              "attribute": "torch",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Its accessible name (default \"QR code scanner\", translated): say what to scan.",
+              "attribute": "label",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "video",
+              "description": "The video showing the camera."
+            },
+            {
+              "kind": "field",
+              "name": "scanning",
+              "description": "Whether the camera is on."
+            },
+            {
+              "kind": "method",
+              "name": "readFrame",
+              "description": "Reads the code in the camera's current frame, or in an image, a canvas, a video or ImageData (a photo the person picked): its text, or null."
+            }
+          ],
+          "events": [
+            {
+              "name": "ray-scan",
+              "type": {
+                "text": "CustomEvent<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }>"
+              },
+              "description": "A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read."
+            },
+            {
+              "name": "ray-error",
+              "type": {
+                "text": "CustomEvent<{ error: Error; reason: \"denied\" | \"unavailable\" }>"
+              },
+              "description": "The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Anything over the picture (a hint, a close button), positioned by you."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "video",
+              "description": "The <video> with the camera."
+            },
+            {
+              "name": "guide",
+              "description": "The square to aim at, its corners drawn; it turns green on a read."
+            },
+            {
+              "name": "status",
+              "description": "The message while starting, or when the camera is not available (a live region)."
+            },
+            {
+              "name": "torch",
+              "description": "The flashlight button."
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "decodeQr",
+          "description": "The decoder alone: the QR code in an ImageData (a canvas's getImageData), or null. Turned, tilted, mirrored, in shade or grainy; numeric, alphanumeric, byte (UTF-8, or the ECI's character set) and kanji segments; the error correction repairs what it can."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "RayQrScanner",
+          "declaration": {
+            "name": "RayQrScanner",
+            "module": "components/qr-scanner/qr-scanner.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ray-qr-scanner",
+          "declaration": {
+            "name": "RayQrScanner",
+            "module": "components/qr-scanner/qr-scanner.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "decodeQr",
+          "declaration": {
+            "name": "decodeQr",
+            "module": "components/qr-scanner/qr-scanner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/radio/radio.js",
       "declarations": [
         {

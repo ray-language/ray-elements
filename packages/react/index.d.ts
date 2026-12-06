@@ -1097,6 +1097,26 @@ export type RayPathInputProps = RayPathInputOwnProps & Omit<React.HTMLAttributes
 /** <ray-path-input> as a React component. */
 export declare const RayPathInput: React.ForwardRefExoticComponent<RayPathInputProps & React.RefAttributes<Ray.RayPathInput>>;
 
+export interface RayQrScannerOwnProps {
+  /** The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read. */
+  active?: boolean;
+  /** The camera: environment (the back one, for codes) or user (the front one, shown mirrored). */
+  facing?: "environment" | "user";
+  /** Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it. */
+  continuous?: boolean;
+  /** The flashlight, where the camera has one (its button shows then). */
+  torch?: boolean;
+  /** Its accessible name (default "QR code scanner", translated): say what to scan. */
+  label?: string;
+  /** A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read. */
+  onRayScan?: (event: CustomEvent<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }>) => void;
+  /** The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code. */
+  onRayError?: (event: CustomEvent<{ error: Error; reason: "denied" | "unavailable" }>) => void;
+}
+export type RayQrScannerProps = RayQrScannerOwnProps & Omit<React.HTMLAttributes<Ray.RayQrScanner>, keyof RayQrScannerOwnProps> & { children?: React.ReactNode };
+/** <ray-qr-scanner> as a React component. */
+export declare const RayQrScanner: React.ForwardRefExoticComponent<RayQrScannerProps & React.RefAttributes<Ray.RayQrScanner>>;
+
 export interface RayRadioGroupOwnProps {
   /** Value of the checked radio. Initial: the value attribute, or a radio with the checked attribute. */
   value?: string;

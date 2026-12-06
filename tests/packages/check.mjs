@@ -27,6 +27,7 @@ const CASES = [
   ["elements: icon-button", `import "@raylang/elements/icon-button";`, ["ray-icon-button", "ray-button"], 11],
   ["elements: core (setIcons)", `import { setIcons } from "@raylang/elements/core"; setIcons({});`, [], 6],
   ["elements: qr", `import "@raylang/elements/qr";`, ["ray-qr"], 12],
+  ["elements: qr-scanner", `import "@raylang/elements/qr-scanner";`, ["ray-qr-scanner"], 15],
   ["react: RayButton", `import { RayButton } from "@raylang/react"; console.log(RayButton);`, ["ray-button"], 11],
   ["vue: RaySwitch", `import { RaySwitch } from "@raylang/vue"; console.log(RaySwitch);`, ["ray-switch", "ray-checkbox"], 12], // a switch is a checkbox
   // The whole set, to show the difference (no budget: it is everything).

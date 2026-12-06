@@ -17,6 +17,14 @@ change the API.
   each a square of the field's height (44px wide at least on a touch
   screen), with the value centered: a quantity a finger can change. The
   default, `controls="stack"`, keeps the two small arrows.
+- `ray-qr-scanner`: reads a QR code with the camera, the counterpart of
+  `ray-qr`. The camera's picture with a guide, the code's text in
+  `ray-scan`, the camera off after a read (or `continuous`), a flashlight
+  button where the camera has one, `ray-error` when the camera is denied or
+  missing. Its own decoder, no dependencies, where the system has no
+  `BarcodeDetector` (Safari, iOS); `decodeQr(imageData)` reads any picture
+  and `readFrame()` a photo. In a raylang app on iOS it needs
+  `NSCameraUsageDescription` in `[app.plist]`.
 
 ### Changed
 

@@ -65,6 +65,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/components/number-input/number-input.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/password-input/password-input.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/path-input/path-input.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/components/qr-scanner/qr-scanner.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/radio/radio.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/search/search.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/components/segmented-control/segmented-control.js" fetchpriority="low">
@@ -137,14 +138,16 @@ if (location.protocol === "file:") window.__rayServeHint();
 <link rel="modulepreload" href="../../src/core/motion.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/textlayer.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/complete.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/core/qr-decode.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/hotkey.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/scroll.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/icons.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/floating.js" fetchpriority="low">
+<link rel="modulepreload" href="../../src/core/qrcode.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/strings.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/keyboard.js" fetchpriority="low">
 <link rel="modulepreload" href="../../src/core/taper.js" fetchpriority="low">
-<script type="module" blocking="render">import "../../src/components/button/button.js"; import "../../src/components/button-group/button-group.js"; import "../../src/components/icon-button/icon-button.js"; import "../../src/components/share-button/share-button.js"; import "../../src/components/toggle/toggle.js"; import "../../src/components/toggle-group/toggle-group.js"; import "../../src/components/avatar-picker/avatar-picker.js"; import "../../src/components/checkbox/checkbox.js"; import "../../src/components/checkbox-group/checkbox-group.js"; import "../../src/components/color-picker/color-picker.js"; import "../../src/components/combobox/combobox.js"; import "../../src/components/date-picker/date-picker.js"; import "../../src/components/file-upload/file-upload.js"; import "../../src/components/image-crop/image-crop.js"; import "../../src/components/input/input.js"; import "../../src/components/knob/knob.js"; import "../../src/components/mode-input/mode-input.js"; import "../../src/components/number-input/number-input.js"; import "../../src/components/password-input/password-input.js"; import "../../src/components/path-input/path-input.js"; import "../../src/components/radio/radio.js"; import "../../src/components/search/search.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/slider/slider.js"; import "../../src/components/switch/switch.js"; import "../../src/components/tags-input/tags-input.js"; import "../../src/components/textarea/textarea.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/breadcrumbs/breadcrumbs.js"; import "../../src/components/doc-tabs/doc-tabs.js"; import "../../src/components/nav-link/nav-link.js"; import "../../src/components/pagination/pagination.js"; import "../../src/components/sidebar/sidebar.js"; import "../../src/components/stepper/stepper.js"; import "../../src/components/tabs/tabs.js"; import "../../src/components/command-palette/command-palette.js"; import "../../src/components/dialog/dialog.js"; import "../../src/components/drawer/drawer.js"; import "../../src/components/menu/menu.js"; import "../../src/components/popover/popover.js"; import "../../src/components/tooltip/tooltip.js"; import "../../src/components/accordion/accordion.js"; import "../../src/components/attachment/attachment.js"; import "../../src/components/avatar/avatar.js"; import "../../src/components/badge/badge.js"; import "../../src/components/blockquote/blockquote.js"; import "../../src/components/carousel/carousel.js"; import "../../src/components/code/code.js"; import "../../src/components/icon/icon.js"; import "../../src/components/indicator/indicator.js"; import "../../src/components/kbd/kbd.js"; import "../../src/components/meter/meter.js"; import "../../src/components/qr/qr.js"; import "../../src/components/stat/stat.js"; import "../../src/components/table/table.js"; import "../../src/components/timeline/timeline.js"; import "../../src/components/alert/alert.js"; import "../../src/components/empty-state/empty-state.js"; import "../../src/components/notification/notification.js"; import "../../src/components/progress/progress.js"; import "../../src/components/pulse/pulse.js"; import "../../src/components/ring-progress/ring-progress.js"; import "../../src/components/skeleton/skeleton.js"; import "../../src/components/spinner/spinner.js"; import "../../src/components/step-dots/step-dots.js"; import "../../src/components/app-bar/app-bar.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/aspect-ratio/aspect-ratio.js"; import "../../src/components/card/card.js"; import "../../src/components/center/center.js"; import "../../src/components/container/container.js"; import "../../src/components/grid/grid.js"; import "../../src/components/group/group.js"; import "../../src/components/scroll-area/scroll-area.js"; import "../../src/components/separator/separator.js"; import "../../src/components/split/split.js"; import "../../src/components/stack/stack.js"; import "../../src/components/statusbar/statusbar.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
+<script type="module" blocking="render">import "../../src/components/button/button.js"; import "../../src/components/button-group/button-group.js"; import "../../src/components/icon-button/icon-button.js"; import "../../src/components/share-button/share-button.js"; import "../../src/components/toggle/toggle.js"; import "../../src/components/toggle-group/toggle-group.js"; import "../../src/components/avatar-picker/avatar-picker.js"; import "../../src/components/checkbox/checkbox.js"; import "../../src/components/checkbox-group/checkbox-group.js"; import "../../src/components/color-picker/color-picker.js"; import "../../src/components/combobox/combobox.js"; import "../../src/components/date-picker/date-picker.js"; import "../../src/components/file-upload/file-upload.js"; import "../../src/components/image-crop/image-crop.js"; import "../../src/components/input/input.js"; import "../../src/components/knob/knob.js"; import "../../src/components/mode-input/mode-input.js"; import "../../src/components/number-input/number-input.js"; import "../../src/components/password-input/password-input.js"; import "../../src/components/path-input/path-input.js"; import "../../src/components/qr-scanner/qr-scanner.js"; import "../../src/components/radio/radio.js"; import "../../src/components/search/search.js"; import "../../src/components/segmented-control/segmented-control.js"; import "../../src/components/select/select.js"; import "../../src/components/slider/slider.js"; import "../../src/components/switch/switch.js"; import "../../src/components/tags-input/tags-input.js"; import "../../src/components/textarea/textarea.js"; import "../../src/components/bottom-nav/bottom-nav.js"; import "../../src/components/breadcrumbs/breadcrumbs.js"; import "../../src/components/doc-tabs/doc-tabs.js"; import "../../src/components/nav-link/nav-link.js"; import "../../src/components/pagination/pagination.js"; import "../../src/components/sidebar/sidebar.js"; import "../../src/components/stepper/stepper.js"; import "../../src/components/tabs/tabs.js"; import "../../src/components/command-palette/command-palette.js"; import "../../src/components/dialog/dialog.js"; import "../../src/components/drawer/drawer.js"; import "../../src/components/menu/menu.js"; import "../../src/components/popover/popover.js"; import "../../src/components/tooltip/tooltip.js"; import "../../src/components/accordion/accordion.js"; import "../../src/components/attachment/attachment.js"; import "../../src/components/avatar/avatar.js"; import "../../src/components/badge/badge.js"; import "../../src/components/blockquote/blockquote.js"; import "../../src/components/carousel/carousel.js"; import "../../src/components/code/code.js"; import "../../src/components/icon/icon.js"; import "../../src/components/indicator/indicator.js"; import "../../src/components/kbd/kbd.js"; import "../../src/components/meter/meter.js"; import "../../src/components/qr/qr.js"; import "../../src/components/stat/stat.js"; import "../../src/components/table/table.js"; import "../../src/components/timeline/timeline.js"; import "../../src/components/alert/alert.js"; import "../../src/components/empty-state/empty-state.js"; import "../../src/components/notification/notification.js"; import "../../src/components/progress/progress.js"; import "../../src/components/pulse/pulse.js"; import "../../src/components/ring-progress/ring-progress.js"; import "../../src/components/skeleton/skeleton.js"; import "../../src/components/spinner/spinner.js"; import "../../src/components/step-dots/step-dots.js"; import "../../src/components/app-bar/app-bar.js"; import "../../src/components/app-shell/app-shell.js"; import "../../src/components/aspect-ratio/aspect-ratio.js"; import "../../src/components/card/card.js"; import "../../src/components/center/center.js"; import "../../src/components/container/container.js"; import "../../src/components/grid/grid.js"; import "../../src/components/group/group.js"; import "../../src/components/scroll-area/scroll-area.js"; import "../../src/components/separator/separator.js"; import "../../src/components/split/split.js"; import "../../src/components/stack/stack.js"; import "../../src/components/statusbar/statusbar.js"; import "../../src/components/theme-toggle/theme-toggle.js"; document.documentElement.removeAttribute("data-ray-loading");</script>
 <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"href_matches": "*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
@@ -202,6 +205,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <ray-nav-link label="Number input" href="#number-input"></ray-nav-link>
 <ray-nav-link label="Password input" href="#password-input"></ray-nav-link>
 <ray-nav-link label="Path input (File path, Folder picker)" href="#path-input"></ray-nav-link>
+<ray-nav-link label="QR scanner (QR reader, Barcode scanner, Code scanner, Camera)" href="#qr-scanner"></ray-nav-link>
 <ray-nav-link label="Radio group" href="#radio"></ray-nav-link>
 <ray-nav-link label="Search" href="#search"></ray-nav-link>
 <ray-nav-link label="Segmented control" href="#segmented-control"></ray-nav-link>
@@ -302,6 +306,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <a class="side-link" href="#number-input">Number input</a>
 <a class="side-link" href="#password-input">Password input</a>
 <a class="side-link" href="#path-input">Path input (File path, Folder picker)</a>
+<a class="side-link" href="#qr-scanner">QR scanner (QR reader, Barcode scanner, Code scanner, Camera)</a>
 <a class="side-link" href="#radio">Radio group</a>
 <a class="side-link" href="#search">Search</a>
 <a class="side-link" href="#segmented-control">Segmented control</a>
@@ -1756,6 +1761,79 @@ if (location.protocol === "file:") window.__rayServeHint();
 <h3 id="path-input-texts">Texts</h3>
 <p class="note">What it writes itself, in English; <code>setStrings()</code> translates them (Getting started: Languages).</p>
 <div class="api"><table><thead><tr><th>Key</th><th>English</th></tr></thead><tbody><tr><td><code>path-input.browse</code></td><td>Browse…</td></tr></tbody></table></div>
+</section>
+<section id="qr-scanner" class="component">
+<h2>QR scanner <span class="aka">also QR reader, Barcode scanner, Code scanner, Camera</span></h2>
+<p class="summary">Reads a QR code with the camera (redeem a gift card, check a ticket, pair a device): the camera's picture with a guide, and the code's text in ray-scan. The counterpart of ray-qr. Its own decoder, no dependencies (about 8 KB gzip with the element, only where imported), or the system's BarcodeDetector where there is one; decodeQr() reads any image.</p>
+<div class="example"><style>
+  .demo-qrs { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--ray-space-5); align-items: start; }
+  .demo-qrs p { margin: 0; font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); }
+  .demo-qrs-out { font-family: var(--ray-font-mono); font-size: var(--ray-font-size-sm); overflow-wrap: anywhere; }
+  @media (max-width: 40em) { .demo-qrs { grid-template-columns: 1fr; } }
+</style>
+
+<div class="demo-caption">Redeem a card: point the camera at a code</div>
+<div class="demo-qrs">
+  <ray-qr-scanner id="demo-qrs" label="Scan the gift card's code"></ray-qr-scanner>
+  <div class="demo-stack">
+    <div class="demo-actions">
+      <ray-button id="demo-qrs-start" size="sm">Start the camera</ray-button>
+      <ray-switch id="demo-qrs-cont" label="Keep reading"></ray-switch>
+    </div>
+    <p>Read: <span class="demo-qrs-out" id="demo-qrs-out">nothing yet</span></p>
+    <p>The camera turns off after a read, unless it keeps reading. No camera here? Read the code below from its picture.</p>
+  </div>
+</div>
+
+<div class="demo-caption">The decoder alone: a picture in, the text out</div>
+<div class="demo-qrs">
+  <ray-qr id="demo-qrs-code" size="lg" value="GIFT-8F3K-22QX"></ray-qr>
+  <div class="demo-stack">
+    <div class="demo-actions"><ray-button id="demo-qrs-read" size="sm" variant="default">Read this code</ray-button></div>
+    <p>Read: <span class="demo-qrs-out" id="demo-qrs-out2">—</span></p>
+  </div>
+</div>
+
+<script type="module">
+  const scanner = document.getElementById("demo-qrs");
+  const out = document.getElementById("demo-qrs-out");
+  const start = document.getElementById("demo-qrs-start");
+  const sync = () => (start.textContent = scanner.active ? "Stop the camera" : "Start the camera");
+  start.addEventListener("click", () => {
+    scanner.active = !scanner.active;
+    sync();
+  });
+  document.getElementById("demo-qrs-cont").addEventListener("change", (e) => (scanner.continuous = e.target.checked));
+  scanner.addEventListener("ray-scan", (e) => {
+    out.textContent = e.detail.text;
+    queueMicrotask(sync);
+  });
+  scanner.addEventListener("ray-error", (e) => {
+    out.textContent = `no camera (${e.detail.reason})`;
+    scanner.active = false;
+    sync();
+  });
+  document.getElementById("demo-qrs-read").addEventListener("click", async () => {
+    const png = await document.getElementById("demo-qrs-code").toPNG();
+    const img = await createImageBitmap(png);
+    const found = await scanner.readFrame(img);
+    document.getElementById("demo-qrs-out2").textContent = found ? found.text : "no code found";
+  });
+</script>
+</div>
+<details class="source" data-code-src="code/qr-scanner.html"><summary>Code</summary>
+<div class="source-switch"><ray-segmented-control size="xs" aria-label="Language" value="html" data-source-switch><option value="html">HTML</option><option value="react">React</option><option value="vue">Vue</option></ray-segmented-control></div>
+<div class="source-body"><p class="source-status"><a href="../code/qr-scanner.html">Open the code</a></p></div></details>
+<p class="tag"><code>&lt;ray-qr-scanner&gt;</code> &middot; <code>RayQrScanner</code></p>
+<p class="note">Uses the page's camera (getUserMedia): https or localhost in a browser; in a raylang app on iOS the webview's, with NSCameraUsageDescription in [app.plist] (the system asks once; raylang 1.27.125+ plays the picture inside the page). Android's raylang shell does not grant the camera yet: ray-error with reason &quot;unavailable&quot;. The camera turns off when inactive, when the page is hidden and after a read (unless continuous). Show what the code holds as text too, and offer typing it: not everyone can scan.</p>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>active</code></td><td><code>active</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read.</td></tr><tr><td><code>facing</code></td><td><code>facing</code> <span class="reflects">reflects</span></td><td><code>environment</code> | <code>user</code></td><td><code>environment</code></td><td>The camera: environment (the back one, for codes) or user (the front one, shown mirrored).</td></tr><tr><td><code>continuous</code></td><td><code>continuous</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it.</td></tr><tr><td><code>torch</code></td><td><code>torch</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>The flashlight, where the camera has one (its button shows then).</td></tr><tr><td><code>label</code></td><td><code>label</code></td><td>string</td><td></td><td>Its accessible name (default &quot;QR code scanner&quot;, translated): say what to scan.</td></tr></tbody></table></div>
+
+<div class="api"><table><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td><code>ray-scan</code></td><td>A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read.</td></tr><tr><td><code>ray-error</code></td><td>The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code.</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>Anything over the picture (a hint, a close button), positioned by you.</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>video</code></td><td>The &lt;video&gt; with the camera.</td></tr><tr><td><code>guide</code></td><td>The square to aim at, its corners drawn; it turns green on a read.</td></tr><tr><td><code>status</code></td><td>The message while starting, or when the camera is not available (a live region).</td></tr><tr><td><code>torch</code></td><td>The flashlight button.</td></tr></tbody></table></div>
+<h3 id="qr-scanner-texts">Texts</h3>
+<p class="note">What it writes itself, in English; <code>setStrings()</code> translates them (Getting started: Languages).</p>
+<div class="api"><table><thead><tr><th>Key</th><th>English</th></tr></thead><tbody><tr><td><code>qr-scanner.label</code></td><td>QR code scanner</td></tr><tr><td><code>qr-scanner.starting</code></td><td>Starting the camera…</td></tr><tr><td><code>qr-scanner.denied</code></td><td>The camera is not allowed. Allow it in the settings to scan.</td></tr><tr><td><code>qr-scanner.unavailable</code></td><td>There is no camera to scan with.</td></tr><tr><td><code>qr-scanner.read</code></td><td>Code read</td></tr><tr><td><code>qr-scanner.torch</code></td><td>Flashlight</td></tr></tbody></table></div>
 </section>
 <section id="radio" class="component">
 <h2>Radio group</h2>

@@ -133,6 +133,11 @@ becomes a drawer and the shell switches to a phone layout by itself.
   keyboard covers the page; unset otherwise and on Android).
 - A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
   [+], a tap steps without the keyboard), not the stacked arrows.
+- Reading a QR code: `<ray-qr-scanner active>` and its `ray-scan` event
+  (`e.detail.text`); the camera turns off after a read. In a raylang app on
+  iOS add `NSCameraUsageDescription` to `[app.plist]`; Android's shell does
+  not grant the camera yet (`ray-error`, reason `unavailable`). Offer typing
+  the code too. `decodeQr(imageData)` reads any picture.
 - Nothing only on hover. See the Mobile guide.
 
 ## Forms
@@ -1559,6 +1564,59 @@ while (true) {
     }
 }
 ```
+
+### QR scanner (also QR reader, Barcode scanner, Code scanner, Camera)
+
+Reads a QR code with the camera (redeem a gift card, check a ticket, pair a device): the camera's picture with a guide, and the code's text in ray-scan. The counterpart of ray-qr. Its own decoder, no dependencies (about 8 KB gzip with the element, only where imported), or the system's BarcodeDetector where there is one; decodeQr() reads any image.
+
+Import: `import "@raylang/elements/qr-scanner";` · Category: Inputs
+
+#### `<ray-qr-scanner>` (RayQrScanner, extends RayElement)
+
+Uses the page's camera (getUserMedia): https or localhost in a browser; in a raylang app on iOS the webview's, with NSCameraUsageDescription in [app.plist] (the system asks once; raylang 1.27.125+ plays the picture inside the page). Android's raylang shell does not grant the camera yet: ray-error with reason "unavailable". The camera turns off when inactive, when the page is hidden and after a read (unless continuous). Show what the code holds as text too, and offer typing it: not everyone can scan.
+
+Properties:
+
+- `active`: boolean, reflects. The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read.
+- `facing`: `environment` | `user`, default `environment`, reflects. The camera: environment (the back one, for codes) or user (the front one, shown mirrored).
+- `continuous`: boolean, reflects. Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it.
+- `torch`: boolean, reflects. The flashlight, where the camera has one (its button shows then).
+- `label`: string. Its accessible name (default "QR code scanner", translated): say what to scan.
+
+Events:
+
+- `ray-scan` (detail `{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }`): A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read.
+- `ray-error` (detail `{ error: Error; reason: "denied" | "unavailable" }`): The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code.
+
+Slots:
+
+- (default): Anything over the picture (a hint, a close button), positioned by you.
+
+Parts (`::part()`):
+
+- `video`: The <video> with the camera.
+- `guide`: The square to aim at, its corners drawn; it turns green on a read.
+- `status`: The message while starting, or when the camera is not available (a live region).
+- `torch`: The flashlight button.
+
+Methods and properties:
+
+- `readonly video: HTMLVideoElement`: The video showing the camera.
+- `readonly scanning: boolean`: Whether the camera is on.
+- `readFrame(source?: CanvasImageSource | ImageData): Promise<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] } | null>`: Reads the code in the camera's current frame, or in an image, a canvas, a video or ImageData (a photo the person picked): its text, or null.
+
+Exports (from `@raylang/elements/qr-scanner` and `@raylang/elements`):
+
+- `function decodeQr(image: { data: Uint8ClampedArray | number[]; width: number; height: number }): { text: string; bytes: Uint8Array; version: number; ecc: "L" | "M" | "Q" | "H"; corners: { x: number; y: number }[] } | null`: The decoder alone: the QR code in an ImageData (a canvas's getImageData), or null. Turned, tilted, mirrored, in shade or grainy; numeric, alphanumeric, byte (UTF-8, or the ECI's character set) and kanji segments; the error correction repairs what it can.
+
+Texts (`setStrings`; English):
+
+- `qr-scanner.label`: QR code scanner
+- `qr-scanner.starting`: Starting the camera…
+- `qr-scanner.denied`: The camera is not allowed. Allow it in the settings to scan.
+- `qr-scanner.unavailable`: There is no camera to scan with.
+- `qr-scanner.read`: Code read
+- `qr-scanner.torch`: Flashlight
 
 ### Radio group
 

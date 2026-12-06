@@ -1114,6 +1114,25 @@ export interface RayPathInputProps {
 /** <ray-path-input> as a Vue component. */
 export declare const RayPathInput: DefineComponent<RayPathInputProps>;
 
+export interface RayQrScannerProps {
+  /** The camera on and reading. The first time, the system asks for permission. Without continuous, it turns itself off after a read. */
+  active?: boolean;
+  /** The camera: environment (the back one, for codes) or user (the front one, shown mirrored). */
+  facing?: "environment" | "user";
+  /** Keeps reading after a code (a ticket queue): the same text again only after 2.5 s away from it. */
+  continuous?: boolean;
+  /** The flashlight, where the camera has one (its button shows then). */
+  torch?: boolean;
+  /** Its accessible name (default "QR code scanner", translated): say what to scan. */
+  label?: string;
+  /** A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read. */
+  onRayScan?: (event: CustomEvent<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }>) => void;
+  /** The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code. */
+  onRayError?: (event: CustomEvent<{ error: Error; reason: "denied" | "unavailable" }>) => void;
+}
+/** <ray-qr-scanner> as a Vue component. */
+export declare const RayQrScanner: DefineComponent<RayQrScannerProps>;
+
 export interface RayRadioGroupProps {
   /** Value of the checked radio. Initial: the value attribute, or a radio with the checked attribute. */
   value?: string;
@@ -2863,6 +2882,7 @@ export declare const components: {
   RayNumberInput: typeof RayNumberInput;
   RayPasswordInput: typeof RayPasswordInput;
   RayPathInput: typeof RayPathInput;
+  RayQrScanner: typeof RayQrScanner;
   RayRadioGroup: typeof RayRadioGroup;
   RayRadio: typeof RayRadio;
   RayRadioCard: typeof RayRadioCard;
@@ -2969,6 +2989,7 @@ declare module "vue" {
     RayNumberInput: typeof RayNumberInput;
     RayPasswordInput: typeof RayPasswordInput;
     RayPathInput: typeof RayPathInput;
+    RayQrScanner: typeof RayQrScanner;
     RayRadioGroup: typeof RayRadioGroup;
     RayRadio: typeof RayRadio;
     RayRadioCard: typeof RayRadioCard;

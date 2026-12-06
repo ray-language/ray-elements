@@ -133,6 +133,11 @@ becomes a drawer and the shell switches to a phone layout by itself.
   keyboard covers the page; unset otherwise and on Android).
 - A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
   [+], a tap steps without the keyboard), not the stacked arrows.
+- Reading a QR code: `<ray-qr-scanner active>` and its `ray-scan` event
+  (`e.detail.text`); the camera turns off after a read. In a raylang app on
+  iOS add `NSCameraUsageDescription` to `[app.plist]`; Android's shell does
+  not grant the camera yet (`ray-error`, reason `unavailable`). Offer typing
+  the code too. `decodeQr(imageData)` reads any picture.
 - Nothing only on hover. See the Mobile guide.
 
 ## Forms
@@ -374,6 +379,7 @@ before upgrading.
 - [Number input](https://elements.raylang.dev/components/number-input.md): `<ray-number-input>` (Inputs). A number field (Mantine's NumberInput): + and − buttons (hold to repeat), arrow keys, min, max and step, fixed decimals, a prefix and a suffix, a thousands separator, or a duration (m:ss).
 - [Password input](https://elements.raylang.dev/components/password-input.md): `<ray-password-input>` (Inputs). A password field with a button that shows or hides what was typed (Mantine's PasswordInput).
 - [Path input](https://elements.raylang.dev/components/path-input.md): `<ray-path-input>` (Inputs). A field for a path on disk: a file to open, a folder, or where to save.
+- [QR scanner](https://elements.raylang.dev/components/qr-scanner.md): `<ray-qr-scanner>` (Inputs). Reads a QR code with the camera (redeem a gift card, check a ticket, pair a device): the camera's picture with a guide, and the code's text in ray-scan.
 - [Radio group](https://elements.raylang.dev/components/radio.md): `<ray-radio-group>`, `<ray-radio>`, `<ray-radio-card>` (Inputs). One choice among options: ray-radio (or ray-radio-card) elements inside a ray-radio-group, which is the form control.
 - [Search](https://elements.raylang.dev/components/search.md): `<ray-search>` (Inputs). A search box: icon, clear button, an optional shortcut that focuses it, and a debounced ray-search event.
 - [Segmented control](https://elements.raylang.dev/components/segmented-control.md): `<ray-segmented-control>` (Inputs). One choice among a few, as a segmented row with a sliding indicator.
