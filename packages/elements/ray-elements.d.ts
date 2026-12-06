@@ -1321,6 +1321,8 @@ export declare class RayQrScanner extends RayElement {
   readonly video: HTMLVideoElement;
   /** Whether the camera is on. */
   readonly scanning: boolean;
+  /** The code just read is not one the app takes (an unknown card, a used ticket): the guide turns red instead of green, and the camera stays on, or comes back on after a single read, to scan another; that code is not reported again while it stays in sight (2.5 s out of sight resets it). Call it in the ray-scan listener or later, once the code is checked. */
+  reject(): void;
   /** Reads the code in the camera's current frame, or in an image, a canvas, a video or ImageData (a photo the person picked): its text, or null. */
   readFrame(source?: CanvasImageSource | ImageData): Promise<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] } | null>;
   addEventListener<K extends keyof RayQrScannerEventMap>(type: K, listener: (this: RayQrScanner, ev: RayQrScannerEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
@@ -1329,7 +1331,7 @@ export declare class RayQrScanner extends RayElement {
   removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
 }
 export interface RayQrScannerEventMap extends HTMLElementEventMap {
-  /** A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read. */
+  /** A code was read: its text (and the bytes of its byte segments). The guide turns green, unless reject() says the app does not take it. preventDefault() keeps the camera on for another read. */
   "ray-scan": CustomEvent<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }>;
   /** The camera could not start: denied (the person or the system said no) or unavailable (no camera, an insecure page, a shell that does not grant it). The scanner says so in its box; offer typing the code. */
   "ray-error": CustomEvent<{ error: Error; reason: "denied" | "unavailable" }>;

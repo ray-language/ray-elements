@@ -99,17 +99,19 @@ T.test("qr-scanner: readFrame reads a picture; ray-qr's PNG round trip", async (
   box.remove();
 });
 
-// The camera: a canvas's stream instead of getUserMedia.
+// The camera: a canvas's stream instead of getUserMedia. On the prototype:
+// an expando on navigator.mediaDevices can be lost, since WebKit may drop
+// that wrapper and make a new one when nothing holds it.
 async function withCamera(impl, fn) {
-  const md = navigator.mediaDevices;
-  const had = Boolean(md);
-  const original = md?.getUserMedia;
-  if (!had) Object.defineProperty(navigator, "mediaDevices", { value: {}, configurable: true });
-  navigator.mediaDevices.getUserMedia = impl;
+  const proto = globalThis.MediaDevices?.prototype;
+  const had = Boolean(navigator.mediaDevices && proto);
+  const original = proto?.getUserMedia;
+  if (had) proto.getUserMedia = impl;
+  else Object.defineProperty(navigator, "mediaDevices", { value: { getUserMedia: impl }, configurable: true });
   try {
     await fn();
   } finally {
-    if (had) navigator.mediaDevices.getUserMedia = original;
+    if (had) proto.getUserMedia = original;
     else delete navigator.mediaDevices;
   }
 }
@@ -169,6 +171,100 @@ T.test("qr-scanner: a denied or missing camera says so and fires ray-error", asy
     for (let i = 0; i < 20 && !scanner.hasAttribute("data-state"); i++) await new Promise((r) => setTimeout(r, 10));
     await new Promise((r) => setTimeout(r, 30));
     T.eq(scanner.getAttribute("data-state"), "unavailable", "no camera");
+    box.remove();
+  });
+});
+
+// A canvas's stream showing `text`'s code, as the camera.
+function fakeCamera(text, tracks) {
+  return async () => {
+    const { canvas } = draw(text, { px: 6, size: 400 });
+    const stream = canvas.captureStream(10);
+    tracks?.push(...stream.getTracks());
+    const g = canvas.getContext("2d");
+    const tick = setInterval(() => { g.fillStyle = "rgb(255 255 255 / 0.01)"; g.fillRect(0, 0, 1, 1); }, 50);
+    stream.getTracks()[0].addEventListener("ended", () => clearInterval(tick));
+    setTimeout(() => clearInterval(tick), 10000);
+    return stream;
+  };
+}
+const scanned = (el, phase = "") => new Promise((resolve, reject) => {
+  el.addEventListener("ray-scan", (e) => resolve(e), { once: true });
+  setTimeout(() => reject(new Error(`no ray-scan in 6 s ${phase} (state ${el.getAttribute("data-state")}, active ${el.active}, scanning ${el.scanning})`)), 6000);
+});
+const until = async (cond, ms = 3000) => {
+  for (const end = Date.now() + ms; !cond() && Date.now() < end; ) await new Promise((r) => setTimeout(r, 20));
+  return cond();
+};
+
+T.test("qr-scanner: reject() turns the guide red and keeps scanning (finding #572)", async (T) => {
+  await withCamera(fakeCamera("CARD-UNKNOWN"), async () => {
+    const box = await mount(`<ray-qr-scanner continuous></ray-qr-scanner>`);
+    const scanner = box.firstElementChild;
+    const color = () => getComputedStyle(scanner.shadowRoot.querySelector(".guide")).color;
+    // Continuous: rejected in the listener.
+    scanner.addEventListener("ray-scan", (e) => e.target.reject(), { once: true });
+    let read = scanned(scanner);
+    scanner.active = true;
+    await read;
+    T.eq(scanner.getAttribute("data-state"), "rejected", "red, not green");
+    T.ok(color() !== getComputedStyle(scanner.shadowRoot.querySelector(".torch")).color, `the guide's red (${color()})`);
+    T.ok(scanner.scanning, "the camera stays on");
+    T.ok(await until(() => scanner.getAttribute("data-state") === "scanning"), "then back to scanning");
+    scanner.active = false;
+    await T.settle();
+    // A single read, rejected in the listener: the camera stays on for another.
+    scanner.continuous = false;
+    scanner.addEventListener("ray-scan", (e) => e.target.reject(), { once: true });
+    read = scanned(scanner, "single, rejected");
+    scanner.active = true;
+    await read;
+    await T.settle();
+    T.eq(scanner.active, true, "a single read rejected in the listener: still active");
+    T.ok(scanner.scanning, "and scanning");
+    scanner.active = false;
+    await T.settle();
+    // A single read accepted: green and off; rejected later: back on, red.
+    read = scanned(scanner, "single, accepted");
+    scanner.active = true;
+    await read;
+    await T.settle();
+    T.eq(scanner.getAttribute("data-state") ?? "", "", "accepted: the camera went off");
+    T.eq(scanner.active, false);
+    scanner.reject();
+    T.eq(scanner.active, true, "rejected after the check: the camera comes back");
+    T.ok(await until(() => scanner.getAttribute("data-state") === "rejected"), "red once it shows");
+    T.ok(await until(() => scanner.getAttribute("data-state") === "scanning"), "then scanning for another");
+    let again = 0;
+    const count = () => again++;
+    scanner.addEventListener("ray-scan", count);
+    await new Promise((r) => setTimeout(r, 900));
+    scanner.removeEventListener("ray-scan", count);
+    T.eq(again, 0, "the rejected card, still in sight, is not reported again");
+    T.ok(scanner.active && scanner.scanning, "and the camera waits for another");
+    // Rejected right after the read (a step later than the listener): still back on.
+    scanner.active = false;
+    await T.settle();
+    read = scanned(scanner, "single, rejected a step later");
+    scanner.active = true;
+    (await read).target.reject();
+    await T.settle();
+    T.eq(scanner.active, true, "rejected a step after the read: active again");
+    T.ok(await until(() => scanner.scanning), "and scanning");
+    scanner.active = false;
+    box.remove();
+  });
+});
+
+T.test("qr-scanner: an accepted read marks the guide green", async (T) => {
+  await withCamera(fakeCamera("CARD-OK"), async () => {
+    const box = await mount(`<ray-qr-scanner continuous></ray-qr-scanner>`);
+    const scanner = box.firstElementChild;
+    const read = scanned(scanner);
+    scanner.active = true;
+    await read;
+    T.eq(scanner.getAttribute("data-state"), "read", "green");
+    scanner.active = false;
     box.remove();
   });
 });

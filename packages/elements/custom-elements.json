@@ -9232,6 +9232,11 @@
             },
             {
               "kind": "method",
+              "name": "reject",
+              "description": "The code just read is not one the app takes (an unknown card, a used ticket): the guide turns red instead of green, and the camera stays on, or comes back on after a single read, to scan another; that code is not reported again while it stays in sight (2.5 s out of sight resets it). Call it in the ray-scan listener or later, once the code is checked."
+            },
+            {
+              "kind": "method",
               "name": "readFrame",
               "description": "Reads the code in the camera's current frame, or in an image, a canvas, a video or ImageData (a photo the person picked): its text, or null."
             }
@@ -9242,7 +9247,7 @@
               "type": {
                 "text": "CustomEvent<{ text: string; bytes: Uint8Array; version: number; ecc: string; corners: { x: number; y: number }[] }>"
               },
-              "description": "A code was read: its text (and the bytes of its byte segments). preventDefault() keeps the camera on for another read."
+              "description": "A code was read: its text (and the bytes of its byte segments). The guide turns green, unless reject() says the app does not take it. preventDefault() keeps the camera on for another read."
             },
             {
               "name": "ray-error",
@@ -9265,7 +9270,7 @@
             },
             {
               "name": "guide",
-              "description": "The square to aim at, its corners drawn; it turns green on a read."
+              "description": "The square to aim at, its corners drawn; it turns green on a read, red on reject()."
             },
             {
               "name": "status",
