@@ -4503,6 +4503,10 @@ focus:
 - `--ray-focus-ring-width`: 2px
 - `--ray-focus-ring-offset`: 2px
 
+touch:
+
+- `--ray-touch-target`: 44px
+
 duration:
 
 - `--ray-duration-fast`: 120ms

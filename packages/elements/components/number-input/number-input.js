@@ -37,7 +37,7 @@ const styles = css`
     align-self: stretch;
     min-width: 0;
     overflow: hidden;
-    font-size: var(--_fs);
+    font-size: var(--_ifs);
     font-variant-numeric: tabular-nums;
     --_ps: calc(var(--_px) * 0.66);
   }
@@ -50,7 +50,7 @@ const styles = css`
   .sizer > .control { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding-inline-start: var(--_ps); }
   .affix {
     color: var(--ray-muted-foreground);
-    font-size: var(--_fs);
+    font-size: var(--_ifs);
     white-space: pre;
   }
   .affix[hidden] { display: none; }

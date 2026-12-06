@@ -9,12 +9,26 @@ change the API.
 
 ### Added
 
+- On a touch screen (`pointer: coarse`) `ray-button`, `ray-icon-button`,
+  `ray-checkbox`, `ray-switch` and `ray-radio` take taps in a 44px area
+  around them when they are smaller (a `size="xs"` icon button, a
+  checkbox's box), without growing or moving anything. The size is the new
+  token `--ray-touch-target`.
 - The Mobile guide (`MOBILE.md`, mobile.html on the site): mobile first,
   what the components do on a phone, the viewport meta, and the sizes,
   spacing and layout to use; and a "Phones" section in `llms.txt`.
 - `ray-elements check` warns about a viewport meta with `maximum-scale`
   under 2 or `user-scalable=no` (rule `viewport-zoom`): they block pinch
   zoom.
+
+### Fixed
+
+- iOS no longer zooms the page into a focused field: on a touch screen
+  (`pointer: coarse`) the text typed in `ray-input`, `ray-textarea`,
+  `ray-number-input`, `ray-combobox`, `ray-tags-input`, `ray-color-input`
+  (and the inputs built on `ray-input`) and in `ray-command-palette` is at
+  least 16px, whatever the field's `size`. The label, the box and the
+  desktop are unchanged.
 
 ## [0.40.0] - 2026-12-04
 
