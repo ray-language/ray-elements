@@ -23,7 +23,8 @@ change the API.
 - `ray-textarea autosize` showed a single line, whatever its `rows`, when it
   got its value while hidden (in a section shown later): it measured the
   text with nothing laid out. It now keeps the rows' height until it can
-  measure, and fits again when it shows or its width changes.
+  measure, and fits again (in the next frame) when it shows or its width
+  changes.
 - `ray-bottom-nav native`: the system's tab bar stayed on screen, with taps
   that did nothing, after the app loaded another page; and a
   `<ray-bottom-nav native hidden>` there did not take it away. Leaving the

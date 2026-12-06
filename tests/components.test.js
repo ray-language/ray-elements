@@ -268,7 +268,7 @@ T.test("textarea: autosize keeps its rows, also when shown after being hidden", 
   const hidden = section.firstElementChild;
   hidden.value = "One line";
   await T.settle();
-  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
   section.hidden = false;
   await frames();
   const rows5 = fixed.control.offsetHeight;
