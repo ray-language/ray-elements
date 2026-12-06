@@ -9,6 +9,11 @@ change the API.
 
 ### Fixed
 
+- `configure({ defaults })` now also reaches the elements already on the
+  page. The ones written in the HTML connect when the components are defined,
+  before the app's module can call it, so they kept the components' own
+  defaults (a field stayed at `size="sm"`). A newer default replaces an older
+  one where it was applied; an attribute or a property set still wins.
 - `ray-textarea autosize` showed a single line, whatever its `rows`, when it
   got its value while hidden (in a section shown later): it measured the
   text with nothing laid out. It now keeps the rows' height until it can

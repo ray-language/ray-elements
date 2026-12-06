@@ -94,6 +94,28 @@ const extraStyles = new WeakMap();
 const live = new Set();
 /** Tag -> { property: value }, from configure({ defaults }). */
 const componentDefaults = new Map();
+/** Element -> { property: value } it took from configure({ defaults }). */
+const appliedDefaults = new WeakMap();
+
+// Gives `el` the defaults its markup and code left unset. A property that
+// holds an earlier default (unchanged since) takes the new one.
+function applyDefaults(el, defaults) {
+  const ctor = /** @type {typeof RayElement} */ (el.constructor);
+  const attrs = attrMaps.get(ctor);
+  let applied = appliedDefaults.get(el);
+  for (const [name, value] of Object.entries(defaults)) {
+    if (!(name in ctor.properties)) continue;
+    const ours = applied?.has(name) && Object.is(el[name], applied.get(name));
+    if (!ours) {
+      if (el.hasValue(name)) continue;
+      const attr = [...attrs].find(([, prop]) => prop === name)?.[0];
+      if (attr && el.hasAttribute(attr)) continue;
+    }
+    el[name] = value;
+    if (!applied) appliedDefaults.set(el, (applied = new Map()));
+    applied.set(name, el[name]);
+  }
+}
 
 /**
  * Base class of ray-elements components.
@@ -206,15 +228,7 @@ export class RayElement extends HTMLElement {
     }
     // configure({ defaults }) for what the markup and the code left unset.
     const defaults = componentDefaults.get(this.localName);
-    if (defaults) {
-      const attrs = RayElement.#attributes(ctor);
-      for (const [name, value] of Object.entries(defaults)) {
-        if (!(name in ctor.properties) || this.hasValue(name)) continue;
-        const attr = [...attrs].find(([, prop]) => prop === name)?.[0];
-        if (attr && this.hasAttribute(attr)) continue;
-        this[name] = value;
-      }
-    }
+    if (defaults) applyDefaults(this, defaults);
     this.requestUpdate();
   }
 
@@ -362,14 +376,17 @@ export class RayElement extends HTMLElement {
 /**
  * App-wide settings.
  *   configure({ defaults: { "ray-button": { variant: "light", size: "md" } } })
- * Defaults apply to elements connected afterwards, to the properties their
- * markup and code leave unset (an attribute or a property set wins).
+ * Defaults apply to the properties the markup and code leave unset (an
+ * attribute or a property set wins): on the elements connected afterwards
+ * and on those already on the page, such as the ones written in the HTML,
+ * which connect when the components are defined, before the app's code runs.
  * @param {{ defaults?: Record<string, Record<string, unknown>> }} options
  */
 export function configure({ defaults } = {}) {
   if (defaults) {
     for (const [tag, values] of Object.entries(defaults)) {
       componentDefaults.set(tag, { ...(componentDefaults.get(tag) ?? {}), ...values });
+      for (const el of live) if (el.localName === tag) applyDefaults(el, values);
     }
   }
 }
