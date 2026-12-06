@@ -59,6 +59,7 @@ fn index(cs: [Component], guide: string, version: string, icons: string) -> stri
     out.push("- [llms-full.txt](${SITE}/llms-full.txt): these rules and the whole reference in one file: every component's API, the tokens, the icon names and the core's TypeScript declarations");
     out.push("- [Foundations](${SITE}/foundations.html): the tokens, with their values in both themes");
     out.push("- [Getting started](${SITE}/getting-started.html): install, load, theme");
+    out.push("- [Mobile](${SITE}/mobile.html): mobile first: the viewport, sizes, spacing and layout for phones");
     out.push("");
     out.push("## Optional");
     out.push("");
@@ -325,6 +326,7 @@ fn absolute_links(md: string) -> string {
         ("README.md", "getting-started.html"),
         ("RAYLANG.md", "raylang.html"),
         ("EXTENDING.md", "extending.html"),
+        ("MOBILE.md", "mobile.html"),
         ("CHARTS.md", "charts.html")
     ] {
         out = out.replace("](${from_md}", "](${SITE}/${to}");

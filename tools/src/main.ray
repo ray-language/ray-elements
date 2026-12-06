@@ -231,6 +231,14 @@ fn cmd_docs(o: Opts) -> Result<int, string> {
         )?,
         guide(
             root,
+            "MOBILE.md",
+            "mobile.html",
+            "mobile",
+            "Mobile",
+            "Mobile first: what the components do on a phone, and the sizes, spacing and page setup to use."
+        )?,
+        guide(
+            root,
             "CHARTS.md",
             "charts.html",
             "charts",
