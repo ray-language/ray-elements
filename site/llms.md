@@ -127,6 +127,8 @@ becomes a drawer and the shell switches to a phone layout by itself.
   with it by itself; your own bottom-fixed bar with a field uses
   `bottom: var(--ray-keyboard-inset, 0px)` (set on `<html>` while the
   keyboard covers the page; unset otherwise and on Android).
+- A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
+  [+], a tap steps without the keyboard), not the stacked arrows.
 - Nothing only on hover. See the Mobile guide.
 
 ## Forms

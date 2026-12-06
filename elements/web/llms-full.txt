@@ -131,6 +131,8 @@ becomes a drawer and the shell switches to a phone layout by itself.
   with it by itself; your own bottom-fixed bar with a field uses
   `bottom: var(--ray-keyboard-inset, 0px)` (set on `<html>` while the
   keyboard covers the page; unset otherwise and on Android).
+- A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
+  [+], a tap steps without the keyboard), not the stacked arrows.
 - Nothing only on hover. See the Mobile guide.
 
 ## Forms
@@ -1419,6 +1421,7 @@ Properties:
 - `clamp`: `blur` | `strict` | `none`, default `blur`. When out-of-range input is clamped: on blur, while typing, or never (then it is invalid).
 - `format`: `number` | `duration`, default `number`, reflects. duration: the value is seconds, shown and typed as m:ss (h:mm:ss when min or max reaches an hour; a plain number is seconds); aria-valuetext says "3 minutes, 15 seconds" in the page's language. decimals, prefix, suffix and the separators do not apply.
 - `hideControls` (attribute `hide-controls`): boolean, reflects. No + and − buttons (the keys still step).
+- `controls`: `stack` | `sides`, default `stack`, reflects. Where the + and − buttons go. stack: two small arrows at the end, for a mouse. sides: − before the value and + after it, each a square of the field's height (44px wide at least on a touch screen), with the value centered: for a finger, a quantity on a phone. A tap on them steps without focusing the field, so the phone's keyboard does not open; held, they repeat.
 - `placeholder`: string. Shown while empty.
 - `readonly`: boolean, reflects. Not editable, still submitted.
 

@@ -116,6 +116,47 @@ T.test("number-input: keys and buttons step, clamp, decimals, prefix/suffix, ARI
   box.remove();
 });
 
+T.test("number-input: controls=sides puts − and + beside the value, for a finger (finding #561)", async (T) => {
+  const box = await mount(`<ray-number-input label="Qty" value="1" min="0" max="20" controls="sides"></ray-number-input><ray-number-input label="Stack" value="1"></ray-number-input>`);
+  const [n, stack] = box.children;
+  const input = n.control;
+  const [down, up, field] = [n.$(".down"), n.$(".up"), input.getBoundingClientRect()];
+  const d = down.getBoundingClientRect();
+  const u = up.getBoundingClientRect();
+  T.ok(d.right <= field.left + 1 && u.left >= field.right - 1, `− before the value, + after it (${d.right}, ${field.left}–${field.right}, ${u.left})`);
+  T.ok(Math.abs(d.width - d.height) <= 1 && Math.abs(u.width - u.height) <= 1, `square buttons (${d.width}×${d.height})`);
+  T.eq(Math.round(d.height), Math.round(n.$(".box").getBoundingClientRect().height) - 2, "the field's height");
+  T.eq(getComputedStyle(input).textAlign, "center", "the value centered");
+  T.eq(down.querySelector("[data-ray-icon]").getAttribute("data-ray-icon"), "minus");
+  T.eq(up.querySelector("[data-ray-icon]").getAttribute("data-ray-icon"), "plus");
+  T.ok(up.querySelector("svg"), "painted");
+  T.eq(stack.$(".up [data-ray-icon]").getAttribute("data-ray-icon"), "ui.increment", "stacked: arrows");
+  const press = (b, pointerType) => {
+    b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, button: 0, pointerType }));
+    b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerType }));
+  };
+  let changes = 0;
+  n.addEventListener("change", () => changes++);
+  press(up, "touch");
+  await T.settle();
+  T.eq(n.value, 2, "a tap on + steps up");
+  T.ok(n.shadowRoot.activeElement !== input, "without focusing the field: no keyboard");
+  press(down, "touch");
+  press(down, "touch");
+  press(down, "touch");
+  await T.settle();
+  T.eq(n.value, 0, "− steps down, clamped at min");
+  T.eq(down.disabled, true, "− disabled at min");
+  T.eq(changes, 3, "a change per step that moved, none at min");
+  press(up, "mouse");
+  await T.settle();
+  T.eq(n.shadowRoot.activeElement, input, "a mouse focuses the field, for the arrow keys");
+  n.controls = "stack";
+  await T.settle();
+  T.eq(up.querySelector("[data-ray-icon]").getAttribute("data-ray-icon"), "ui.increment", "back to arrows");
+  box.remove();
+});
+
 T.test("number-input: a suffix hugs the number; the field is just the digits", async (T) => {
   const box = await mount(`<ray-number-input label="Every" value="10" suffix=" min" min="1"></ray-number-input><ray-number-input value="72.5" decimals="1"></ray-number-input>`);
   const [a, b] = box.children;

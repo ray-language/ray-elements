@@ -7714,6 +7714,15 @@
               "fieldName": "hideControls"
             },
             {
+              "name": "controls",
+              "type": {
+                "text": "\"stack\" | \"sides\""
+              },
+              "description": "Where the + and − buttons go. stack: two small arrows at the end, for a mouse. sides: − before the value and + after it, each a square of the field's height (44px wide at least on a touch screen), with the value centered: for a finger, a quantity on a phone. A tap on them steps without focusing the field, so the phone's keyboard does not open; held, they repeat.",
+              "fieldName": "controls",
+              "default": "stack"
+            },
+            {
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -7937,6 +7946,17 @@
               "description": "No + and − buttons (the keys still step).",
               "attribute": "hide-controls",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "type": {
+                "text": "\"stack\" | \"sides\""
+              },
+              "description": "Where the + and − buttons go. stack: two small arrows at the end, for a mouse. sides: − before the value and + after it, each a square of the field's height (44px wide at least on a touch screen), with the value centered: for a finger, a quantity on a phone. A tap on them steps without focusing the field, so the phone's keyboard does not open; held, they repeat.",
+              "attribute": "controls",
+              "reflects": true,
+              "default": "stack"
             },
             {
               "kind": "field",
