@@ -87,6 +87,12 @@ T.test("qr-scanner: readFrame reads a picture; ray-qr's PNG round trip", async (
   T.eq(scanner.getAttribute("role"), "region");
   T.eq(scanner.getAttribute("aria-label"), "QR code scanner");
   T.eq(scanner.scanning, false, "off until active");
+  // finding #571: a <video> cloned from a template plays but is never painted on iOS.
+  T.ok(!customElements.get("ray-qr-scanner").template.includes("<video"), "the video is not in the template");
+  const video = scanner.video;
+  T.eq(scanner.shadowRoot.firstElementChild, video, "it is made in the constructor, under the guide");
+  T.eq(video.getAttribute("part"), "video");
+  T.ok(video.muted && video.playsInline && video.autoplay, "muted, inline and autoplay as properties (what iOS checks)");
   const img = await createImageBitmap(await qr.toPNG());
   T.eq((await scanner.readFrame(img))?.text, "GIFT-8F3K-22QX", "a picture of the code");
   T.eq((await scanner.readFrame(draw("ImageData too").data))?.text, "ImageData too", "ImageData");

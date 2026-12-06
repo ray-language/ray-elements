@@ -125,8 +125,10 @@ export class RayQrScanner extends RayElement {
     label: { type: String, string: "qr-scanner.label" },
   };
   static styles = [styles];
+  // No <video> here: one cloned from a template is born in the template's
+  // inert document, and WebKit on iOS plays it but never paints it (a black
+  // box that still reads codes). The constructor makes it in the page's.
   static template = `
-    <video part="video" playsinline muted autoplay disablepictureinpicture></video>
     <div class="guide" part="guide"></div>
     <div class="status" part="status" role="status" aria-live="polite"></div>
     <button class="torch" part="torch" type="button" aria-pressed="false" hidden>${TORCH}</button>
@@ -142,6 +144,15 @@ export class RayQrScanner extends RayElement {
 
   constructor() {
     super();
+    const video = document.createElement("video");
+    video.setAttribute("part", "video");
+    // The attributes for the markup; the properties, since only the parser
+    // turns the muted attribute into a muted video.
+    for (const attr of ["playsinline", "muted", "autoplay", "disablepictureinpicture"]) video.setAttribute(attr, "");
+    video.playsInline = true;
+    video.muted = true;
+    video.autoplay = true;
+    this.shadowRoot.prepend(video);
     this.$(".torch").addEventListener("click", () => {
       this.torch = !this.torch;
     });
