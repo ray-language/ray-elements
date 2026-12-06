@@ -836,6 +836,42 @@ T.test("bottom-nav native: the system's icons are the line ones, with the page's
   await wait();
 });
 
+T.test("bottom-nav native: hidden at start and leaving the page take the system's bar away", async (T) => {
+  const host = await enableRaylang();
+  const original = host.tabBar;
+  const sent = [];
+  host.tabBar = (items) => { sent.push(items); return Promise.resolve(true); };
+  const wait = () => new Promise((r) => setTimeout(r, 50));
+  // A page with no bar of its own, after one that had it.
+  const box = await mount(`<ray-bottom-nav native hidden>
+    <ray-bottom-nav-item value="home" label="Home" icon="home"></ray-bottom-nav-item>
+  </ray-bottom-nav>`);
+  const nav = box.querySelector("ray-bottom-nav");
+  await wait();
+  T.eq(sent.length === 1 && sent[0].length, 0, "hidden at start: the bar an earlier page left is removed");
+  nav._nativeSync();
+  await wait();
+  T.eq(sent.length, 1, "only once");
+  nav.hidden = false;
+  await wait();
+  T.eq(sent[sent.length - 1].length, 1, "shown: the system's bar");
+  T.ok(nav.hasAttribute("data-native"));
+  dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+  T.eq(sent[sent.length - 1].length, 0, "leaving the page removes it");
+  T.ok(!nav.hasAttribute("data-native"), "and the page's bar is back");
+  dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+  await wait();
+  T.eq(sent[sent.length - 1].length, 1, "back from the page cache: it shows again");
+  T.ok(nav.hasAttribute("data-native"));
+  const count = sent.length;
+  dispatchEvent(new PageTransitionEvent("pageshow", { persisted: false }));
+  await wait();
+  T.eq(sent.length, count, "a first load sends nothing new");
+  host.tabBar = original;
+  box.remove();
+  await wait();
+});
+
 T.test("bottom-nav native: a sync during a pending tab_bar still finishes the bar", async (T) => {
   const host = await enableRaylang();
   const original = host.tabBar;

@@ -520,7 +520,8 @@ ECharts in [CHARTS.md](CHARTS.md).
   `{ shades, filled, contrast, ratio, aa }`, warning below WCAG AA. Every
   variant follows the same rules as the palette colors.
 - **Component defaults:** `configure({ defaults: { "ray-button": { variant: "light", size: "md" } } })`
-  for whatever the markup and code leave unset.
+  for whatever the markup and code leave unset, on the elements created
+  afterwards and on those already on the page.
 
 Browser support: `light-dark()` and `color-mix()` — Safari/WebKit 17.5+,
 Chrome 123+, Firefox 120+ (WebKitGTK 2.44+, current Android WebView).
