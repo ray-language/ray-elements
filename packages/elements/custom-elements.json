@@ -16310,7 +16310,7 @@
           "name": "RayMenu",
           "tagName": "ray-menu",
           "customElement": true,
-          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
+          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone).",
           "superclass": {
             "name": "Floating"
           },
@@ -16353,7 +16353,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's context menu at the pointer: items and dividers, same ray-select. Where the system has none (a phone: the bridge does not offer it) or the call fails, the page's menu opens.",
+              "description": "With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's menu: at the pointer on a desktop; on a phone (raylang 1.27.120+) at the point pressed (context) or under the trigger. Items and dividers (not labels, icons nor nested menus), checkable items with their mark; the same ray-select. Without a host, or when the call fails, the page's menu opens.",
               "fieldName": "native"
             },
             {
@@ -16414,7 +16414,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's context menu at the pointer: items and dividers, same ray-select. Where the system has none (a phone: the bridge does not offer it) or the call fails, the page's menu opens.",
+              "description": "With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's menu: at the pointer on a desktop; on a phone (raylang 1.27.120+) at the point pressed (context) or under the trigger. Items and dividers (not labels, icons nor nested menus), checkable items with their mark; the same ray-select. Without a host, or when the call fails, the page's menu opens.",
               "attribute": "native",
               "reflects": true
             },
@@ -16520,7 +16520,7 @@
           "name": "RayMenuItem",
           "tagName": "ray-menu-item",
           "customElement": true,
-          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items.",
+          "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone).",
           "superclass": {
             "name": "RayElement"
           },

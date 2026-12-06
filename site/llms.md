@@ -281,14 +281,21 @@ fn run() -> Result<int, string> {
 
 With the bridge: `<ray-file-upload native>` and `<ray-path-input>` use the
 system file dialogs and give real paths, `confirmDialog()` asks with the
-system dialog, `<ray-menu native>` opens a native context menu (fill
-items that depend on the click in its `ray-request-open`, not in your own
-`contextmenu` listener),
+system dialog, `<ray-menu native>` opens the system's menu, on a desktop
+and on a phone (fill items that depend on the click in its
+`ray-request-open`, not in your own `contextmenu` listener),
 `<ray-command-palette native-menus>` runs the app's menu bar
 (`bridge.menu`, `bridge.route`), `ray-app-shell` becomes the title bar of a
 `full_content` window, and `trackEdits(form)` shows the unsaved mark. The
 components that use it have an "In a raylang app" section. Without the
 bridge every component keeps its web behavior.
+
+`native` follows one rule: automatic (`ray-select`, `ray-date-picker`:
+`native="auto"`, the system's picker on a touch screen) when the system's
+version is equivalent; an option (`ray-menu`, `ray-file-upload`,
+`ray-bottom-nav`: `native`; `ray-mode-input`: `native-menu`) when it changes what you get
+or drops features. On a phone, turn the options on where their limits do
+not matter (a menu of plain items, a bottom nav without custom variants).
 
 ## Check your markup
 

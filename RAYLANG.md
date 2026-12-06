@@ -133,6 +133,39 @@ await enableRaylang();
 const edits = trackEdits(document.querySelector("form"));   // edits.dirty, edits.clean()
 ```
 
+## The system's controls or the component's own
+
+Some components can hand their work to the system (a picker, a menu, a
+dialog, the tab bar). Whether that is automatic, an option or the only way
+follows one rule:
+
+- **Automatic** (`auto`, the default) when the system's version gives the
+  same value and events and is the better one where it is used: the
+  pickers on a touch screen, a confirmation with a native host.
+- **An option** (off by default) when the system's version changes what the
+  app gets or drops features: paths instead of `File`s, a menu without
+  labels or icons, a tab bar without the component's variants. The app
+  decides.
+- **Always** when there is no other way: a page cannot pick a path on disk,
+  and a range or a checkbox is a native input under its own look.
+
+| Component | The system's version | When |
+|---|---|---|
+| `ray-select` | the system's picker | `native="auto"` (default): on a touch screen; `always`, `never` |
+| `ray-date-picker` | the system's date picker | `native="auto"` (default): on a touch screen; `always`, `never` |
+| `ray-input type="date\|time\|datetime-local"` | the browser's picker | always |
+| `confirmDialog()` | the system's alert | with a native host; `native: false` keeps the `ray-dialog` |
+| `ray-path-input` | the system's file, folder or save dialog | with a native host (the only way to get a path) |
+| `ray-menu` | the system's menu (desktop and phone) | `native` |
+| `ray-mode-input` | the system's menu | `native-menu` |
+| `ray-file-upload` | the system's file dialog, giving paths | `native` |
+| `ray-bottom-nav` | the system's tab bar on a phone | `native` |
+| `ray-share-button` | the system's share sheet | always (the browser's, or the clipboard, elsewhere) |
+
+On a phone, turn the options on where their limits do not matter: a
+`ray-menu` of plain items, a `ray-bottom-nav` without custom variants. The
+system's versions are the ones the user already knows.
+
 ## Principles
 
 - **The components stay agnostic.** No component imports the bridge. Without
