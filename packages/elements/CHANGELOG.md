@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-06
+
 ### Added
 
 - `--ray-bottom-nav-icon-size` and `--ray-bottom-nav-icon-stroke` set the
