@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.43.1] - 2026-12-06
+
 ### Fixed
 
 - `ray-qr-scanner` showed a black box on iOS while it still read codes: its
