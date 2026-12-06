@@ -20,6 +20,9 @@ change the API.
 - `ray-elements check` warns about a viewport meta with `maximum-scale`
   under 2 or `user-scalable=no` (rule `viewport-zoom`): they block pinch
   zoom.
+- RAYLANG.md and `llms.txt` say when a component uses the system's control
+  by itself (`auto`), as an option (`native`) or always, with a table of
+  the components.
 
 ### Fixed
 
@@ -29,6 +32,9 @@ change the API.
   (and the inputs built on `ray-input`) and in `ray-command-palette` is at
   least 16px, whatever the field's `size`. The label, the box and the
   desktop are unchanged.
+- `ray-menu`'s reference said its `native` menu was desktop only; it opens
+  as the system's menu on a phone too (raylang 1.27.120+), and the summary
+  now mentions it.
 
 ## [0.40.0] - 2026-12-04
 

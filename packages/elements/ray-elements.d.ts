@@ -2099,7 +2099,7 @@ export interface RayDrawerEventMap extends HTMLElementEventMap {
 }
 
 // --- Menu (menu)
-/** <ray-menu> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. */
+/** <ray-menu> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone). */
 export declare class RayMenu extends Floating {
   /** Shown. */
   open: boolean | undefined;
@@ -2109,7 +2109,7 @@ export declare class RayMenu extends Floating {
   context: boolean | undefined;
   /** Choosing an item does not close the menu. */
   keepOpen: boolean | undefined;
-  /** With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's context menu at the pointer: items and dividers, same ray-select. Where the system has none (a phone: the bridge does not offer it) or the call fails, the page's menu opens. */
+  /** With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's menu: at the pointer on a desktop; on a phone (raylang 1.27.120+) at the point pressed (context) or under the trigger. Items and dividers (not labels, icons nor nested menus), checkable items with their mark; the same ray-select. Without a host, or when the call fails, the page's menu opens. */
   native: boolean | undefined;
   /** What the panel is placed against instead of the trigger: an element, a DOMRect or a function returning one (a text range, the pointer; read again on every reposition). The trigger still opens it. */
   anchor: Element | DOMRect | (() => DOMRect) | null;
@@ -2140,7 +2140,7 @@ export interface RayMenuEventMap extends HTMLElementEventMap {
   /** After it closed. */
   "ray-close": CustomEvent<unknown>;
 }
-/** <ray-menu-item> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. */
+/** <ray-menu-item> A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone). */
 export declare class RayMenuItem extends RayElement {
   /** Reported in ray-select (default: the text). */
   value: string | undefined;

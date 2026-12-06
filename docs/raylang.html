@@ -99,6 +99,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <div class="nav-group"><p class="nav-group-title">raylang</p>
 <ray-nav-link label="Today" href="#today"></ray-nav-link>
 <ray-nav-link label="Using the bridge" href="#using-the-bridge"></ray-nav-link>
+<ray-nav-link label="The system&#39;s controls or the component&#39;s own" href="#the-system-s-controls-or-the-component-s-own"></ray-nav-link>
 <ray-nav-link label="Principles" href="#principles"></ray-nav-link>
 <ray-nav-link label="Plan 1: the native bridge" href="#plan-1-the-native-bridge"></ray-nav-link>
 <ray-nav-link label="Plan 2: the raylang package" href="#plan-2-the-raylang-package"></ray-nav-link>
@@ -111,6 +112,7 @@ if (location.protocol === "file:") window.__rayServeHint();
 <div class="nav-group"><p class="nav-group-title">raylang</p>
 <a class="side-link" href="#today">Today</a>
 <a class="side-link" href="#using-the-bridge">Using the bridge</a>
+<a class="side-link" href="#the-system-s-controls-or-the-component-s-own">The system&#39;s controls or the component&#39;s own</a>
 <a class="side-link" href="#principles">Principles</a>
 <a class="side-link" href="#plan-1-the-native-bridge">Plan 1: the native bridge</a>
 <a class="side-link" href="#plan-2-the-raylang-package">Plan 2: the raylang package</a>
@@ -249,6 +251,89 @@ the form differs from what was saved:</p>
 <pre class="code"><code><span class="tk-keyword">import</span> { enableRaylang, trackEdits } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/elements&quot;</span>;
 <span class="tk-keyword">await</span> enableRaylang();
 <span class="tk-keyword">const</span> edits = trackEdits(document.querySelector(<span class="tk-string">&quot;form&quot;</span>));   <span class="tk-comment">// edits.dirty, edits.clean()</span></code></pre>
+<h2 id="the-system-s-controls-or-the-component-s-own">The system's controls or the component's own</h2>
+<p>Some components can hand their work to the system (a picker, a menu, a
+dialog, the tab bar). Whether that is automatic, an option or the only way
+follows one rule:</p>
+
+<ul>
+<li><strong>Automatic</strong> (<code>auto</code>, the default) when the system's version gives the
+same value and events and is the better one where it is used: the
+pickers on a touch screen, a confirmation with a native host.</li>
+<li><strong>An option</strong> (off by default) when the system's version changes what the
+app gets or drops features: paths instead of <code>File</code>s, a menu without
+labels or icons, a tab bar without the component's variants. The app
+decides.</li>
+<li><strong>Always</strong> when there is no other way: a page cannot pick a path on disk,
+and a range or a checkbox is a native input under its own look.</li>
+</ul>
+
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>The system's version</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ray-select</code></td>
+<td>the system's picker</td>
+<td><code>native=&quot;auto&quot;</code> (default): on a touch screen; <code>always</code>, <code>never</code></td>
+</tr>
+<tr>
+<td><code>ray-date-picker</code></td>
+<td>the system's date picker</td>
+<td><code>native=&quot;auto&quot;</code> (default): on a touch screen; <code>always</code>, <code>never</code></td>
+</tr>
+<tr>
+<td><code>ray-input type=&quot;date|time|datetime-local&quot;</code></td>
+<td>the browser's picker</td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>confirmDialog()</code></td>
+<td>the system's alert</td>
+<td>with a native host; <code>native: false</code> keeps the <code>ray-dialog</code></td>
+</tr>
+<tr>
+<td><code>ray-path-input</code></td>
+<td>the system's file, folder or save dialog</td>
+<td>with a native host (the only way to get a path)</td>
+</tr>
+<tr>
+<td><code>ray-menu</code></td>
+<td>the system's menu (desktop and phone)</td>
+<td><code>native</code></td>
+</tr>
+<tr>
+<td><code>ray-mode-input</code></td>
+<td>the system's menu</td>
+<td><code>native-menu</code></td>
+</tr>
+<tr>
+<td><code>ray-file-upload</code></td>
+<td>the system's file dialog, giving paths</td>
+<td><code>native</code></td>
+</tr>
+<tr>
+<td><code>ray-bottom-nav</code></td>
+<td>the system's tab bar on a phone</td>
+<td><code>native</code></td>
+</tr>
+<tr>
+<td><code>ray-share-button</code></td>
+<td>the system's share sheet</td>
+<td>always (the browser's, or the clipboard, elsewhere)</td>
+</tr>
+</tbody>
+</table>
+
+<p>On a phone, turn the options on where their limits do not matter: a
+<code>ray-menu</code> of plain items, a <code>ray-bottom-nav</code> without custom variants. The
+system's versions are the ones the user already knows.</p>
+
 <h2 id="principles">Principles</h2>
 <ul>
 <li><strong>The components stay agnostic.</strong> No component imports the bridge. Without
