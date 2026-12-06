@@ -68,6 +68,15 @@ export class RayTextarea extends FieldControl {
       this._fit();
     });
     this.control.addEventListener("change", (e) => this.forward(e));
+    // Hidden (display: none) it cannot be measured: fit again once it shows,
+    // and when a new width rewraps the text.
+    let width = -1;
+    new ResizeObserver(() => {
+      const w = this.control.clientWidth;
+      if (w === width) return;
+      width = w;
+      this._fit();
+    }).observe(this);
   }
 
   update() {
@@ -106,6 +115,13 @@ export class RayTextarea extends FieldControl {
       return;
     }
     c.style.height = "auto";
+    // Not rendered (hidden, or not laid out yet): the rows set the height
+    // until the observer fits it.
+    if (!c.getClientRects().length) {
+      c.style.removeProperty("height");
+      return;
+    }
+    // At least the rows: height auto gives their height, and the text's when taller.
     let h = c.scrollHeight;
     if (this.maxRows) {
       const line = parseFloat(getComputedStyle(c).lineHeight) || 20;
