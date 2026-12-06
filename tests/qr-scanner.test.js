@@ -93,6 +93,15 @@ T.test("qr-scanner: readFrame reads a picture; ray-qr's PNG round trip", async (
   T.eq(scanner.shadowRoot.firstElementChild, video, "it is made in the constructor, under the guide");
   T.eq(video.getAttribute("part"), "video");
   T.ok(video.muted && video.playsInline && video.autoplay, "muted, inline and autoplay as properties (what iOS checks)");
+  // finding #572: the flashlight's SVG filled its 44px button.
+  const torch = scanner.shadowRoot.querySelector(".torch");
+  torch.hidden = false;
+  const icon = torch.querySelector("svg").getBoundingClientRect();
+  const button = torch.getBoundingClientRect();
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  T.eq(Math.round(icon.width), Math.round(1.25 * rem), `the flashlight icon is 1.25rem (${icon.width}px in a ${button.width}px button)`);
+  T.ok(Math.abs(icon.left + icon.width / 2 - (button.left + button.width / 2)) <= 1, "centered");
+  torch.hidden = true;
   const img = await createImageBitmap(await qr.toPNG());
   T.eq((await scanner.readFrame(img))?.text, "GIFT-8F3K-22QX", "a picture of the code");
   T.eq((await scanner.readFrame(draw("ImageData too").data))?.text, "ImageData too", "ImageData");

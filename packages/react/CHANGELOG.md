@@ -7,6 +7,11 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-qr-scanner`'s flashlight icon filled its whole 44px button: its SVG
+  had no size. It is now 1.25rem, centered, like the other icons.
+
 ## [0.43.1] - 2026-12-06
 
 ### Fixed
