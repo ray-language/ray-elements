@@ -921,6 +921,8 @@ export interface RayNumberInputProps {
   format?: "number" | "duration";
   /** No + and − buttons (the keys still step). */
   hideControls?: boolean;
+  /** Where the + and − buttons go. stack: two small arrows at the end, for a mouse. sides: − before the value and + after it, each a square of the field's height (44px wide at least on a touch screen), with the value centered: for a finger, a quantity on a phone. A tap on them steps without focusing the field, so the phone's keyboard does not open; held, they repeat. */
+  controls?: "stack" | "sides";
   /** Shown while empty. */
   placeholder?: string;
   /** Not editable, still submitted. */

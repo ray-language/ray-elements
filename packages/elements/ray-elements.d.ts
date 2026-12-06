@@ -1236,6 +1236,8 @@ export declare class RayNumberInput extends FieldControl {
   format: "number" | "duration";
   /** No + and − buttons (the keys still step). */
   hideControls: boolean | undefined;
+  /** Where the + and − buttons go. stack: two small arrows at the end, for a mouse. sides: − before the value and + after it, each a square of the field's height (44px wide at least on a touch screen), with the value centered: for a finger, a quantity on a phone. A tap on them steps without focusing the field, so the phone's keyboard does not open; held, they repeat. */
+  controls: "stack" | "sides";
   /** Shown while empty. */
   placeholder: string | undefined;
   /** Not editable, still submitted. */
@@ -2089,7 +2091,7 @@ export interface RayDialogEventMap extends HTMLElementEventMap {
 }
 
 // --- Drawer (drawer)
-/** <ray-drawer> Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them. */
+/** <ray-drawer> Any slotted element with data-dialog-close closes it. JS: show(), close(returnValue). On a phone (viewport-fit=cover) it keeps clear of the safe areas: the panel pads the screen edges it touches (its background runs under the bars, its content does not), a bottom drawer stops under the status bar, and a floating one keeps its gap from them. The on-screen keyboard (--ray-keyboard-inset, set on <html> while it covers the page: iOS) raises its bottom edge: a bottom sheet with fields rises with it, shorter, and a side drawer ends above it. */
 export declare class RayDrawer extends RayElement {
   /** Shown. */
   open: boolean | undefined;

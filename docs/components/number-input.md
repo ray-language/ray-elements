@@ -22,6 +22,7 @@ Properties:
 - `clamp`: `blur` | `strict` | `none`, default `blur`. When out-of-range input is clamped: on blur, while typing, or never (then it is invalid).
 - `format`: `number` | `duration`, default `number`, reflects. duration: the value is seconds, shown and typed as m:ss (h:mm:ss when min or max reaches an hour; a plain number is seconds); aria-valuetext says "3 minutes, 15 seconds" in the page's language. decimals, prefix, suffix and the separators do not apply.
 - `hideControls` (attribute `hide-controls`): boolean, reflects. No + and − buttons (the keys still step).
+- `controls`: `stack` | `sides`, default `stack`, reflects. Where the + and − buttons go. stack: two small arrows at the end, for a mouse. sides: − before the value and + after it, each a square of the field's height (44px wide at least on a touch screen), with the value centered: for a finger, a quantity on a phone. A tap on them steps without focusing the field, so the phone's keyboard does not open; held, they repeat.
 - `placeholder`: string. Shown while empty.
 - `readonly`: boolean, reflects. Not editable, still submitted.
 
@@ -93,6 +94,12 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
   <ray-number-input label="Temperature" value="-4" suffix=" °C" min="-40" max="50"></ray-number-input>
   <ray-number-input label="Precio (es)" value="1234567.8" prefix="€ " decimals="2" thousands-separator="." decimal-separator=","></ray-number-input>
   <ray-number-input label="Port" value="8080" min="1" max="65535" hide-controls description="hide-controls: the keys still step."></ray-number-input>
+</div>
+
+<div class="demo-caption">For a finger: controls="sides"</div>
+<div class="demo-grid">
+  <ray-number-input label="Haircut" value="1" min="0" max="20" controls="sides" size="md" description="A tap steps without opening the keyboard."></ray-number-input>
+  <ray-number-input label="Guests" value="2" min="1" max="12" controls="sides" size="md" variant="filled"></ray-number-input>
 </div>
 
 <div class="demo-caption">Durations: format="duration"</div>

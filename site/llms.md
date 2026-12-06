@@ -123,6 +123,12 @@ becomes a drawer and the shell switches to a phone layout by itself.
   `--ray-space-xl` between sections. Full height is `100dvh`, not `100vh`.
 - Set `type`, `inputmode`, `enterkeyhint` and `autocomplete` on fields: they
   pick the phone's keyboard and autofill.
+- The iOS keyboard covers the page without resizing it. `ray-drawer` rises
+  with it by itself; your own bottom-fixed bar with a field uses
+  `bottom: var(--ray-keyboard-inset, 0px)` (set on `<html>` while the
+  keyboard covers the page; unset otherwise and on Android).
+- A quantity on a phone: `<ray-number-input controls="sides">` ([−] value
+  [+], a tap steps without the keyboard), not the stacked arrows.
 - Reading a QR code: `<ray-qr-scanner active>` and its `ray-scan` event
   (`e.detail.text`); the camera turns off after a read. In a raylang app on
   iOS add `NSCameraUsageDescription` to `[app.plist]`; Android's shell does
