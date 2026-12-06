@@ -7,6 +7,15 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-bottom-nav native`: the system's tab bar stayed on screen, with taps
+  that did nothing, after the app loaded another page; and a
+  `<ray-bottom-nav native hidden>` there did not take it away. Leaving the
+  page now removes it (and coming back from the page cache shows it again),
+  and a native bar hidden from the start removes the one an earlier page
+  left.
+
 ## [0.41.0] - 2026-12-06
 
 ### Added

@@ -376,6 +376,14 @@ export class RayBottomNav extends RayElement {
   #stopHost = null;
   #stopTheme = null;
   #accentSent = "";
+  #nativeCleared = false;
+  #onPageHide = (e) => this.#pageHide(e);
+  #onPageShow = (e) => {
+    // Back from the page cache: the system's bar went away with the page.
+    if (!e.persisted) return;
+    this.#nativeSent = "";
+    this._nativeSync();
+  };
 
   constructor() {
     super();
@@ -416,6 +424,8 @@ export class RayBottomNav extends RayElement {
     queueMicrotask(() => this._watch());
     this.#stopHost ??= onHostChange(() => this._nativeSync());
     this.#stopTheme ??= onThemeChange(() => this._nativeSync());
+    addEventListener("pagehide", this.#onPageHide);
+    addEventListener("pageshow", this.#onPageShow);
   }
 
   disconnectedCallback() {
@@ -426,7 +436,18 @@ export class RayBottomNav extends RayElement {
     this.#stopHost = null;
     this.#stopTheme?.();
     this.#stopTheme = null;
+    removeEventListener("pagehide", this.#onPageHide);
+    removeEventListener("pageshow", this.#onPageShow);
     this._nativeSync();
+  }
+
+  // Leaving the page: the system's bar goes with it (the next page may have
+  // none, or its own).
+  #pageHide() {
+    if (!(this.#nativeOn || this.#nativePending)) return;
+    getHost()?.tabBar?.([]).catch(() => {});
+    this.#tint(getHost(), "");
+    this.#nativeOff();
   }
 
   update(changed) {
@@ -473,7 +494,12 @@ export class RayBottomNav extends RayElement {
     const host = getHost();
     if (!(this.native && this.isConnected && !this.hidden && hostCan("tab_bar"))) {
       // Also while a call is on its way: the system's bar may be up already.
-      if (this.#nativeOn || this.#nativePending) host?.tabBar?.([]).catch(() => {});
+      // A native bar that starts hidden takes away one an earlier page left.
+      const left = this.native && this.isConnected && hostCan("tab_bar") && !this.#nativeCleared;
+      if (this.#nativeOn || this.#nativePending || left) {
+        this.#nativeCleared = true;
+        host?.tabBar?.([]).catch(() => {});
+      }
       this.#tint(host, "");
       this.#nativeOff();
       return;
