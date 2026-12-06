@@ -45,6 +45,11 @@ const styles = css`
     -webkit-tap-highlight-color: transparent;
   }
   .button:not([data-disabled]):active { transform: translateY(1px); }
+  /* On a touch screen it takes taps in --ray-touch-target around it, when
+     smaller, without growing (top/bottom percentages are of its height). */
+  @media (pointer: coarse) {
+    .button::after { content: ""; position: absolute; inset: min(0px, calc(50% - var(--ray-touch-target, 44px) / 2)); }
+  }
 
   /* variant="raised": a physical key. The face sits on a darker edge (a hard
      shadow, like ray-kbd's thick bottom border); pressing sinks the face onto
