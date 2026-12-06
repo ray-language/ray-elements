@@ -111,6 +111,8 @@ const styles = css`
     cursor: pointer;
     --ray-icon-size: 1.25rem;
   }
+  /* Its own SVG (the registry has no flashlight): sized like a ray-icon. */
+  .torch svg { width: var(--ray-icon-size); height: var(--ray-icon-size); }
   .torch[hidden] { display: none; }
   .torch[aria-pressed="true"] { color: #000; background: #fff; }
   .torch:focus-visible { outline: var(--ray-focus-ring-width) solid var(--ray-ring); outline-offset: 2px; }

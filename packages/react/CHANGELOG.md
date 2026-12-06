@@ -16,6 +16,8 @@ change the API.
 
 ### Fixed
 
+- `ray-qr-scanner`'s flashlight icon filled its whole 44px button: its SVG
+  had no size. It is now 1.25rem, centered, like the other icons.
 - `ray-qr-scanner` could stay "starting" when the camera was turned on a
   second time: it waited for the video's `play()`, which can stay pending
   on a video that showed an earlier stream. Turning the camera on again
