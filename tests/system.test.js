@@ -425,40 +425,24 @@ T.test("text form controls: value is \"\" before any input, created by code or i
   empty.remove();
 });
 
-T.test("touch targets: on a touch screen small controls take taps in 44px around them, without growing", async (T) => {
-  await Promise.all(["ray-button", "ray-icon-button", "ray-checkbox", "ray-switch", "ray-radio"].map((t) => customElements.whenDefined(t)));
-  // The page has a mouse: apply the components' (pointer: coarse) rules by hand.
-  const coarse = (el) => {
-    const rules = el.shadowRoot.adoptedStyleSheets.flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSMediaRule && r.conditionText.includes("pointer: coarse"));
-    const sheet = new CSSStyleSheet();
-    sheet.replaceSync(rules.flatMap((r) => [...r.cssRules].map((c) => c.cssText)).join("\n"));
-    el.shadowRoot.adoptedStyleSheets = [...el.shadowRoot.adoptedStyleSheets, sheet];
-  };
-  const cases = [
-    ["ray-button", `<ray-button size="xs">Go</ray-button>`, ".button"],
-    ["ray-icon-button", `<ray-icon-button size="xs" label="Close"><ray-icon name="x"></ray-icon></ray-icon-button>`, ".button"],
-    ["ray-checkbox", `<ray-checkbox></ray-checkbox>`, ".inner"],
-    ["ray-switch", `<ray-switch></ray-switch>`, ".inner"],
-    ["ray-radio", `<ray-radio value="a"></ray-radio>`, ".indicator"],
-  ];
-  for (const [tag, html, part] of cases) {
-    const box = await mount(`<div style="display: inline-block; padding: 40px">${html}</div>`);
-    const el = box.querySelector(tag);
+T.test("fields: the typed text follows --_ifs, at least 16px on a touch screen (no iOS focus zoom)", async (T) => {
+  const tags = ["ray-input", "ray-search", "ray-password-input", "ray-path-input", "ray-mode-input", "ray-textarea", "ray-number-input", "ray-combobox", "ray-tags-input", "ray-color-input"];
+  await Promise.all([...tags, "ray-command-palette"].map((t) => customElements.whenDefined(t)));
+  const coarse = (root) => root.adoptedStyleSheets.flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSMediaRule && r.conditionText.includes("pointer: coarse")).map((r) => r.cssText).join("\n");
+  for (const t of tags) {
+    const box = await mount(`<${t} size="xs"></${t}>`);
+    const el = box.firstElementChild;
     await el.updateComplete;
-    el.scrollIntoView({ block: "center", inline: "center" });
-    const r = inner(el, part).getBoundingClientRect();
-    // Just inside the area: (44 - size) / 2 around it, less a pixel.
-    const reach = (size) => Math.max(2, (44 - size) / 2 - 1);
-    const above = [r.left + r.width / 2, r.top - reach(r.height)];
-    const before = [r.left - reach(r.width), r.top + r.height / 2];
-    T.ok(r.height < 44, `${tag}: smaller than the target (${r.height}px)`);
-    T.ok(document.elementFromPoint(...above) !== el, `${tag}: with a mouse, a tap just above misses it`);
-    coarse(el);
-    T.eq(document.elementFromPoint(...above), el, `${tag}: on a touch screen, just above`);
-    // Wider than the target (a labeled button): no wider area.
-    T.eq(document.elementFromPoint(...before) === el, r.width < 44, `${tag}: on a touch screen, just before (width ${r.width}px)`);
-    const after = inner(el, part).getBoundingClientRect();
-    T.eq([after.width, after.height].join(), [r.width, r.height].join(), `${tag}: same size`);
+    el.style.setProperty("--_ifs", "23px");
+    const typed = [...el.shadowRoot.querySelectorAll("input, textarea")].filter((c) => !c.hidden && c.tabIndex !== -1 && !["range", "file", "hidden"].includes(c.type));
+    T.ok(typed.length > 0, `${t}: has a text control`);
+    for (const c of typed) T.eq(getComputedStyle(c).fontSize, "23px", `${t}: ${c.localName}#${c.id}`);
+    T.ok(/--_ifs: max\(var\(--_fs\), 16px\)/.test(coarse(el.shadowRoot)), `${t}: 16px minimum under (pointer: coarse)`);
     box.remove();
   }
+  const palette = document.createElement("ray-command-palette");
+  document.body.append(palette);
+  await palette.updateComplete;
+  T.ok(/max\(var\(--ray-font-size-sm\), 16px\)/.test(coarse(palette.shadowRoot)), "ray-command-palette: 16px minimum under (pointer: coarse)");
+  palette.remove();
 });

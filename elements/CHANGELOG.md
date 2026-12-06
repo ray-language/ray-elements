@@ -15,6 +15,15 @@ change the API.
   checkbox's box), without growing or moving anything. The size is the new
   token `--ray-touch-target`.
 
+### Fixed
+
+- iOS no longer zooms the page into a focused field: on a touch screen
+  (`pointer: coarse`) the text typed in `ray-input`, `ray-textarea`,
+  `ray-number-input`, `ray-combobox`, `ray-tags-input`, `ray-color-input`
+  (and the inputs built on `ray-input`) and in `ray-command-palette` is at
+  least 16px, whatever the field's `size`. The label, the box and the
+  desktop are unchanged.
+
 ## [0.40.0] - 2026-12-04
 
 ### Added
