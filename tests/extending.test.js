@@ -109,6 +109,28 @@ T.test("configure({ defaults }): unset properties only", async (T) => {
   box.remove();
 });
 
+T.test("configure({ defaults }): elements already on the page", async (T) => {
+  const box = await mount(`<ray-badge>A</ray-badge><ray-badge variant="outline">B</ray-badge><ray-badge>C</ray-badge>`);
+  const [a, b, c] = box.children;
+  c.color = "red";
+  ds.configure({ defaults: { "ray-badge": { variant: "filled", color: "teal" } } });
+  await T.settle();
+  T.eq(a.variant, "filled", "a connected element takes the default");
+  T.eq(a.getAttribute("variant"), "filled", "and reflects it");
+  T.eq(a.color, "teal");
+  T.eq(b.variant, "outline", "an attribute wins");
+  T.eq(c.color, "red", "a property set wins");
+  ds.configure({ defaults: { "ray-badge": { variant: "light" } } });
+  T.eq(a.variant, "light", "a newer default replaces an older one");
+  T.eq(b.variant, "outline", "the attribute still wins");
+  a.variant = "dot";
+  ds.configure({ defaults: { "ray-badge": { variant: "outline" } } });
+  T.eq(a.variant, "dot", "a value set after the default wins");
+  ds.configure({ defaults: { "ray-badge": { variant: undefined, color: undefined } } });
+  T.eq(a.color, undefined, "clearing a default clears it where it was applied");
+  box.remove();
+});
+
 T.test("subclass members named like old internals do not break properties", async (T) => {
   class Clashing extends ds.RayButton {
     _values = "mine";

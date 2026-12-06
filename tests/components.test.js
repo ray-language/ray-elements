@@ -262,6 +262,25 @@ T.test("textarea: initial text content and FormData", async (T) => {
   box.remove();
 });
 
+T.test("textarea: autosize keeps its rows, also when shown after being hidden", async (T) => {
+  const box = await mount(`<div hidden><ray-textarea autosize rows="5"></ray-textarea></div><ray-textarea rows="5"></ray-textarea><ray-textarea autosize rows="2"></ray-textarea>`);
+  const [section, fixed, shown] = box.children;
+  const hidden = section.firstElementChild;
+  hidden.value = "One line";
+  await T.settle();
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  section.hidden = false;
+  await frames();
+  const rows5 = fixed.control.offsetHeight;
+  T.ok(Math.abs(hidden.control.offsetHeight - rows5) <= 1, `shown later: ${hidden.control.offsetHeight}px, five rows ${rows5}px`);
+  const line = parseFloat(getComputedStyle(shown.control).lineHeight);
+  T.ok(shown.control.offsetHeight >= line * 2, `rows=2 when visible: ${shown.control.offsetHeight}px for ${line}px lines`);
+  hidden.value = "1\n2\n3\n4\n5\n6\n7";
+  await T.settle();
+  T.ok(hidden.control.offsetHeight > rows5, "still grows with the text");
+  box.remove();
+});
+
 T.test("select: native picks the system's picker on touch; otherwise the model is inert", async (T) => {
   const box = await mount(`<ray-select native="never" value="a"><option value="a">A</option><option value="b">B</option></ray-select>`);
   const el = box.firstElementChild;
