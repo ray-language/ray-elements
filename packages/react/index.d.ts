@@ -1504,7 +1504,7 @@ export interface RayBottomNavOwnProps {
   glass?: boolean;
   /** Pinned to the bottom of the window (outside a shell). */
   fixed?: boolean;
-  /** In a raylang app on a phone (core/raylang.js; a shell of raylang 1.27.120+, and on Android [android] material = true), the system's tab bar shows instead of this one: up to 5 items, their labels, badges (a dot as •), disabled state and icons (native-icon first, else the item's icon drawn as an image); the selected tab in the current item's color (color, or the theme's primary; raylang 1.27.122+), which is the app's accent while the bar shows. A tap there clicks the item, so value, change, links and actions work as here. Where the system has no bar (a desktop, a browser, an older shell) this one shows. hidden removes the system's bar too. */
+  /** In a raylang app on a phone (core/raylang.js; a shell of raylang 1.27.120+, and on Android [android] material = true), the system's tab bar shows instead of this one: up to 5 items, their labels, badges (a dot as •), disabled state and icons (native-icon first, else the item's icon drawn as an image); the selected tab in the current item's color (color, or the theme's primary; raylang 1.27.122+), which is the app's accent while the bar shows. A tap there clicks the item, so value, change, links and actions work as here. Where the system has no bar (a desktop, a browser, an older shell) this one shows. hidden removes the system's bar too, and so does leaving the page. The system's bar outlives a page loaded in the same window: a page with no bar of its own takes it away with <ray-bottom-nav native hidden>. */
   native?: boolean;
   /** A selector of the element whose scrolling it follows (default: its shell's, else the window). */
   scrollTarget?: string;
