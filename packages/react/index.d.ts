@@ -266,6 +266,8 @@ export interface RayAvatarPickerOwnProps {
   changeLabel?: string;
   /** The button that removes the picture. */
   removeLabel?: string;
+  /** Remove shows only its trash icon, in a square button the height of button-size; remove-label stays its accessible name and tooltip. */
+  removeIconOnly?: boolean;
   /** Title of the crop sheet. */
   sheetLabel?: string;
   /** The sheet's button that keeps the framed picture. */

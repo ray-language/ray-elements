@@ -69,6 +69,28 @@ T.test("avatar-picker: without a picture, the initials and Choose photo; a named
   box.remove();
 });
 
+T.test("avatar-picker: remove-icon-only, a square trash button named by remove-label", async (T) => {
+  const dot = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+  const box = await mount(`<ray-avatar-picker remove-icon-only remove-label="Remove logo" value="${dot}"></ray-avatar-picker>`);
+  const el = box.firstElementChild;
+  const remove = inner(el, ".remove");
+  T.ok(!remove.hidden, "shown with a picture");
+  const button = remove.shadowRoot.querySelector("button");
+  T.eq(button.getAttribute("aria-label"), "Remove logo", "the accessible name");
+  T.eq(remove.title, "Remove logo", "the tooltip");
+  T.eq(getComputedStyle(inner(el, ".remove-text")).display, "none", "no text");
+  const r = button.getBoundingClientRect();
+  T.ok(Math.abs(r.width - r.height) < 1, `square: ${r.width}x${r.height}`);
+  const icon = remove.querySelector("[data-ray-icon]").getBoundingClientRect();
+  T.ok(Math.abs(icon.left + icon.width / 2 - (r.left + r.width / 2)) < 1, "icon centered");
+  el.removeIconOnly = false;
+  await T.settle();
+  T.ok(!button.hasAttribute("aria-label"), "the text names it again");
+  T.ok(!remove.hasAttribute("title"));
+  T.ok(getComputedStyle(inner(el, ".remove-text")).display !== "none");
+  box.remove();
+});
+
 T.test("avatar-picker: Use photo keeps the framed picture as a data URL", async (T) => {
   const box = await mount(`<form><ray-avatar-picker name="photo" sheet="dialog" output-size="64" type="image/png"></ray-avatar-picker></form>`);
   const el = box.querySelector("ray-avatar-picker");

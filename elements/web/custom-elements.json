@@ -2078,6 +2078,14 @@
               "default": "Remove photo"
             },
             {
+              "name": "remove-icon-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Remove shows only its trash icon, in a square button the height of button-size; remove-label stays its accessible name and tooltip.",
+              "fieldName": "removeIconOnly"
+            },
+            {
               "name": "sheet-label",
               "type": {
                 "text": "string"
@@ -2422,6 +2430,16 @@
               "attribute": "remove-label",
               "reflects": false,
               "default": "Remove photo"
+            },
+            {
+              "kind": "field",
+              "name": "removeIconOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Remove shows only its trash icon, in a square button the height of button-size; remove-label stays its accessible name and tooltip.",
+              "attribute": "remove-icon-only",
+              "reflects": true
             },
             {
               "kind": "field",

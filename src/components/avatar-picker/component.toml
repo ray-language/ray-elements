@@ -151,6 +151,12 @@ type = "string"
 string = "avatar-picker.remove"
 description = "The button that removes the picture."
 
+[ray-avatar-picker.properties.removeIconOnly]
+attribute = "remove-icon-only"
+type = "boolean"
+reflect = true
+description = "Remove shows only its trash icon, in a square button the height of button-size; remove-label stays its accessible name and tooltip."
+
 [ray-avatar-picker.properties.sheetLabel]
 attribute = "sheet-label"
 type = "string"
