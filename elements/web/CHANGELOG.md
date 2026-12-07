@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.45.0] - 2026-12-07
+
 ### Added
 
 - `ray-avatar-picker remove-icon-only`: Remove shows only its trash icon,
