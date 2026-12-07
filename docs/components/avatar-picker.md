@@ -35,6 +35,7 @@ Properties:
 - `pickLabel` (attribute `pick-label`): string, default `Choose photo` (text `avatar-picker.pick`). The button without a picture.
 - `changeLabel` (attribute `change-label`): string, default `Change photo` (text `avatar-picker.change`). The same button with a picture.
 - `removeLabel` (attribute `remove-label`): string, default `Remove photo` (text `avatar-picker.remove`). The button that removes the picture.
+- `removeIconOnly` (attribute `remove-icon-only`): boolean, reflects. Remove shows only its trash icon, in a square button the height of button-size; remove-label stays its accessible name and tooltip.
 - `sheetLabel` (attribute `sheet-label`): string, default `Adjust the photo` (text `avatar-picker.sheet`). Title of the crop sheet.
 - `useLabel` (attribute `use-label`): string, default `Use photo` (text `avatar-picker.use`). The sheet's button that keeps the framed picture.
 - `cancelLabel` (attribute `cancel-label`): string, default `Cancel` (text `avatar-picker.cancel`). The sheet's button that leaves the value as it was.
@@ -104,7 +105,7 @@ The markup of the site's live example (the `demo-*` classes are the site's, not 
 <div class="demo-caption">Choose a picture, frame it in the circle, use it: the value is a small square JPEG</div>
 <div class="demo-grid">
   <ray-avatar-picker id="demo-avatar-picker" label="Profile picture" display-name="Ada Lovelace" color="teal" variant="filled" preview description="Drag to frame it; pinch, the wheel or the slider to zoom. preview: click the picture to see it large."></ray-avatar-picker>
-  <ray-avatar-picker id="demo-avatar-picker-logo" label="Team logo" display-name="Ray Labs" preview size="lg" layout="inline" output="blob" output-size="256" type="image/png" pick-label="Upload logo" change-label="Replace" remove-label="Remove" sheet="dialog"></ray-avatar-picker>
+  <ray-avatar-picker id="demo-avatar-picker-logo" label="Team logo" display-name="Ray Labs" preview size="lg" layout="inline" output="blob" output-size="256" type="image/png" pick-label="Upload logo" change-label="Replace" remove-label="Remove logo" remove-icon-only sheet="dialog"></ray-avatar-picker>
 </div>
 <p class="demo-muted" id="demo-avatar-picker-out">Choose a picture: its size shows here.</p>
 

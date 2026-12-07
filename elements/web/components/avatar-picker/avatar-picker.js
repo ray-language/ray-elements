@@ -51,6 +51,9 @@ const styles = css`
   }
   :host([readonly]) .actions { display: none; }
   :host([layout="inline"]) .actions { flex-direction: row; flex-wrap: wrap; }
+  /* remove-icon-only: a square trash button; removeLabel is its name. */
+  :host([remove-icon-only]) .remove { width: var(--_h); --_px: 0px; --_gap: 0px; }
+  :host([remove-icon-only]) .remove-text { display: none; }
   .view { display: inline-flex; flex: none; border-radius: 50%; }
   .view[role="button"] { cursor: zoom-in; transition: filter var(--ray-duration-fast) var(--ray-easing-standard); }
   .view[role="button"]:hover { filter: brightness(0.92); }
@@ -99,6 +102,7 @@ export class RayAvatarPicker extends FormControl {
     pickLabel: { type: String, attribute: "pick-label", string: "avatar-picker.pick" },
     changeLabel: { type: String, attribute: "change-label", string: "avatar-picker.change" },
     removeLabel: { type: String, attribute: "remove-label", string: "avatar-picker.remove" },
+    removeIconOnly: { type: Boolean, attribute: "remove-icon-only", reflect: true },
     sheetLabel: { type: String, attribute: "sheet-label", string: "avatar-picker.sheet" },
     useLabel: { type: String, attribute: "use-label", string: "avatar-picker.use" },
     cancelLabel: { type: String, attribute: "cancel-label", string: "avatar-picker.cancel" },
@@ -311,6 +315,14 @@ export class RayAvatarPicker extends FormControl {
     const remove = this.$(".remove");
     this.$(".pick-text").textContent = has ? this.changeLabel : this.pickLabel;
     this.$(".remove-text").textContent = this.removeLabel;
+    // Icon only: the label stays the accessible name, and the tooltip.
+    if (this.removeIconOnly && this.removeLabel) {
+      remove.setAttribute("aria-label", this.removeLabel);
+      remove.title = this.removeLabel;
+    } else {
+      remove.removeAttribute("aria-label");
+      remove.removeAttribute("title");
+    }
     remove.hidden = !has;
     for (const b of [pick, remove]) {
       b.size = this.buttonSize;

@@ -944,6 +944,11 @@
           "description": "The button that removes the picture."
         },
         {
+          "name": "remove-icon-only",
+          "description": "Remove shows only its trash icon, in a square button the height of button-size; remove-label stays its accessible name and tooltip.",
+          "valueSet": "v"
+        },
+        {
           "name": "sheet-label",
           "description": "Title of the crop sheet."
         },
