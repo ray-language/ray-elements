@@ -12719,6 +12719,15 @@
               "default": "pill"
             },
             {
+              "name": "active-icon",
+              "type": {
+                "text": "\"auto\" | \"filled\" | \"line\""
+              },
+              "description": "The current destination's icon. auto: its filled version only when every destination's icon has one (home, settings… or yours, setIcons({ \"name:filled\": … })), so the bar never mixes outline and filled; filled: the filled version whenever it has one; line: always the outline, like the system's bar (native).",
+              "fieldName": "activeIcon",
+              "default": "auto"
+            },
+            {
               "name": "color",
               "type": {
                 "text": "string"
@@ -12835,6 +12844,17 @@
               "attribute": "indicator",
               "reflects": true,
               "default": "pill"
+            },
+            {
+              "kind": "field",
+              "name": "activeIcon",
+              "type": {
+                "text": "\"auto\" | \"filled\" | \"line\""
+              },
+              "description": "The current destination's icon. auto: its filled version only when every destination's icon has one (home, settings… or yours, setIcons({ \"name:filled\": … })), so the bar never mixes outline and filled; filled: the filled version whenever it has one; line: always the outline, like the system's bar (native).",
+              "attribute": "active-icon",
+              "reflects": true,
+              "default": "auto"
             },
             {
               "kind": "field",
@@ -12997,7 +13017,7 @@
               "type": {
                 "text": "IconName"
               },
-              "description": "An icon of the registry, drawn filled on the current item when it has a filled version (or put one in the icon slot: yours, as it is).",
+              "description": "An icon of the registry; on the current item, its filled version as the bar's active-icon says (or put one in the icon slot: yours, as it is).",
               "fieldName": "icon"
             },
             {
@@ -13084,7 +13104,7 @@
               "type": {
                 "text": "IconName"
               },
-              "description": "An icon of the registry, drawn filled on the current item when it has a filled version (or put one in the icon slot: yours, as it is).",
+              "description": "An icon of the registry; on the current item, its filled version as the bar's active-icon says (or put one in the icon slot: yours, as it is).",
               "attribute": "icon",
               "reflects": false
             },

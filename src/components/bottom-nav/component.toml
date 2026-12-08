@@ -35,6 +35,14 @@ default = "pill"
 reflect = true
 description = "How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (pair it with variant=\"floating\" and glass). Tint the bubble with --ray-bottom-nav-bubble."
 
+[ray-bottom-nav.properties.activeIcon]
+attribute = "active-icon"
+type = "string"
+values = ["auto", "filled", "line"]
+default = "auto"
+reflect = true
+description = "The current destination's icon. auto: its filled version only when every destination's icon has one (home, settings… or yours, setIcons({ \"name:filled\": … })), so the bar never mixes outline and filled; filled: the filled version whenever it has one; line: always the outline, like the system's bar (native)."
+
 [ray-bottom-nav.properties.color]
 type = "string"
 reflect = true
@@ -125,7 +133,7 @@ description = "The label."
 [ray-bottom-nav-item.properties.icon]
 type = "string"
 ts = "IconName"
-description = "An icon of the registry, drawn filled on the current item when it has a filled version (or put one in the icon slot: yours, as it is)."
+description = "An icon of the registry; on the current item, its filled version as the bar's active-icon says (or put one in the icon slot: yours, as it is)."
 
 [ray-bottom-nav-item.properties.href]
 type = "string"
