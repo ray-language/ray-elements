@@ -102,6 +102,12 @@ const FILLED = {
 
 const FILLED_SUFFIX = ":filled";
 
+/** Whether an icon (or the glyph of an unregistered role) has a filled version. */
+export function hasFilled(name) {
+  const glyph = ALIASES[name];
+  return registry.has(name + FILLED_SUFFIX) || Boolean(glyph && !registry.has(name) && registry.has(glyph + FILLED_SUFFIX));
+}
+
 /** The roles the components draw, and the glyph each one uses by default. */
 const ALIASES = {
   "ui.close": "close",

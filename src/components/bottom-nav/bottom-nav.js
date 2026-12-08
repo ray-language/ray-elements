@@ -34,7 +34,7 @@ import { applyColor, reducedTransparency } from "../../core/styles.js";
 import { scrollerOf, watchScroll } from "../../core/scroll.js";
 import { duration, easing, motionAllowed } from "../../core/motion.js";
 import { getHost, hostCan, onHostChange } from "../../core/host.js";
-import { getIcon, onIconsChange } from "../../core/icons.js";
+import { getIcon, hasFilled, onIconsChange } from "../../core/icons.js";
 import { parseColor, toHex } from "../../core/color.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
@@ -320,7 +320,7 @@ export class RayBottomNavItem extends RayElement {
 
   #tag = "";
 
-  update() {
+  update(changed) {
     // A link for a destination with href, a button otherwise.
     const tag = this.href && !this.action ? "a" : "button";
     if (tag !== this.#tag) {
@@ -338,10 +338,13 @@ export class RayBottomNavItem extends RayElement {
     }
     if (this.active && !this.action) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
-    // The current destination draws its icon filled (when it has a filled version).
+    // The current destination draws its icon filled when the bar's
+    // active-icon allows it (and the icon has a filled version).
     const icon = this.$(".icon");
+    const nav = this.parentElement;
+    const fills = nav instanceof RayBottomNav ? nav._fillsActive() : true;
     icon.setAttribute("data-ray-icon", this.icon ?? "");
-    icon.toggleAttribute("data-ray-icon-filled", Boolean(this.active && !this.action));
+    icon.toggleAttribute("data-ray-icon-filled", Boolean(this.active && !this.action && fills));
     this.paintIcons();
     this.$(".label").textContent = this.label ?? "";
     const badge = this.$(".badge");
@@ -351,8 +354,11 @@ export class RayBottomNavItem extends RayElement {
     if (this.badge && !this.dot) item.setAttribute("aria-label", this.t("bottom-nav.badge", { label: this.label ?? "", badge: this.badge }));
     else if (this.dot) item.setAttribute("aria-label", this.t("bottom-nav.dot", { label: this.label ?? "" }));
     else item.removeAttribute("aria-label");
-    const nav = this.parentElement;
-    if (nav instanceof RayBottomNav) nav._nativeSync();
+    if (nav instanceof RayBottomNav) {
+      // Another icon can change what the bar's auto active-icon decides.
+      if (changed.has("icon") || changed.has("action")) nav.requestUpdate();
+      nav._nativeSync();
+    }
   }
 }
 
@@ -362,6 +368,7 @@ export class RayBottomNav extends RayElement {
     label: { type: String, string: "bottom-nav.label" },
     labels: { type: String, reflect: true, default: "always" },
     indicator: { type: String, reflect: true, default: "pill" },
+    activeIcon: { type: String, reflect: true, attribute: "active-icon", default: "auto" },
     color: { type: String, reflect: true },
     variant: { type: String, reflect: true, default: "default" },
     hideOnScroll: { type: Boolean, reflect: true, attribute: "hide-on-scroll" },
@@ -389,6 +396,7 @@ export class RayBottomNav extends RayElement {
   #stopTab = null;
   #stopHost = null;
   #stopTheme = null;
+  #stopIcons = null;
   #accentSent = "";
   #nativeCleared = false;
   #onPageHide = (e) => this.#pageHide(e);
@@ -438,6 +446,8 @@ export class RayBottomNav extends RayElement {
     queueMicrotask(() => this._watch());
     this.#stopHost ??= onHostChange(() => this._nativeSync());
     this.#stopTheme ??= onThemeChange(() => this._nativeSync());
+    // A filled version added later can change what auto decides.
+    this.#stopIcons ??= onIconsChange(() => { for (const item of this.items) item.requestUpdate(); });
     addEventListener("pagehide", this.#onPageHide);
     addEventListener("pageshow", this.#onPageShow);
   }
@@ -450,6 +460,8 @@ export class RayBottomNav extends RayElement {
     this.#stopHost = null;
     this.#stopTheme?.();
     this.#stopTheme = null;
+    this.#stopIcons?.();
+    this.#stopIcons = null;
     removeEventListener("pagehide", this.#onPageHide);
     removeEventListener("pageshow", this.#onPageShow);
     this._nativeSync();
@@ -470,6 +482,18 @@ export class RayBottomNav extends RayElement {
     if (["hideOnScroll", "minimizeOnScroll", "scrollTarget", "fixed", "variant", "overlay"].some((k) => changed.has(k))) this._watch();
   }
 
+  /**
+   * Whether the current destination draws its icon filled. line: never;
+   * filled: when its icon has a filled version; auto: only when every
+   * destination's icon has one, so the bar never mixes the two styles.
+   * Icons put in the icon slot are drawn as they are and do not count.
+   */
+  _fillsActive() {
+    if (this.activeIcon === "line") return false;
+    if (this.activeIcon === "filled") return true;
+    return this.items.filter((i) => !i.action && i.icon && i.icon !== "none").every((i) => hasFilled(i.icon));
+  }
+
   // Marks the current item. Without a value: the link to this page, or
   // the first destination of a control.
   _sync() {
@@ -488,6 +512,8 @@ export class RayBottomNav extends RayElement {
       item.setAttribute("data-labels", this.hasAttribute("data-minimized") ? "never" : this.labels || "always");
       item.setAttribute("data-indicator", this.indicator || "pill");
       applyColor(item, this.color);
+      // active-icon, or the set of destinations (auto), may have changed.
+      item.requestUpdate();
     }
     this.#place(true);
     this._nativeSync();

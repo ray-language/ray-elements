@@ -4463,6 +4463,21 @@
           ]
         },
         {
+          "name": "active-icon",
+          "description": "The current destination's icon. auto: its filled version only when every destination's icon has one (home, settings… or yours, setIcons({ \"name:filled\": … })), so the bar never mixes outline and filled; filled: the filled version whenever it has one; line: always the outline, like the system's bar (native).",
+          "values": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "filled"
+            },
+            {
+              "name": "line"
+            }
+          ]
+        },
+        {
           "name": "color",
           "description": "A palette color or any CSS color for the current item and the action (default: primary)."
         },
@@ -4528,7 +4543,7 @@
         },
         {
           "name": "icon",
-          "description": "An icon of the registry, drawn filled on the current item when it has a filled version (or put one in the icon slot: yours, as it is).",
+          "description": "An icon of the registry; on the current item, its filled version as the bar's active-icon says (or put one in the icon slot: yours, as it is).",
           "values": [
             {
               "name": "close"

@@ -7,6 +7,20 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-bottom-nav active-icon`: how the current destination draws its icon.
+  `auto` (the default) uses the filled version only when every destination's
+  icon has one, so a bar never mixes outline and filled icons; `filled` uses
+  it whenever there is one (the old behavior); `line` always draws the
+  outline, like the system's bar with `native`.
+
+### Changed
+
+- `ray-bottom-nav`: a bar whose destinations do not all have a filled icon
+  now draws the current one outline (`active-icon="auto"`). Set
+  `active-icon="filled"` for the old look.
+
 ## [0.45.0] - 2026-12-07
 
 ### Added

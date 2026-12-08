@@ -293,6 +293,43 @@ T.test("app-bar: title, subtitle, slots", async (T) => {
   box.remove();
 });
 
+T.test("bottom-nav active-icon: auto fills only when every destination has a filled icon; filled; line", async (T) => {
+  const { setIcons, getIcon } = await import("../../src/core/icons.js");
+  const box = await mount(`<ray-bottom-nav value="a"><ray-bottom-nav-item value="a" label="A" icon="home"></ray-bottom-nav-item><ray-bottom-nav-item value="b" label="B" icon="nav-test-cal"></ray-bottom-nav-item><ray-bottom-nav-item value="c" label="C" icon="plus" action></ray-bottom-nav-item></ray-bottom-nav>`, "390px");
+  setIcons({ "nav-test-cal": getIcon("calendar") });
+  await T.settle();
+  const nav = box.firstElementChild;
+  const [a, b] = nav.items;
+  const filled = (i) => i.shadowRoot.querySelector(".icon").hasAttribute("data-ray-icon-filled");
+  const fill = (i) => i.shadowRoot.querySelector(".icon svg").getAttribute("fill");
+  T.eq(nav.activeIcon, "auto");
+  T.ok(!filled(a), "auto: one destination has no filled icon, so the current one is outline too");
+  T.eq(fill(a), "none");
+  nav.activeIcon = "filled";
+  await T.settle();
+  T.ok(filled(a), "filled: the current one, filled");
+  T.eq(fill(a), "currentColor");
+  nav.value = "b";
+  await T.settle();
+  T.ok(!filled(a), "the others are outline");
+  nav.activeIcon = "auto";
+  setIcons({ "nav-test-cal:filled": getIcon("home", { filled: true }) });
+  await T.settle();
+  await T.settle();
+  T.ok(filled(b), "auto: every destination has a filled icon now (the action does not count)");
+  nav.activeIcon = "line";
+  await T.settle();
+  await T.settle();
+  T.ok(!filled(b), "line: never filled");
+  T.eq(fill(b), "none");
+  nav.activeIcon = "auto";
+  b.icon = "calendar";
+  await T.settle();
+  await T.settle();
+  T.ok(!filled(b), "an item's new icon is weighed again");
+  box.remove();
+});
+
 T.test("bottom-nav: value and change, aria-current, badge in the name, action, links", async (T) => {
   const box = await mount(`<ray-bottom-nav label="Main"><ray-bottom-nav-item value="home" label="Home" icon="home"></ray-bottom-nav-item><ray-bottom-nav-item value="inbox" label="Inbox" icon="bell" badge="3"></ray-bottom-nav-item><ray-bottom-nav-item value="new" label="New" icon="plus" action></ray-bottom-nav-item></ray-bottom-nav>`, "390px");
   const nav = box.firstElementChild;

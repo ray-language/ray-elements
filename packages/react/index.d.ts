@@ -1514,6 +1514,8 @@ export interface RayBottomNavOwnProps {
   labels?: "always" | "active" | "never";
   /** How the current destination is marked besides its color. pill: behind its icon (Material); line: under it; bubble: a capsule behind its icon and label that slides to the next one, with the items packed tighter (pair it with variant="floating" and glass). Tint the bubble with --ray-bottom-nav-bubble. */
   indicator?: "pill" | "line" | "bubble" | "none";
+  /** The current destination's icon. auto: its filled version only when every destination's icon has one (home, settings… or yours, setIcons({ "name:filled": … })), so the bar never mixes outline and filled; filled: the filled version whenever it has one; line: always the outline, like the system's bar (native). */
+  activeIcon?: "auto" | "filled" | "line";
   /** A palette color or any CSS color for the current item and the action (default: primary). */
   color?: string;
   /** default: a bar across the bottom; floating: a capsule off the edges. Combine with overlay, glass and minimize-on-scroll. */
@@ -1546,7 +1548,7 @@ export interface RayBottomNavItemOwnProps {
   value?: string;
   /** The label. */
   label?: string;
-  /** An icon of the registry, drawn filled on the current item when it has a filled version (or put one in the icon slot: yours, as it is). */
+  /** An icon of the registry; on the current item, its filled version as the bar's active-icon says (or put one in the icon slot: yours, as it is). */
   icon?: Ray.IconName;
   /** Makes it a link. */
   href?: string;
