@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-07
+
 ### Added
 
 - `ray-bottom-nav active-icon`: how the current destination draws its icon.
