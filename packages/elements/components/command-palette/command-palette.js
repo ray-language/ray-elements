@@ -250,12 +250,7 @@ export class RayCommandPalette extends RayElement {
         this._paintActive();
       }
     });
-    this.dialog.addEventListener("close", () => {
-      if (this.open) this.commitProperty("open", false);
-      this._returnFocus?.focus?.({ preventScroll: true });
-      this._returnFocus = null;
-      this.emit("ray-close");
-    });
+    this.dialog.addEventListener("close", () => this._closed());
     this.dialog.addEventListener("click", (e) => {
       if (e.target !== this.dialog) return;
       const r = this.dialog.getBoundingClientRect();
@@ -320,6 +315,7 @@ export class RayCommandPalette extends RayElement {
         this._exit.cancel();
         this._exit = null;
       } else if (this.open && !this.dialog.open) {
+        this._shown = true;
         this._returnFocus = document.activeElement;
         this.dialog.showModal();
         this.input.focus();
@@ -372,8 +368,23 @@ export class RayCommandPalette extends RayElement {
     await exit.finished;
     if (this._exit !== exit) return;
     this._exit = null;
-    if (!this.open && this.dialog.open) this.dialog.close();
+    if (!this.open && this.dialog.open) {
+      this.dialog.close();
+      // At once: Chromium delivers the native close event with a frame,
+      // which a window that does not paint never has.
+      this._closed();
+    }
     exit.cancel();
+  }
+
+  // Once per opening (after hide() or the native close event, the first).
+  _closed() {
+    if (!this._shown) return;
+    this._shown = false;
+    if (this.open) this.commitProperty("open", false);
+    this._returnFocus?.focus?.({ preventScroll: true });
+    this._returnFocus = null;
+    this.emit("ray-close");
   }
 
   _render() {
