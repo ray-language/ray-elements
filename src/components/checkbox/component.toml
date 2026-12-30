@@ -8,6 +8,7 @@ tags = ["ray-checkbox"]
 
 [ray-checkbox]
 class = "RayCheckbox"
+summary = "Without a label (an aria-label instead) it takes no room after the box. :state(checked) matches it when checked (ray-checkbox:state(checked)::part(indicator))."
 extends = "FieldControl"
 
 [ray-checkbox.properties.checked]
