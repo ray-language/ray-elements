@@ -5,7 +5,7 @@
 
 import { css, define, defineStrings } from "../../core/core.js";
 import { RayInput } from "../input/input.js";
-import { fieldTemplate } from "../../core/form.js";
+import { fieldTemplate, SECTION_LEFT, SECTION_RIGHT } from "../../core/form.js";
 import { matchesHotkey, formatHotkey, isTyping } from "../../core/hotkey.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
@@ -68,11 +68,16 @@ export class RaySearch extends RayInput {
     debounce: { type: Number, default: 200 },
   };
   static styles = [...RayInput.styles, styles];
+  // The sections sit between the icon and the field, and between the
+  // field and the clear button.
   static template = fieldTemplate(
     `<span class="lead" part="icon" aria-hidden="true" data-ray-icon="ui.search"></span>` +
+      SECTION_LEFT +
       `<input id="control" class="control" part="input" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false">` +
+      SECTION_RIGHT +
       `<span class="tail"><button class="clear focus-ring" part="clear" type="button" tabindex="-1" hidden><span data-ray-icon="ui.clear" aria-hidden="true"></span></button>` +
       `<kbd class="shortcut" part="shortcut" aria-hidden="true" hidden></kbd></span>`,
+    { sections: false },
   );
 
   #timer = 0;
@@ -123,8 +128,8 @@ export class RaySearch extends RayInput {
   update(changed) {
     super.update(changed);
     this.$(".clear").setAttribute("aria-label", this.t("search.clear"));
-    // The placeholder attribute (forwarded by RayInput) wins over the default.
-    const ph = this.getAttribute("placeholder") ?? this.placeholder ?? "";
+    // The placeholder (property or attribute), else the translated default.
+    const ph = this.placeholder ?? "";
     if (this.control.placeholder !== ph) this.control.placeholder = ph;
     this.$(".shortcut").textContent = this.shortcut ? formatHotkey(this.shortcut) : "";
     this._paintTail();

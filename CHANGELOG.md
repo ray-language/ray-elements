@@ -9,6 +9,19 @@ change the API.
 
 ### Fixed
 
+- `ray-input`, `ray-textarea`: the `placeholder` and `autocomplete`
+  properties reach the inner field (only the attributes did), and a
+  `value` set from code is in the field at once, so a `setSelectionRange`
+  right after it keeps the caret. Both forward `autocorrect` too, and
+  `ray-textarea` `autocapitalize`.
+- `ray-input` and the fields built on it (combobox, number-input, select…): a
+  filled `left` or `right` section takes the field's padding on its side
+  only; with something only in `right`, the text touched the left border.
+- `ray-search`: the `left` and `right` sections sit between the icon and
+  the text, and between the text and the clear button (they were outside
+  both), and are documented.
+- `ray-button`: the label no longer cuts the descenders of its text (y, g,
+  p), seen at `xs` and `sm`; the button keeps its height.
 - `ray-dialog`, `ray-drawer`, `ray-command-palette`: `ray-close` (and
   `confirmDialog()`'s answer) comes right after the dialog closes, without
   waiting for the native `close` event, which Chromium delivers with a
