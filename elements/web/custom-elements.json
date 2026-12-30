@@ -10393,7 +10393,16 @@
               "description": "After `debounce` ms without typing, on Enter, and when cleared."
             }
           ],
-          "slots": [],
+          "slots": [
+            {
+              "name": "left",
+              "description": "Section after the search icon, before the text."
+            },
+            {
+              "name": "right",
+              "description": "Section after the text, before the clear button (toggles: match case, whole word, regex)."
+            }
+          ],
           "cssParts": [
             {
               "name": "input",

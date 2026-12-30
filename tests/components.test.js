@@ -456,6 +456,24 @@ T.test("select: own dropdown — mouse, keyboard, typeahead, groups, ARIA", asyn
   box.remove();
 });
 
+T.test("input and search sections: only the filled side loses its padding; search shows left and right (findings #629, #630)", async (T) => {
+  const box = await mount(`<ray-input value="foo"><button slot="right">x</button></ray-input><ray-input value="foo"><span slot="left">@</span></ray-input><ray-search value="foo"><button slot="left">a</button><button slot="right">Aa</button></ray-search>`);
+  const [right, left, search] = box.children;
+  const pad = (el) => getComputedStyle(el.control);
+  T.ok(parseFloat(pad(right).paddingInlineStart) > 0, "right filled: the start padding stays");
+  T.eq(pad(right).paddingInlineEnd, "0px");
+  T.ok(parseFloat(pad(left).paddingInlineEnd) > 0, "left filled: the end padding stays");
+  T.eq(pad(left).paddingInlineStart, "0px");
+  const [a, aa] = search.children;
+  T.ok(a.getBoundingClientRect().width > 0 && aa.getBoundingClientRect().width > 0, "search shows both sections");
+  const icon = inner(search, ".lead").getBoundingClientRect();
+  const field = search.control.getBoundingClientRect();
+  const clear = inner(search, ".tail").getBoundingClientRect();
+  T.ok(a.getBoundingClientRect().left >= icon.right - 0.5 && a.getBoundingClientRect().right <= field.left + 0.5, "left: between the icon and the text");
+  T.ok(aa.getBoundingClientRect().left >= field.right - 0.5 && aa.getBoundingClientRect().right <= clear.left + 0.5, "right: between the text and the clear button");
+  box.remove();
+});
+
 T.test("search: clear, Escape, debounced ray-search, Enter, shortcut", async (T) => {
   const box = await mount(`<form><ray-search name="q" aria-label="Search" shortcut="\`" debounce="30"></ray-search></form><input id="other">`);
   const el = box.querySelector("ray-search");

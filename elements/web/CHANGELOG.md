@@ -14,6 +14,12 @@ change the API.
   `value` set from code is in the field at once, so a `setSelectionRange`
   right after it keeps the caret. Both forward `autocorrect` too, and
   `ray-textarea` `autocapitalize`.
+- `ray-input` and the fields built on it (combobox, number-input, select…): a
+  filled `left` or `right` section takes the field's padding on its side
+  only; with something only in `right`, the text touched the left border.
+- `ray-search`: the `left` and `right` sections sit between the icon and
+  the text, and between the text and the clear button (they were outside
+  both), and are documented.
 
 ## [0.46.0] - 2026-12-07
 

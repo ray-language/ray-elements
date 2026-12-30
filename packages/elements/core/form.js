@@ -182,16 +182,22 @@ export const boxStyles = css`
     color: var(--ray-muted-foreground);
   }
   .section:not([data-filled]) { display: none; }
-  .section[data-filled] + .control, .control:has(+ .section[data-filled]) { padding-inline: 0; }
+  /* A filled section takes the field's padding on its side only. */
+  .section[data-filled] + .control { padding-inline-start: 0; }
+  .control:has(+ .section[data-filled]) { padding-inline-end: 0; }
 `;
+
+/** The left and right sections, for a template that places them itself (sections: false). */
+export const SECTION_LEFT = `<span class="section" part="left-section"><slot name="left"></slot></span>`;
+export const SECTION_RIGHT = `<span class="section" part="right-section"><slot name="right"></slot></span>`;
 
 /**
  * Markup of a field around `control`, whose element must carry
  * id="control" and class="control". Sections are slots "left" and "right".
  */
 export function fieldTemplate(control, { sections = true } = {}) {
-  const left = sections ? `<span class="section" part="left-section"><slot name="left"></slot></span>` : "";
-  const right = sections ? `<span class="section" part="right-section"><slot name="right"></slot></span>` : "";
+  const left = sections ? SECTION_LEFT : "";
+  const right = sections ? SECTION_RIGHT : "";
   return `
     <label class="label" part="label" for="control" hidden><span class="label-text"></span><span class="required" aria-hidden="true" hidden> *</span></label>
     <div class="description" part="description" id="description" hidden></div>
