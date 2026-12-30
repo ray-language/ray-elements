@@ -18,7 +18,7 @@ Properties:
 - `native`: boolean, reflects. With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.
 - `nativeMenu` (attribute `native-menu`): boolean, reflects. Deprecated: the older name of native, which it still turns on.
 
-Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
+Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `autocomplete`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
 
 Events:
 

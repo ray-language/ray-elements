@@ -128,8 +128,8 @@ export class RaySearch extends RayInput {
   update(changed) {
     super.update(changed);
     this.$(".clear").setAttribute("aria-label", this.t("search.clear"));
-    // The placeholder attribute (forwarded by RayInput) wins over the default.
-    const ph = this.getAttribute("placeholder") ?? this.placeholder ?? "";
+    // The placeholder (property or attribute), else the translated default.
+    const ph = this.placeholder ?? "";
     if (this.control.placeholder !== ph) this.control.placeholder = ph;
     this.$(".shortcut").textContent = this.shortcut ? formatHotkey(this.shortcut) : "";
     this._paintTail();

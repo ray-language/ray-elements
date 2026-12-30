@@ -9,6 +9,11 @@ change the API.
 
 ### Fixed
 
+- `ray-input`, `ray-textarea`: the `placeholder` and `autocomplete`
+  properties reach the inner field (only the attributes did), and a
+  `value` set from code is in the field at once, so a `setSelectionRange`
+  right after it keeps the caret. Both forward `autocorrect` too, and
+  `ray-textarea` `autocapitalize`.
 - `ray-input` and the fields built on it (combobox, number-input, select…): a
   filled `left` or `right` section takes the field's padding on its side
   only; with something only in `right`, the text touched the left border.

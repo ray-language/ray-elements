@@ -702,8 +702,10 @@ export interface RayInputProps {
   descriptionPosition?: "above" | "below";
   /** Error text; marks the field invalid (display only — does not block submit). */
   error?: string;
-  /** Placeholder text. */
+  /** Placeholder text (the attribute or the property). */
   placeholder?: string;
+  /** Forwarded to the inner input (the attribute or the property). */
+  autocomplete?: string;
   /** Required for form submission; shows an asterisk. */
   required?: boolean;
   /** Not editable nor submitted. */
@@ -725,8 +727,8 @@ export interface RayInputProps {
   /** v-model: the element's `value`. */
   modelValue?: string;
   "onUpdate:modelValue"?: (value: string) => void;
-  /** Forwarded to the inner input. */
-  autocomplete?: string;
+  /** Forwarded to the inner input (off: WebKit does not correct what is typed). */
+  autocorrect?: string;
   /** Virtual keyboard hint. */
   inputmode?: string;
   /** Validation pattern (regular expression). */
@@ -842,8 +844,10 @@ export interface RayModeInputProps {
   descriptionPosition?: "above" | "below";
   /** Error text; marks the field invalid (display only — does not block submit). */
   error?: string;
-  /** Placeholder text. */
+  /** Placeholder text (the attribute or the property). */
   placeholder?: string;
+  /** Forwarded to the inner input (the attribute or the property). */
+  autocomplete?: string;
   /** Required for form submission; shows an asterisk. */
   required?: boolean;
   /** Not editable nor submitted. */
@@ -862,8 +866,8 @@ export interface RayModeInputProps {
   complete?: ((text: string, caret: number) => Ray.CompletionResult | null | Promise<Ray.CompletionResult | null>) | null;
   /** Accessible name of the suggestion list. */
   suggestionsLabel?: string;
-  /** Forwarded to the inner input. */
-  autocomplete?: string;
+  /** Forwarded to the inner input (off: WebKit does not correct what is typed). */
+  autocorrect?: string;
   /** Virtual keyboard hint. */
   inputmode?: string;
   /** Validation pattern (regular expression). */
@@ -981,8 +985,10 @@ export interface RayPasswordInputProps {
   descriptionPosition?: "above" | "below";
   /** Error text; marks the field invalid (display only — does not block submit). */
   error?: string;
-  /** Placeholder text. */
+  /** Placeholder text (the attribute or the property). */
   placeholder?: string;
+  /** Forwarded to the inner input (the attribute or the property). */
+  autocomplete?: string;
   /** Required for form submission; shows an asterisk. */
   required?: boolean;
   /** Not editable nor submitted. */
@@ -1001,8 +1007,8 @@ export interface RayPasswordInputProps {
   complete?: ((text: string, caret: number) => Ray.CompletionResult | null | Promise<Ray.CompletionResult | null>) | null;
   /** Accessible name of the suggestion list. */
   suggestionsLabel?: string;
-  /** Forwarded to the inner input. */
-  autocomplete?: string;
+  /** Forwarded to the inner input (off: WebKit does not correct what is typed). */
+  autocorrect?: string;
   /** Virtual keyboard hint. */
   inputmode?: string;
   /** Validation pattern (regular expression). */
@@ -1060,8 +1066,10 @@ export interface RayPathInputProps {
   descriptionPosition?: "above" | "below";
   /** Error text; marks the field invalid (display only — does not block submit). */
   error?: string;
-  /** Placeholder text. */
+  /** Placeholder text (the attribute or the property). */
   placeholder?: string;
+  /** Forwarded to the inner input (the attribute or the property). */
+  autocomplete?: string;
   /** Required for form submission; shows an asterisk. */
   required?: boolean;
   /** Not editable nor submitted. */
@@ -1080,8 +1088,8 @@ export interface RayPathInputProps {
   complete?: ((text: string, caret: number) => Ray.CompletionResult | null | Promise<Ray.CompletionResult | null>) | null;
   /** Accessible name of the suggestion list. */
   suggestionsLabel?: string;
-  /** Forwarded to the inner input. */
-  autocomplete?: string;
+  /** Forwarded to the inner input (off: WebKit does not correct what is typed). */
+  autocorrect?: string;
   /** Virtual keyboard hint. */
   inputmode?: string;
   /** Validation pattern (regular expression). */
@@ -1496,6 +1504,10 @@ export interface RayTextareaProps {
   required?: boolean;
   /** Not editable nor submitted. */
   disabled?: boolean;
+  /** Placeholder text (the attribute or the property). */
+  placeholder?: string;
+  /** Forwarded to the inner textarea (the attribute or the property). */
+  autocomplete?: string;
   /** Not editable, still submitted. */
   readonly?: boolean;
   /** Font size. */
@@ -1513,10 +1525,10 @@ export interface RayTextareaProps {
   /** v-model: the element's `value`. */
   modelValue?: string;
   "onUpdate:modelValue"?: (value: string) => void;
-  /** Placeholder text. */
-  placeholder?: string;
   /** Forwarded to the inner textarea. */
-  autocomplete?: string;
+  autocapitalize?: string;
+  /** Forwarded to the inner textarea (off: WebKit does not correct what is typed). */
+  autocorrect?: string;
   /** Minimum length. */
   minlength?: string;
   /** Maximum length. */
