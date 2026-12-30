@@ -231,11 +231,18 @@ export class RayDialog extends RayElement {
     await exit.finished;
     if (this._exit !== exit) return;
     this._exit = null;
-    if (!this.open && this.dialog.open) this.dialog.close(this.returnValue);
+    if (!this.open && this.dialog.open) {
+      this.dialog.close(this.returnValue);
+      // At once: Chromium delivers the native close event with a frame, so
+      // in a window that does not paint it never comes (nor ray-close, nor
+      // confirmDialog's answer). The event, when it comes, does nothing.
+      this._closed();
+    }
     exit.cancel();
   }
 
   _show() {
+    this._shown = true;
     this._returnFocus = document.activeElement;
     this.returnValue = "";
     this._locked = this.isModal();
@@ -260,6 +267,9 @@ export class RayDialog extends RayElement {
   }
 
   _closed() {
+    // Once per opening (after close() or the native close event, the first).
+    if (!this._shown) return;
+    this._shown = false;
     if (this._locked) lockScroll(false);
     this._locked = false;
     if (this.open) this.commitProperty("open", false);

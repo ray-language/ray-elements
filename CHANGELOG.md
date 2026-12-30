@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-dialog`, `ray-drawer`, `ray-command-palette`: `ray-close` (and
+  `confirmDialog()`'s answer) comes right after the dialog closes, without
+  waiting for the native `close` event, which Chromium delivers with a
+  frame: in a window that does not paint (minimized, headless) it never
+  came.
+
 ## [0.46.0] - 2026-12-07
 
 ### Added
