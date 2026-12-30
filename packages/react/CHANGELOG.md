@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.47.0] - 2026-12-30
+
 ### Added
 
 - `ray-switch`: `--ray-switch-track`, `--ray-switch-track-border` and
