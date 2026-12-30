@@ -248,6 +248,45 @@ T.test("input: placeholder and other attributes pass through", async (T) => {
   box.remove();
 });
 
+T.test("input and textarea: placeholder and autocomplete as properties, autocorrect, value reaches the control at once (findings #620, #631, #634)", async (T) => {
+  for (const tag of ["ray-input", "ray-textarea", "ray-search"]) {
+    const el = document.createElement(tag);
+    el.placeholder = "Name";
+    el.autocomplete = "off";
+    el.setAttribute("autocorrect", "off");
+    document.body.append(el);
+    await T.settle();
+    T.eq(el.control.placeholder, "Name", `${tag}: the placeholder property`);
+    T.eq(el.control.getAttribute("autocomplete"), "off", `${tag}: the autocomplete property`);
+    T.eq(el.control.getAttribute("autocorrect"), "off", `${tag}: autocorrect`);
+    el.setAttribute("placeholder", "Other");
+    await T.settle();
+    T.eq(el.placeholder, "Other", `${tag}: the attribute sets the property`);
+    T.eq(el.control.placeholder, "Other");
+    el.placeholder = undefined;
+    await T.settle();
+    if (tag === "ray-search") T.eq(el.control.placeholder, "Search…", "search: back to its default");
+    else T.ok(!el.control.hasAttribute("placeholder"), `${tag}: unset, gone`);
+    el.value = "fix: it";
+    el.focus();
+    el.control.setSelectionRange(3, 3);
+    T.eq(el.control.value, "fix: it", `${tag}: value reaches the control when set`);
+    await T.settle();
+    T.eq(el.control.selectionStart, 3, `${tag}: the caret stays where it was put`);
+    el.remove();
+  }
+});
+
+T.test("password-input: autocomplete from markup, then removed, goes back to current-password", async (T) => {
+  const box = await mount(`<ray-password-input autocomplete="new-password"></ray-password-input>`);
+  const el = box.firstElementChild;
+  T.eq(el.control.getAttribute("autocomplete"), "new-password");
+  el.removeAttribute("autocomplete");
+  await T.settle();
+  T.eq(el.control.getAttribute("autocomplete"), "current-password");
+  box.remove();
+});
+
 T.test("textarea: initial text content and FormData", async (T) => {
   const box = await mount(`<form><ray-textarea name="notes">Hello</ray-textarea></form>`);
   const form = box.querySelector("form");

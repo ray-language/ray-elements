@@ -6,7 +6,7 @@ Import: `import "@raylang/elements/input";` · Category: Inputs
 
 ## `<ray-input>` (RayInput, extends FieldControl)
 
-Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type="submit" included; nothing when it is disabled), or, without one, only when the form has a single text field.
+Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, autocorrect, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type="submit" included; nothing when it is disabled), or, without one, only when the form has a single text field.
 
 Properties:
 
@@ -17,7 +17,8 @@ Properties:
 - `description`: string. Help text under the label.
 - `descriptionPosition` (attribute `description-position`): `above` | `below`, default `above`, reflects. The description before the control (help first) or after it, with the error (fields in a row stay aligned).
 - `error`: string. Error text; marks the field invalid (display only — does not block submit).
-- `placeholder`: string. Placeholder text.
+- `placeholder`: string. Placeholder text (the attribute or the property).
+- `autocomplete`: string. Forwarded to the inner input (the attribute or the property).
 - `required`: boolean. Required for form submission; shows an asterisk.
 - `disabled`: boolean. Not editable nor submitted.
 - `readonly`: boolean. Not editable, still submitted.
@@ -30,7 +31,7 @@ Properties:
 
 Attributes (forwarded to the inner element):
 
-- `autocomplete`: Forwarded to the inner input.
+- `autocorrect`: Forwarded to the inner input (off: WebKit does not correct what is typed).
 - `inputmode`: Virtual keyboard hint.
 - `pattern`: Validation pattern (regular expression).
 - `min`: Minimum (number/date types).
