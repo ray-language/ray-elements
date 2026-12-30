@@ -1223,7 +1223,7 @@ Import: `import "@raylang/elements/input";` · Category: Inputs
 
 #### `<ray-input>` (RayInput, extends FieldControl)
 
-Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type="submit" included; nothing when it is disabled), or, without one, only when the form has a single text field.
+Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, autocorrect, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type="submit" included; nothing when it is disabled), or, without one, only when the form has a single text field.
 
 Properties:
 
@@ -1234,7 +1234,8 @@ Properties:
 - `description`: string. Help text under the label.
 - `descriptionPosition` (attribute `description-position`): `above` | `below`, default `above`, reflects. The description before the control (help first) or after it, with the error (fields in a row stay aligned).
 - `error`: string. Error text; marks the field invalid (display only — does not block submit).
-- `placeholder`: string. Placeholder text.
+- `placeholder`: string. Placeholder text (the attribute or the property).
+- `autocomplete`: string. Forwarded to the inner input (the attribute or the property).
 - `required`: boolean. Required for form submission; shows an asterisk.
 - `disabled`: boolean. Not editable nor submitted.
 - `readonly`: boolean. Not editable, still submitted.
@@ -1247,7 +1248,7 @@ Properties:
 
 Attributes (forwarded to the inner element):
 
-- `autocomplete`: Forwarded to the inner input.
+- `autocorrect`: Forwarded to the inner input (off: WebKit does not correct what is typed).
 - `inputmode`: Virtual keyboard hint.
 - `pattern`: Validation pattern (regular expression).
 - `min`: Minimum (number/date types).
@@ -1376,7 +1377,7 @@ Properties:
 - `native`: boolean, reflects. With a native host (a std/ui window with the bridge), the menu opens as the system's menu (no descriptions there), like ray-menu's native.
 - `nativeMenu` (attribute `native-menu`): boolean, reflects. Deprecated: the older name of native, which it still turns on.
 
-Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
+Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `autocomplete`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
 
 Events:
 
@@ -1487,7 +1488,7 @@ Properties:
 - `showLabel` (attribute `show-label`): string, default `Show password` (text `password-input.show`). Accessible name of the toggle while hidden.
 - `hideLabel` (attribute `hide-label`): string, default `Hide password` (text `password-input.hide`). Accessible name of the toggle while shown.
 
-Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
+Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `autocomplete`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
 
 Events:
 
@@ -1519,7 +1520,7 @@ Properties:
 - `browseLabel` (attribute `browse-label`): string, default `Browse…` (text `path-input.browse`). Text of the button.
 - `dialogTitle` (attribute `dialog-title`): string. Title of the system dialog (default: the label).
 
-Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
+Also the properties of RayInput (`<ray-input>`): `value`, `type`, `name`, `label`, `description`, `descriptionPosition`, `error`, `placeholder`, `autocomplete`, `required`, `disabled`, `readonly`, `size`, `radius`, `variant`, `highlight`, `complete`, `suggestionsLabel`.
 
 Events:
 
@@ -1999,7 +2000,7 @@ Import: `import "@raylang/elements/textarea";` · Category: Inputs
 
 #### `<ray-textarea>` (RayTextarea, extends FieldControl)
 
-Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck and wrap. Initial value: the value attribute or the element's text.
+Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck, autocapitalize, autocorrect and wrap. Initial value: the value attribute or the element's text.
 
 Properties:
 
@@ -2014,6 +2015,8 @@ Properties:
 - `error`: string. Error text.
 - `required`: boolean. Required for form submission.
 - `disabled`: boolean. Not editable nor submitted.
+- `placeholder`: string. Placeholder text (the attribute or the property).
+- `autocomplete`: string. Forwarded to the inner textarea (the attribute or the property).
 - `readonly`: boolean. Not editable, still submitted.
 - `size`: `xs` | `sm` | `md` | `lg` | `xl`, default `sm`, reflects. Font size.
 - `variant`: `default` | `filled` | `unstyled`, default `default`, reflects. Box style.
@@ -2025,8 +2028,8 @@ Also the properties of FieldControl: `radius`.
 
 Attributes (forwarded to the inner element):
 
-- `placeholder`: Placeholder text.
-- `autocomplete`: Forwarded to the inner textarea.
+- `autocapitalize`: Forwarded to the inner textarea.
+- `autocorrect`: Forwarded to the inner textarea (off: WebKit does not correct what is typed).
 - `minlength`: Minimum length.
 - `maxlength`: Maximum length.
 - `wrap`: soft or hard.

@@ -6117,7 +6117,7 @@
           "name": "RayInput",
           "tagName": "ray-input",
           "customElement": true,
-          "description": "Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type=\"submit\" included; nothing when it is disabled), or, without one, only when the form has a single text field.",
+          "description": "Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, autocorrect, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type=\"submit\" included; nothing when it is disabled), or, without one, only when the form has a single text field.",
           "superclass": {
             "name": "FieldControl"
           },
@@ -6185,8 +6185,16 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "fieldName": "autocomplete"
             },
             {
               "name": "required",
@@ -6248,11 +6256,11 @@
               "default": "Suggestions"
             },
             {
-              "name": "autocomplete",
+              "name": "autocorrect",
               "type": {
                 "text": "string"
               },
-              "description": "Forwarded to the inner input."
+              "description": "Forwarded to the inner input (off: WebKit does not correct what is typed)."
             },
             {
               "name": "inputmode",
@@ -6404,8 +6412,18 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "attribute": "placeholder",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "attribute": "autocomplete",
               "reflects": false
             },
             {
@@ -7219,8 +7237,16 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "fieldName": "autocomplete"
             },
             {
               "name": "required",
@@ -7431,8 +7457,18 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "attribute": "placeholder",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "attribute": "autocomplete",
               "reflects": false
             },
             {
@@ -8307,8 +8343,16 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "fieldName": "autocomplete"
             },
             {
               "name": "required",
@@ -8481,8 +8525,18 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "attribute": "placeholder",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "attribute": "autocomplete",
               "reflects": false
             },
             {
@@ -8751,8 +8805,16 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "fieldName": "autocomplete"
             },
             {
               "name": "required",
@@ -8935,8 +8997,18 @@
               "type": {
                 "text": "string"
               },
-              "description": "Placeholder text.",
+              "description": "Placeholder text (the attribute or the property).",
               "attribute": "placeholder",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner input (the attribute or the property).",
+              "attribute": "autocomplete",
               "reflects": false
             },
             {
@@ -12212,7 +12284,7 @@
           "name": "RayTextarea",
           "tagName": "ray-textarea",
           "customElement": true,
-          "description": "Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck and wrap. Initial value: the value attribute or the element's text.",
+          "description": "Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck, autocapitalize, autocorrect and wrap. Initial value: the value attribute or the element's text.",
           "superclass": {
             "name": "FieldControl"
           },
@@ -12308,6 +12380,22 @@
               "fieldName": "disabled"
             },
             {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Placeholder text (the attribute or the property).",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner textarea (the attribute or the property).",
+              "fieldName": "autocomplete"
+            },
+            {
               "name": "readonly",
               "type": {
                 "text": "boolean"
@@ -12351,18 +12439,18 @@
               "fieldName": "radius"
             },
             {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "description": "Placeholder text."
-            },
-            {
-              "name": "autocomplete",
+              "name": "autocapitalize",
               "type": {
                 "text": "string"
               },
               "description": "Forwarded to the inner textarea."
+            },
+            {
+              "name": "autocorrect",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner textarea (off: WebKit does not correct what is typed)."
             },
             {
               "name": "minlength",
@@ -12497,6 +12585,26 @@
               },
               "description": "Not editable nor submitted.",
               "attribute": "disabled",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Placeholder text (the attribute or the property).",
+              "attribute": "placeholder",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner textarea (the attribute or the property).",
+              "attribute": "autocomplete",
               "reflects": false
             },
             {

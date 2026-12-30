@@ -6,7 +6,7 @@ Import: `import "@raylang/elements/textarea";` · Category: Inputs
 
 ## `<ray-textarea>` (RayTextarea, extends FieldControl)
 
-Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck and wrap. Initial value: the value attribute or the element's text.
+Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck, autocapitalize, autocorrect and wrap. Initial value: the value attribute or the element's text.
 
 Properties:
 
@@ -21,6 +21,8 @@ Properties:
 - `error`: string. Error text.
 - `required`: boolean. Required for form submission.
 - `disabled`: boolean. Not editable nor submitted.
+- `placeholder`: string. Placeholder text (the attribute or the property).
+- `autocomplete`: string. Forwarded to the inner textarea (the attribute or the property).
 - `readonly`: boolean. Not editable, still submitted.
 - `size`: `xs` | `sm` | `md` | `lg` | `xl`, default `sm`, reflects. Font size.
 - `variant`: `default` | `filled` | `unstyled`, default `default`, reflects. Box style.
@@ -32,8 +34,8 @@ Also the properties of FieldControl: `radius`.
 
 Attributes (forwarded to the inner element):
 
-- `placeholder`: Placeholder text.
-- `autocomplete`: Forwarded to the inner textarea.
+- `autocapitalize`: Forwarded to the inner textarea.
+- `autocorrect`: Forwarded to the inner textarea (off: WebKit does not correct what is typed).
 - `minlength`: Minimum length.
 - `maxlength`: Maximum length.
 - `wrap`: soft or hard.

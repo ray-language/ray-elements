@@ -7,6 +7,14 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-input`, `ray-textarea`: the `placeholder` and `autocomplete`
+  properties reach the inner field (only the attributes did), and a
+  `value` set from code is in the field at once, so a `setSelectionRange`
+  right after it keeps the caret. Both forward `autocorrect` too, and
+  `ray-textarea` `autocapitalize`.
+
 ## [0.46.0] - 2026-12-07
 
 ### Added
