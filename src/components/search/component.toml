@@ -61,6 +61,12 @@ default = "filled"
 reflect = true
 description = "Box style."
 
+[ray-search.slots.left]
+description = "Section after the search icon, before the text."
+
+[ray-search.slots.right]
+description = "Section after the text, before the clear button (toggles: match case, whole word, regex)."
+
 [ray-search.events.input]
 description = "On every edit (value already updated)."
 

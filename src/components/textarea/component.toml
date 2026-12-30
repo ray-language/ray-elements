@@ -8,7 +8,7 @@ tags = ["ray-textarea"]
 
 [ray-textarea]
 class = "RayTextarea"
-summary = "Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck and wrap. Initial value: the value attribute or the element's text."
+summary = "Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck, autocapitalize, autocorrect and wrap. Initial value: the value attribute or the element's text."
 extends = "FieldControl"
 
 [ray-textarea.properties.value]
@@ -61,6 +61,14 @@ description = "Required for form submission."
 [ray-textarea.properties.disabled]
 type = "boolean"
 description = "Not editable nor submitted."
+
+[ray-textarea.properties.placeholder]
+type = "string"
+description = "Placeholder text (the attribute or the property)."
+
+[ray-textarea.properties.autocomplete]
+type = "string"
+description = "Forwarded to the inner textarea (the attribute or the property)."
 
 [ray-textarea.properties.readonly]
 type = "boolean"
@@ -151,11 +159,11 @@ description = "The highlight range under a point of the viewport (clientX, clien
 ts = "refreshHighlight(): void"
 description = "Runs highlight again, when what it marks changed but the text did not."
 
-[ray-textarea.attributes.placeholder]
-description = "Placeholder text."
-
-[ray-textarea.attributes.autocomplete]
+[ray-textarea.attributes.autocapitalize]
 description = "Forwarded to the inner textarea."
+
+[ray-textarea.attributes.autocorrect]
+description = "Forwarded to the inner textarea (off: WebKit does not correct what is typed)."
 
 [ray-textarea.attributes.minlength]
 description = "Minimum length."

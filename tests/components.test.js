@@ -261,6 +261,45 @@ T.test("input: placeholder and other attributes pass through", async (T) => {
   box.remove();
 });
 
+T.test("input and textarea: placeholder and autocomplete as properties, autocorrect, value reaches the control at once (findings #620, #631, #634)", async (T) => {
+  for (const tag of ["ray-input", "ray-textarea", "ray-search"]) {
+    const el = document.createElement(tag);
+    el.placeholder = "Name";
+    el.autocomplete = "off";
+    el.setAttribute("autocorrect", "off");
+    document.body.append(el);
+    await T.settle();
+    T.eq(el.control.placeholder, "Name", `${tag}: the placeholder property`);
+    T.eq(el.control.getAttribute("autocomplete"), "off", `${tag}: the autocomplete property`);
+    T.eq(el.control.getAttribute("autocorrect"), "off", `${tag}: autocorrect`);
+    el.setAttribute("placeholder", "Other");
+    await T.settle();
+    T.eq(el.placeholder, "Other", `${tag}: the attribute sets the property`);
+    T.eq(el.control.placeholder, "Other");
+    el.placeholder = undefined;
+    await T.settle();
+    if (tag === "ray-search") T.eq(el.control.placeholder, "Search…", "search: back to its default");
+    else T.ok(!el.control.hasAttribute("placeholder"), `${tag}: unset, gone`);
+    el.value = "fix: it";
+    el.focus();
+    el.control.setSelectionRange(3, 3);
+    T.eq(el.control.value, "fix: it", `${tag}: value reaches the control when set`);
+    await T.settle();
+    T.eq(el.control.selectionStart, 3, `${tag}: the caret stays where it was put`);
+    el.remove();
+  }
+});
+
+T.test("password-input: autocomplete from markup, then removed, goes back to current-password", async (T) => {
+  const box = await mount(`<ray-password-input autocomplete="new-password"></ray-password-input>`);
+  const el = box.firstElementChild;
+  T.eq(el.control.getAttribute("autocomplete"), "new-password");
+  el.removeAttribute("autocomplete");
+  await T.settle();
+  T.eq(el.control.getAttribute("autocomplete"), "current-password");
+  box.remove();
+});
+
 T.test("textarea: initial text content and FormData", async (T) => {
   const box = await mount(`<form><ray-textarea name="notes">Hello</ray-textarea></form>`);
   const form = box.querySelector("form");
@@ -427,6 +466,24 @@ T.test("select: own dropdown — mouse, keyboard, typeahead, groups, ARIA", asyn
   trigger.click();
   await T.settle();
   T.eq(el.open, false, "disabled does not open");
+  box.remove();
+});
+
+T.test("input and search sections: only the filled side loses its padding; search shows left and right (findings #629, #630)", async (T) => {
+  const box = await mount(`<ray-input value="foo"><button slot="right">x</button></ray-input><ray-input value="foo"><span slot="left">@</span></ray-input><ray-search value="foo"><button slot="left">a</button><button slot="right">Aa</button></ray-search>`);
+  const [right, left, search] = box.children;
+  const pad = (el) => getComputedStyle(el.control);
+  T.ok(parseFloat(pad(right).paddingInlineStart) > 0, "right filled: the start padding stays");
+  T.eq(pad(right).paddingInlineEnd, "0px");
+  T.ok(parseFloat(pad(left).paddingInlineEnd) > 0, "left filled: the end padding stays");
+  T.eq(pad(left).paddingInlineStart, "0px");
+  const [a, aa] = search.children;
+  T.ok(a.getBoundingClientRect().width > 0 && aa.getBoundingClientRect().width > 0, "search shows both sections");
+  const icon = inner(search, ".lead").getBoundingClientRect();
+  const field = search.control.getBoundingClientRect();
+  const clear = inner(search, ".tail").getBoundingClientRect();
+  T.ok(a.getBoundingClientRect().left >= icon.right - 0.5 && a.getBoundingClientRect().right <= field.left + 0.5, "left: between the icon and the text");
+  T.ok(aa.getBoundingClientRect().left >= field.right - 0.5 && aa.getBoundingClientRect().right <= clear.left + 0.5, "right: between the text and the clear button");
   box.remove();
 });
 
