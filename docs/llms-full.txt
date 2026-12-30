@@ -1733,6 +1733,11 @@ Events:
 - `input`: On every edit (value already updated).
 - `ray-search` (detail `{ value: string }`): After `debounce` ms without typing, on Enter, and when cleared.
 
+Slots:
+
+- `left`: Section after the search icon, before the text.
+- `right`: Section after the text, before the clear button (toggles: match case, whole word, regex).
+
 Parts (`::part()`):
 
 - `input`: The inner <input type=search>.
