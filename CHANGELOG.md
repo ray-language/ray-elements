@@ -7,6 +7,11 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-button`: the label no longer cuts the descenders of its text (y, g,
+  p), seen at `xs` and `sm`; the button keeps its height.
+
 ## [0.46.0] - 2026-12-07
 
 ### Added

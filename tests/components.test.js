@@ -31,6 +31,19 @@ T.test("styles.js colors match tokens.json", async (T) => {
   T.eq(VARIANT_TOKENS.join(","), tokens.variants.join(","), "VARIANT_TOKENS");
 });
 
+T.test("button: the label box is taller than the font, so descenders are not cut; the height stays (finding #632)", async (T) => {
+  const box = await mount(`<ray-button size="xs">Try Again</ray-button><ray-button size="sm">Try Again</ray-button><ray-button size="lg">Try Again</ray-button>`);
+  const heights = { xs: "--ray-control-height-xs", sm: "--ray-control-height-sm", lg: "--ray-control-height-lg" };
+  for (const el of box.children) {
+    const slot = inner(el, ".label > slot");
+    const fs = parseFloat(getComputedStyle(slot).fontSize);
+    T.ok(slot.getBoundingClientRect().height >= fs * 1.2, `${el.size}: the clipping box (${slot.getBoundingClientRect().height}px) holds the descenders of ${fs}px text`);
+    const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(heights[el.size])) * 16;
+    T.ok(Math.abs(inner(el, ".button").getBoundingClientRect().height - want) < 1, `${el.size}: the button keeps its height`);
+  }
+  box.remove();
+});
+
 T.test("button: submit sends the form with name=value", async (T) => {
   const box = await mount(`<form><ray-input name="q" value="hi"></ray-input><ray-button type="submit" name="action" value="save">Save</ray-button></form>`);
   const form = box.querySelector("form");
