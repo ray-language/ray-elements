@@ -20,6 +20,8 @@ change the API.
 - `ray-search`: the `left` and `right` sections sit between the icon and
   the text, and between the text and the clear button (they were outside
   both), and are documented.
+- `ray-button`: the label no longer cuts the descenders of its text (y, g,
+  p), seen at `xs` and `sm`; the button keeps its height.
 
 ## [0.46.0] - 2026-12-07
 

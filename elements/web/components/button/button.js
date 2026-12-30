@@ -95,7 +95,9 @@ const styles = css`
   /* A flex container cannot end its text in an ellipsis: the slot is the
      block that does, and slotted elements (an icon, a badge) sit on its middle. */
   .label { display: inline-flex; align-items: center; min-width: 0; overflow: hidden; }
-  .label > slot { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* Its own line height: at line-height 1 the clipping box is the font's
+     size, and it cut the descenders (y, g, p). */
+  .label > slot { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
   .label ::slotted(*) { vertical-align: middle; }
   /* wrap: a long label breaks into lines; the button grows from its height. */
   :host([wrap]) .button {
