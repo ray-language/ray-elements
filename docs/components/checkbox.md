@@ -6,6 +6,8 @@ Import: `import "@raylang/elements/checkbox";` · Category: Inputs
 
 ## `<ray-checkbox>` (RayCheckbox, extends FieldControl)
 
+Without a label (an aria-label instead) it takes no room after the box. :state(checked) matches it when checked (ray-checkbox:state(checked)::part(indicator)).
+
 Properties:
 
 - `checked` (attribute `checked`: the initial value only): boolean. Current state. The checked attribute is the initial state (restored on reset).

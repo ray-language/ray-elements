@@ -6,7 +6,7 @@ Import: `import "@raylang/elements/switch";` · Category: Inputs
 
 ## `<ray-switch>` (RaySwitch, extends RayCheckbox)
 
-Same properties and events as ray-checkbox (indeterminate does not apply).
+Same properties and events as ray-checkbox (indeterminate does not apply). Without a label (an aria-label instead) it takes no room after the track. Off, the track is --ray-switch-track (default --ray-muted) with border --ray-switch-track-border (--ray-input), and the thumb --ray-switch-thumb (--ray-white); on, the color. :state(checked) styles it on from outside: ray-switch:state(checked)::part(track).
 
 Properties:
 

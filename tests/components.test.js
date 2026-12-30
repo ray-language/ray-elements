@@ -511,6 +511,31 @@ T.test("checkbox: checked attribute is the default; label from content", async (
   box.remove();
 });
 
+T.test("switch without a label: no room after the track; track tokens; :state(checked) (finding #628)", async (T) => {
+  const box = await mount(`<div style="display:flex;justify-content:flex-end;width:300px"><ray-switch aria-label="Wrap"></ray-switch></div><div style="display:flex;justify-content:flex-end;width:300px"><ray-switch label="Wrap"></ray-switch></div>`);
+  const [bare, labeled] = [...box.querySelectorAll("ray-switch")];
+  const track = (el) => inner(el, ".indicator").getBoundingClientRect();
+  const row = box.firstElementChild.getBoundingClientRect();
+  T.ok(Math.abs(track(bare).right - row.right) < 1, `the track reaches the row's edge (${track(bare).right} vs ${row.right})`);
+  T.ok(Math.abs(bare.getBoundingClientRect().width - track(bare).width) < 1, "it is as wide as its track");
+  T.ok(labeled.getBoundingClientRect().width > track(labeled).width + 10, "with a label, the gap and the label");
+  bare.style.setProperty("--ray-switch-track", "rgb(1, 2, 3)");
+  bare.style.setProperty("--ray-switch-thumb", "rgb(4, 5, 6)");
+  T.eq(getComputedStyle(inner(bare, ".indicator")).backgroundColor, "rgb(1, 2, 3)", "--ray-switch-track");
+  T.eq(getComputedStyle(inner(bare, ".thumb")).backgroundColor, "rgb(4, 5, 6)", "--ray-switch-thumb");
+  if (CSS.supports("selector(:state(checked))")) {
+    T.ok(!bare.matches(":state(checked)"));
+    bare.checked = true;
+    await T.settle();
+    T.ok(bare.matches(":state(checked)"), ":state(checked) when on");
+    T.ok(getComputedStyle(inner(bare, ".indicator")).backgroundColor !== "rgb(1, 2, 3)", "on: the color, not the off token");
+  }
+  labeled.label = "";
+  await T.settle();
+  T.ok(Math.abs(labeled.getBoundingClientRect().width - track(labeled).width) < 1, "the label removed: no room left");
+  box.remove();
+});
+
 T.test("switch: role switch, toggles", async (T) => {
   const box = await mount(`<form><ray-switch name="wifi" label="Wi-Fi"></ray-switch></form>`);
   const el = box.querySelector("ray-switch");

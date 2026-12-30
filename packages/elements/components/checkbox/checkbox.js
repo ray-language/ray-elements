@@ -72,6 +72,9 @@ export const checkStyles = css`
   .control:disabled + .indicator { background: var(--ray-muted); border-color: var(--ray-border); }
   .root[data-invalid] .indicator { border-color: var(--ray-destructive); }
   .body { display: flex; flex-direction: column; justify-content: center; min-height: var(--_s); }
+  /* Nothing to show (no label, description or error, an aria-label instead):
+     no body, so no gap after the box and it reaches the row's edge. */
+  .body[data-empty] { display: none; }
   .label { margin: 0; cursor: pointer; font-weight: var(--ray-font-weight-regular); line-height: var(--ray-line-height-sm); }
   .description, .error { margin: var(--ray-space-1) 0 0; }
   :host([disabled]) .label { color: var(--ray-muted-foreground); cursor: not-allowed; }
@@ -146,6 +149,13 @@ export class RayCheckbox extends FieldControl {
     const slotted = this.$(".label slot").assignedNodes().some((n) => n.nodeType === 1 || n.textContent.trim());
     this.$(".label").hidden = !(this.label || slotted);
     this.$(".root").toggleAttribute("data-invalid", Boolean(this.error));
+    const body = this.$(".body");
+    body.toggleAttribute("data-empty", [...body.children].every((el) => el.hidden));
+    // :state(checked), to style on and off from outside (::part does not see it).
+    try {
+      if (this.checked) this.internals.states?.add("checked");
+      else this.internals.states?.delete("checked");
+    } catch {}
     this._commit();
   }
 

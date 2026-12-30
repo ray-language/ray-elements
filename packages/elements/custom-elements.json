@@ -2688,7 +2688,7 @@
           "name": "RayCheckbox",
           "tagName": "ray-checkbox",
           "customElement": true,
-          "description": "A checkbox with label, description and error. Submits value when checked.",
+          "description": "Without a label (an aria-label instead) it takes no room after the box. :state(checked) matches it when checked (ray-checkbox:state(checked)::part(indicator)).",
           "superclass": {
             "name": "FieldControl"
           },
@@ -11456,7 +11456,7 @@
           "name": "RaySwitch",
           "tagName": "ray-switch",
           "customElement": true,
-          "description": "Same properties and events as ray-checkbox (indeterminate does not apply).",
+          "description": "Same properties and events as ray-checkbox (indeterminate does not apply). Without a label (an aria-label instead) it takes no room after the track. Off, the track is --ray-switch-track (default --ray-muted) with border --ray-switch-track-border (--ray-input), and the thumb --ray-switch-thumb (--ray-white); on, the color. :state(checked) styles it on from outside: ray-switch:state(checked)::part(track).",
           "superclass": {
             "name": "RayCheckbox"
           },

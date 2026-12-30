@@ -7,6 +7,19 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-switch`: `--ray-switch-track`, `--ray-switch-track-border` and
+  `--ray-switch-thumb` color it off, for a theme where the muted track
+  hardly shows. `ray-checkbox` and `ray-switch` match `:state(checked)`
+  when on, to style them from outside.
+
+### Fixed
+
+- `ray-checkbox`, `ray-switch`: without a label (an `aria-label` instead)
+  they take no room after the box or track, so they line up with the edge
+  of a row.
+
 ## [0.46.0] - 2026-12-07
 
 ### Added

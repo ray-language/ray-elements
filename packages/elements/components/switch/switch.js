@@ -13,8 +13,9 @@ const styles = css`
   .indicator {
     position: relative;
     justify-content: flex-start;
-    background: var(--ray-muted);
-    border-color: var(--ray-input);
+    /* Off: tokens of its own, for a theme where muted and input are close to the page. */
+    background: var(--ray-switch-track, var(--ray-muted));
+    border-color: var(--ray-switch-track-border, var(--ray-input));
   }
   .thumb {
     position: absolute;
@@ -22,7 +23,7 @@ const styles = css`
     inset-inline-start: 2px;
     width: calc(var(--_s) - 6px);
     height: calc(var(--_s) - 6px);
-    background: var(--ray-white);
+    background: var(--ray-switch-thumb, var(--ray-white));
     border: 1px solid var(--ray-border);
     border-radius: var(--_r);
     box-shadow: var(--ray-shadow-xs);

@@ -8,7 +8,7 @@ tags = ["ray-switch"]
 
 [ray-switch]
 class = "RaySwitch"
-summary = "Same properties and events as ray-checkbox (indeterminate does not apply)."
+summary = "Same properties and events as ray-checkbox (indeterminate does not apply). Without a label (an aria-label instead) it takes no room after the track. Off, the track is --ray-switch-track (default --ray-muted) with border --ray-switch-track-border (--ray-input), and the thumb --ray-switch-thumb (--ray-white); on, the color. :state(checked) styles it on from outside: ray-switch:state(checked)::part(track)."
 extends = "RayCheckbox"
 
 [ray-switch.properties.checked]

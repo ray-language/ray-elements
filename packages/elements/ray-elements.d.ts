@@ -650,7 +650,7 @@ export interface RayAvatarPickerEventMap extends HTMLElementEventMap {
 }
 
 // --- Checkbox (checkbox)
-/** <ray-checkbox> A checkbox with label, description and error. Submits value when checked. */
+/** <ray-checkbox> Without a label (an aria-label instead) it takes no room after the box. :state(checked) matches it when checked (ray-checkbox:state(checked)::part(indicator)). */
 export declare class RayCheckbox extends FieldControl {
   /** Current state. The checked attribute is the initial state (restored on reset). */
   checked: boolean | undefined;
@@ -1545,7 +1545,7 @@ export declare class RaySlider extends FieldControl {
 }
 
 // --- Switch (switch)
-/** <ray-switch> Same properties and events as ray-checkbox (indeterminate does not apply). */
+/** <ray-switch> Same properties and events as ray-checkbox (indeterminate does not apply). Without a label (an aria-label instead) it takes no room after the track. Off, the track is --ray-switch-track (default --ray-muted) with border --ray-switch-track-border (--ray-input), and the thumb --ray-switch-thumb (--ray-white); on, the color. :state(checked) styles it on from outside: ray-switch:state(checked)::part(track). */
 export declare class RaySwitch extends RayCheckbox {
   /** Current state. The checked attribute is the initial state. */
   checked: boolean | undefined;
