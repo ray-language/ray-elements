@@ -1986,7 +1986,7 @@
     },
     {
       "name": "ray-input",
-      "description": "Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type=\"submit\" included; nothing when it is disabled), or, without one, only when the form has a single text field.",
+      "description": "Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, autocorrect, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type=\"submit\" included; nothing when it is disabled), or, without one, only when the form has a single text field.",
       "attributes": [
         {
           "name": "value",
@@ -2058,7 +2058,11 @@
         },
         {
           "name": "placeholder",
-          "description": "Placeholder text."
+          "description": "Placeholder text (the attribute or the property)."
+        },
+        {
+          "name": "autocomplete",
+          "description": "Forwarded to the inner input (the attribute or the property)."
         },
         {
           "name": "required",
@@ -2140,8 +2144,8 @@
           "description": "Accessible name of the suggestion list."
         },
         {
-          "name": "autocomplete",
-          "description": "Forwarded to the inner input."
+          "name": "autocorrect",
+          "description": "Forwarded to the inner input (off: WebKit does not correct what is typed)."
         },
         {
           "name": "inputmode",
@@ -2458,7 +2462,11 @@
         },
         {
           "name": "placeholder",
-          "description": "Placeholder text."
+          "description": "Placeholder text (the attribute or the property)."
+        },
+        {
+          "name": "autocomplete",
+          "description": "Forwarded to the inner input (the attribute or the property)."
         },
         {
           "name": "required",
@@ -2540,8 +2548,8 @@
           "description": "Accessible name of the suggestion list."
         },
         {
-          "name": "autocomplete",
-          "description": "Forwarded to the inner input."
+          "name": "autocorrect",
+          "description": "Forwarded to the inner input (off: WebKit does not correct what is typed)."
         },
         {
           "name": "inputmode",
@@ -2865,7 +2873,11 @@
         },
         {
           "name": "placeholder",
-          "description": "Placeholder text."
+          "description": "Placeholder text (the attribute or the property)."
+        },
+        {
+          "name": "autocomplete",
+          "description": "Forwarded to the inner input (the attribute or the property)."
         },
         {
           "name": "required",
@@ -2947,8 +2959,8 @@
           "description": "Accessible name of the suggestion list."
         },
         {
-          "name": "autocomplete",
-          "description": "Forwarded to the inner input."
+          "name": "autocorrect",
+          "description": "Forwarded to the inner input (off: WebKit does not correct what is typed)."
         },
         {
           "name": "inputmode",
@@ -3093,7 +3105,11 @@
         },
         {
           "name": "placeholder",
-          "description": "Placeholder text."
+          "description": "Placeholder text (the attribute or the property)."
+        },
+        {
+          "name": "autocomplete",
+          "description": "Forwarded to the inner input (the attribute or the property)."
         },
         {
           "name": "required",
@@ -3175,8 +3191,8 @@
           "description": "Accessible name of the suggestion list."
         },
         {
-          "name": "autocomplete",
-          "description": "Forwarded to the inner input."
+          "name": "autocorrect",
+          "description": "Forwarded to the inner input (off: WebKit does not correct what is typed)."
         },
         {
           "name": "inputmode",
@@ -4269,7 +4285,7 @@
     },
     {
       "name": "ray-textarea",
-      "description": "Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck and wrap. Initial value: the value attribute or the element's text.",
+      "description": "Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck, autocapitalize, autocorrect and wrap. Initial value: the value attribute or the element's text.",
       "attributes": [
         {
           "name": "value",
@@ -4325,6 +4341,14 @@
           "name": "disabled",
           "description": "Not editable nor submitted.",
           "valueSet": "v"
+        },
+        {
+          "name": "placeholder",
+          "description": "Placeholder text (the attribute or the property)."
+        },
+        {
+          "name": "autocomplete",
+          "description": "Forwarded to the inner textarea (the attribute or the property)."
         },
         {
           "name": "readonly",
@@ -4396,12 +4420,12 @@
           ]
         },
         {
-          "name": "placeholder",
-          "description": "Placeholder text."
+          "name": "autocapitalize",
+          "description": "Forwarded to the inner textarea."
         },
         {
-          "name": "autocomplete",
-          "description": "Forwarded to the inner textarea."
+          "name": "autocorrect",
+          "description": "Forwarded to the inner textarea (off: WebKit does not correct what is typed)."
         },
         {
           "name": "minlength",

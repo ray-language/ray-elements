@@ -1073,7 +1073,7 @@ export type HighlightRange = { start: number; end: number; kind?: string; title?
 export type CompletionItem = { value: string; label?: string; detail?: string; description?: string };
 /** What complete() returns: the part of the text (offsets, to excluded) a suggestion replaces, and the suggestions. */
 export type CompletionResult = { from: number; to: number; items: CompletionItem[] };
-/** <ray-input> Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type="submit" included; nothing when it is disabled), or, without one, only when the form has a single text field. */
+/** <ray-input> Also forwards placeholder, autocomplete, inputmode, pattern, min, max, step, minlength, maxlength, spellcheck, autocapitalize, autocorrect, enterkeyhint and list to the inner input. Enter submits its form as a native field does: through the first submit button (ray-button type="submit" included; nothing when it is disabled), or, without one, only when the form has a single text field. */
 export declare class RayInput extends FieldControl {
   /** Current value. The value attribute is the initial value (restored on form reset). */
   value: string | undefined;
@@ -1089,8 +1089,10 @@ export declare class RayInput extends FieldControl {
   descriptionPosition: "above" | "below";
   /** Error text; marks the field invalid (display only — does not block submit). */
   error: string | undefined;
-  /** Placeholder text. */
+  /** Placeholder text (the attribute or the property). */
   placeholder: string | undefined;
+  /** Forwarded to the inner input (the attribute or the property). */
+  autocomplete: string | undefined;
   /** Required for form submission; shows an asterisk. */
   required: boolean | undefined;
   /** Not editable nor submitted. */
@@ -1599,7 +1601,7 @@ export declare class RayTagsInput extends FieldControl {
 }
 
 // --- Textarea (textarea)
-/** <ray-textarea> Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck and wrap. Initial value: the value attribute or the element's text. */
+/** <ray-textarea> Also forwards placeholder, autocomplete, minlength, maxlength, spellcheck, autocapitalize, autocorrect and wrap. Initial value: the value attribute or the element's text. */
 export declare class RayTextarea extends FieldControl {
   /** Current value. */
   value: string | undefined;
@@ -1623,6 +1625,10 @@ export declare class RayTextarea extends FieldControl {
   required: boolean | undefined;
   /** Not editable nor submitted. */
   disabled: boolean | undefined;
+  /** Placeholder text (the attribute or the property). */
+  placeholder: string | undefined;
+  /** Forwarded to the inner textarea (the attribute or the property). */
+  autocomplete: string | undefined;
   /** Not editable, still submitted. */
   readonly: boolean | undefined;
   /** Font size. */

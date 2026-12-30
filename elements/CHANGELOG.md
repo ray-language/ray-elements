@@ -7,6 +7,37 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-switch`: `--ray-switch-track`, `--ray-switch-track-border` and
+  `--ray-switch-thumb` color it off, for a theme where the muted track
+  hardly shows. `ray-checkbox` and `ray-switch` match `:state(checked)`
+  when on, to style them from outside.
+
+### Fixed
+
+- `ray-input`, `ray-textarea`: the `placeholder` and `autocomplete`
+  properties reach the inner field (only the attributes did), and a
+  `value` set from code is in the field at once, so a `setSelectionRange`
+  right after it keeps the caret. Both forward `autocorrect` too, and
+  `ray-textarea` `autocapitalize`.
+- `ray-input` and the fields built on it (combobox, number-input, select…): a
+  filled `left` or `right` section takes the field's padding on its side
+  only; with something only in `right`, the text touched the left border.
+- `ray-search`: the `left` and `right` sections sit between the icon and
+  the text, and between the text and the clear button (they were outside
+  both), and are documented.
+- `ray-button`: the label no longer cuts the descenders of its text (y, g,
+  p), seen at `xs` and `sm`; the button keeps its height.
+- `ray-dialog`, `ray-drawer`, `ray-command-palette`: `ray-close` (and
+  `confirmDialog()`'s answer) comes right after the dialog closes, without
+  waiting for the native `close` event, which Chromium delivers with a
+  frame: in a window that does not paint (minimized, headless) it never
+  came.
+- `ray-checkbox`, `ray-switch`: without a label (an `aria-label` instead)
+  they take no room after the box or track, so they line up with the edge
+  of a row.
+
 ## [0.46.0] - 2026-12-07
 
 ### Added

@@ -9,6 +9,15 @@ await Promise.all(tags.map((t) => customElements.whenDefined(t)));
 const { confirmDialog } = await import("../../src/components/dialog/dialog.js");
 const { notify, updateNotification, hideNotification, clearNotifications } = await import("../../src/components/notification/notification.js");
 
+async function until(test, ms = 3000) {
+  const end = performance.now() + ms;
+  while (!test()) {
+    if (performance.now() > end) return false;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+  return true;
+}
+
 async function mount(html) {
   const box = document.createElement("div");
   box.innerHTML = html;
@@ -186,6 +195,49 @@ T.test("dialog: hide-close hides the close button", async (T) => {
   d.close();
   await T.settle();
   box.remove();
+});
+
+T.test("dialog, drawer, command-palette: ray-close without the native close event, once (finding #621)", async (T) => {
+  // Chromium sends the native close with a frame: a window that does not
+  // paint never gets it. Swallow it on the way down to the <dialog>.
+  const swallow = (el) => el.shadowRoot.addEventListener("close", (e) => e.stopPropagation(), true);
+  for (const tag of ["ray-dialog", "ray-drawer", "ray-command-palette"]) {
+    const box = await mount(`<${tag} label="X"></${tag}>`);
+    const el = box.firstElementChild;
+    let closes = 0;
+    el.addEventListener("ray-close", () => closes++);
+    el.open = true;
+    await T.settle();
+    swallow(el);
+    el.open = false;
+    T.ok(await until(() => closes === 1), `${tag}: ray-close without the native event`);
+    T.ok(!el.dialog.open, `${tag}: closed`);
+    // With the native event too (it comes after): still once.
+    const box2 = await mount(`<${tag} label="Y"></${tag}>`);
+    const el2 = box2.firstElementChild;
+    let closes2 = 0;
+    el2.addEventListener("ray-close", () => closes2++);
+    el2.open = true;
+    await T.settle();
+    el2.open = false;
+    await until(() => closes2 > 0);
+    await new Promise((r) => setTimeout(r, 100));
+    T.eq(closes2, 1, `${tag}: once with the native event`);
+    el2.open = true;
+    await T.settle();
+    el2.open = false;
+    await until(() => closes2 > 1);
+    await new Promise((r) => setTimeout(r, 100));
+    T.eq(closes2, 2, `${tag}: once per opening`);
+    box.remove();
+    box2.remove();
+  }
+  const p = confirmDialog({ label: "Delete?", confirmLabel: "Delete" });
+  await T.settle();
+  const d = document.querySelector("body > ray-dialog");
+  swallow(d);
+  [...d.querySelectorAll("ray-button")].find((b) => b.textContent === "Delete").click();
+  T.eq(await Promise.race([p, new Promise((r) => setTimeout(() => r("timeout"), 2000))]), true, "confirmDialog answers");
 });
 
 T.test("dialog: confirmDialog resolves with the choice", async (T) => {
