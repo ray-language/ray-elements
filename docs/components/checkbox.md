@@ -42,7 +42,7 @@ Parts (`::part()`):
 
 Vue `v-model`: `checked` (updated on change).
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.47.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.48.0.
 
 ## Example
 
