@@ -464,6 +464,54 @@ T.test("menu: context mode opens at the pointer", async (T) => {
   box.remove();
 });
 
+T.test("menu: openAt from code, focus back, the pointer moves the focus, keep-open on an item", async (T) => {
+  const box = await mount(`<button id="origin" style="position: fixed; top: 40px; left: 300px">Row</button>
+  <ray-menu>
+    <ray-menu-item value="cut">Cut</ray-menu-item>
+    <ray-menu-item value="copy" type="checkbox" checked>Copy path</ray-menu-item>
+    <ray-menu-item value="pin" type="checkbox" keep-open>Pin</ray-menu-item>
+    <ray-menu-item value="gone" disabled>Gone</ray-menu-item>
+  </ray-menu>`);
+  const menu = box.querySelector("ray-menu");
+  const origin = box.querySelector("#origin");
+  const [cut, copy, pin, gone] = menu.items;
+  origin.focus();
+  menu.openAt({ x: 120, y: 80 }, { focus: "checked" });
+  await T.settle();
+  T.eq(menu.open, true, "opens with no trigger");
+  T.eq(document.activeElement, copy, "focus: checked lights the checked item");
+  T.ok(Math.abs(parseFloat(menu.panel.style.left) - 120) <= 1 && Math.abs(parseFloat(menu.panel.style.top) - 84) <= 1, `at the point (${menu.panel.style.left},${menu.panel.style.top})`);
+  // The pointer moves the focus; the arrows then move it on, one row lit.
+  const move = (el) => el.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, composed: true, pointerType: "mouse" }));
+  move(cut);
+  T.eq(document.activeElement, cut, "the pointer focuses the row under it");
+  key(cut, "ArrowDown");
+  T.eq(document.activeElement, copy);
+  const bg = (el) => getComputedStyle(el).backgroundColor;
+  T.ok(bg(cut) !== bg(copy), "the row under the still pointer is no longer lit");
+  move(gone);
+  T.eq(deepActive(), menu.panel, "over a disabled row none is lit");
+  // keep-open on one item only.
+  pin.click();
+  await T.settle();
+  T.eq(menu.open, true, "a keep-open item leaves it open");
+  T.eq(pin.checked, true);
+  cut.focus();
+  menu.open = false;
+  T.ok(await until(() => !menu.panel.matches(":popover-open")), "closes");
+  T.eq(document.activeElement, origin, "focus back to where it was");
+  // Beside an element, the first item from the option.
+  menu.openAt(origin, { focus: "first" });
+  await T.settle();
+  T.eq(document.activeElement, cut, "focus: first");
+  const r = origin.getBoundingClientRect();
+  T.ok(Math.abs(parseFloat(menu.panel.style.top) - (r.bottom + 4)) <= 1, `under the element (${menu.panel.style.top} vs ${r.bottom + 4})`);
+  cut.click();
+  T.ok(await until(() => !menu.panel.matches(":popover-open")), "an item without keep-open closes it");
+  T.eq(document.activeElement, origin, "and the focus comes back");
+  box.remove();
+});
+
 T.test("menu: ray-request-open comes before it opens; cancelling keeps it closed", async (T) => {
   const box = await mount(`<ray-menu><ray-button slot="trigger">Actions</ray-button><ray-menu-item value="a">A</ray-menu-item></ray-menu>`);
   const menu = box.querySelector("ray-menu");

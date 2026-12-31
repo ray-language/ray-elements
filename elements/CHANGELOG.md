@@ -7,6 +7,20 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-menu`: `openAt(point | element | rect, { focus })` opens it from
+  code with no trigger (beside a row, at the pointer), with the focus on
+  the panel, the first or last item, or the checked one; on close the
+  focus goes back to where it was, not to `body`. `keep-open` on a
+  `ray-menu-item` keeps the menu open for that item only.
+
+### Changed
+
+- `ray-menu`: the pointer moves the focus over the items, and the lit row
+  is the focused one, so the pointer and the arrow keys no longer light
+  two rows at once.
+
 ## [0.47.0] - 2026-12-30
 
 ### Added
