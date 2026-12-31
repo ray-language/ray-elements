@@ -315,7 +315,7 @@ export class RayCommandPalette extends RayElement {
         this._exit.cancel();
         this._exit = null;
       } else if (this.open && !this.dialog.open) {
-        this._shown = true;
+        this._opened = true;
         this._returnFocus = document.activeElement;
         this.dialog.showModal();
         this.input.focus();
@@ -379,8 +379,8 @@ export class RayCommandPalette extends RayElement {
 
   // Once per opening (after hide() or the native close event, the first).
   _closed() {
-    if (!this._shown) return;
-    this._shown = false;
+    if (!this._opened) return;
+    this._opened = false;
     if (this.open) this.commitProperty("open", false);
     this._returnFocus?.focus?.({ preventScroll: true });
     this._returnFocus = null;
