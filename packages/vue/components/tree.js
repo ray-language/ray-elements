@@ -4,6 +4,6 @@ import "@raylang/elements/tree";
 import { createComponent } from "../create.js";
 
 export const RayTree = /*#__PURE__*/ createComponent("RayTree", "ray-tree", {
-  properties: ["items", "expanded", "selected", "active", "selection", "label", "render", "actions"],
-  booleans: [],
+  properties: ["items", "expanded", "selected", "active", "selection", "label", "render", "actions", "renamable", "reorderable"],
+  booleans: ["renamable", "reorderable"],
 });

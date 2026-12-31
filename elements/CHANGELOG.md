@@ -9,15 +9,14 @@ change the API.
 
 ### Added
 
-- `ray-data-grid`: a data sheet (SQL results, a CSV, SQLite tables) as
-  the WAI-ARIA grid, from `columns` and `rows`: a cell cursor (arrows,
-  Home/End, ⌘/Ctrl+Home/End, Page Up/Down) with `ray-cursor`,
-  `ray-cell-activate` (Enter, F2, double click) and `ray-cell-menu` (with
-  a point for `menu.openAt()`), ⌘/Ctrl+C copies the cell; a page of a
-  total (`row-offset`, `total`: `aria-rowcount`, `aria-rowindex`),
-  `row-numbers` and `frozen` columns on the left, `null-label` for null
-  apart from the empty string, sorting as `ray-table`. Only the rows in
-  view are rendered when it has a height, under a sticky header.
+- `ray-command-palette` as a picker (themes, files, symbols): `filter`
+  takes a function like `score()` or `false` (the actions as given);
+  `checked` marks the action in use and the palette opens on it;
+  `trailing` is text on the right that is not a shortcut; `ray-active`
+  ({ action, index }) follows the active row, for a preview; `ray-close`
+  says why ({ reason: "select", "cancel" or "code" }); `header` and
+  `footer` slots. `limit="0"` lists everything, and when `limit` cuts,
+  the end of the list says so ("50 of 312").
 - `ray-tree`: hierarchical data (files, symbols, results by file) as the
   WAI-ARIA tree view, from `items`. The rows are plain elements in one
   shadow root, and with a height of its own the tree renders only the
@@ -27,7 +26,23 @@ change the API.
   stop with `aria-activedescendant`; arrows, Home/End, Page Up/Down,
   typeahead, `*`, Enter, Space; single or multiple selection; `render()`
   for a row's content, `actions()` for its buttons, `ray-row-menu` for
-  `menu.openAt()`, and `reveal(key)`.
+  `menu.openAt()`, and `reveal(key)`. With `renamable`, F2 edits a label
+  in its row (`ray-rename`); with `reorderable`, rows drag onto, before
+  or after others (`ray-move`); the app applies both to its data.
+- `ray-data-grid`: a data sheet (SQL results, a CSV, SQLite tables) as
+  the WAI-ARIA grid, from `columns` and `rows`: a cell cursor (arrows,
+  Home/End, ⌘/Ctrl+Home/End, Page Up/Down) with `ray-cursor`,
+  `ray-cell-activate` (Enter, F2, double click) and `ray-cell-menu` (with
+  a point for `menu.openAt()`), ⌘/Ctrl+C copies the cell; a page of a
+  total (`row-offset`, `total`: `aria-rowcount`, `aria-rowindex`),
+  `row-numbers` and `frozen` columns on the left, `null-label` for null
+  apart from the empty string, sorting as `ray-table`. Only the rows in
+  view are rendered when it has a height, under a sticky header.
+### Fixed
+
+- `ray-command-palette`: right after it opened, before anything was
+  typed, the arrows and Enter did nothing (since 0.47.0: the flag of an
+  opening took the name of the list of results).
 
 ## [0.48.0] - 2026-12-31
 

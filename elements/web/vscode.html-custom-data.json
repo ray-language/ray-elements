@@ -5338,7 +5338,7 @@
         },
         {
           "name": "limit",
-          "description": "Maximum results."
+          "description": "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\")."
         },
         {
           "name": "empty-label",
@@ -7365,7 +7365,7 @@
     },
     {
       "name": "ray-tree",
-      "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu.",
+      "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. renamable: F2 edits a label in its row (ray-rename); reorderable: rows drag onto, before or after others (ray-move); the app applies both.",
       "attributes": [
         {
           "name": "selection",
@@ -7385,6 +7385,16 @@
         {
           "name": "label",
           "description": "Accessible name."
+        },
+        {
+          "name": "renamable",
+          "description": "F2 edits the cursor row's label in place (the name without its extension selected): Enter or leaving the field fires ray-rename, Escape gives up. rename(key) does it from code either way.",
+          "valueSet": "v"
+        },
+        {
+          "name": "reorderable",
+          "description": "Rows drag (the selection when the row is in it): onto a parent, before or after a row, never under themselves; a closed parent held over opens. Drops fire ray-move.",
+          "valueSet": "v"
         }
       ]
     },

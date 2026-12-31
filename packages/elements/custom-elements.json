@@ -15739,7 +15739,7 @@
               "type": {
                 "text": "number"
               },
-              "description": "Maximum results.",
+              "description": "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\").",
               "fieldName": "limit",
               "default": "50"
             },
@@ -15866,11 +15866,19 @@
             },
             {
               "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "((action: CommandAction, query: string) => number) | false | undefined"
+              },
+              "description": "How the actions match the query: a function like score() (0 hides it, higher comes first), or false to list them as given (filter in ray-query). Default: score."
+            },
+            {
+              "kind": "field",
               "name": "limit",
               "type": {
                 "text": "number"
               },
-              "description": "Maximum results.",
+              "description": "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\").",
               "attribute": "limit",
               "reflects": false,
               "default": "50"
@@ -16006,12 +16014,28 @@
             {
               "name": "ray-close",
               "type": {
-                "text": "CustomEvent<unknown>"
+                "text": "CustomEvent<{ reason: \"select\" | \"cancel\" | \"code\" }>"
               },
-              "description": "After it closed."
+              "description": "After it closed; detail: { reason }: select (an action ran), cancel (Escape, a click outside, the hotkey) or code (open = false, hide())."
+            },
+            {
+              "name": "ray-active",
+              "type": {
+                "text": "CustomEvent<{ action: CommandAction | null; index: number }>"
+              },
+              "description": "The active row changed (arrows, the pointer, opening, new results): show a preview; detail: { action, index }, action null when nothing is listed."
             }
           ],
-          "slots": [],
+          "slots": [
+            {
+              "name": "header",
+              "description": "Under the search field: a note, mode chips."
+            },
+            {
+              "name": "footer",
+              "description": "At the bottom, under the keyboard hint (hide-hint to leave only it): buttons."
+            }
+          ],
           "cssParts": [
             {
               "name": "dialog",
@@ -16020,6 +16044,10 @@
             {
               "name": "input",
               "description": "The search field."
+            },
+            {
+              "name": "trailing",
+              "description": "The trailing text of a result."
             },
             {
               "name": "option",
@@ -21777,7 +21805,7 @@
           "name": "RayTree",
           "tagName": "ray-tree",
           "customElement": true,
-          "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu.",
+          "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. renamable: F2 edits a label in its row (ray-rename); reorderable: rows drag onto, before or after others (ray-move); the app applies both.",
           "superclass": {
             "name": "RayElement"
           },
@@ -21798,6 +21826,22 @@
               },
               "description": "Accessible name.",
               "fieldName": "label"
+            },
+            {
+              "name": "renamable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "F2 edits the cursor row's label in place (the name without its extension selected): Enter or leaving the field fires ray-rename, Escape gives up. rename(key) does it from code either way.",
+              "fieldName": "renamable"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rows drag (the selection when the row is in it): onto a parent, before or after a row, never under themselves; a closed parent held over opens. Drops fire ray-move.",
+              "fieldName": "reorderable"
             }
           ],
           "members": [
@@ -21871,6 +21915,31 @@
               "description": "The buttons of a row (new file, delete…), shown on hover and on the cursor row."
             },
             {
+              "kind": "field",
+              "name": "renamable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "F2 edits the cursor row's label in place (the name without its extension selected): Enter or leaving the field fires ray-rename, Escape gives up. rename(key) does it from code either way.",
+              "attribute": "renamable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rows drag (the selection when the row is in it): onto a parent, before or after a row, never under themselves; a closed parent held over opens. Drops fire ray-move.",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "rename",
+              "description": "Edits a node's label in its row (it reveals it first)."
+            },
+            {
               "kind": "method",
               "name": "expand",
               "description": "Opens a node (ray-load when its children are null)."
@@ -21912,6 +21981,20 @@
             }
           ],
           "events": [
+            {
+              "name": "ray-rename",
+              "type": {
+                "text": "CustomEvent<{ key: string | number; node: TreeNode; value: string }>"
+              },
+              "description": "A label was edited; detail: { key, node, value } (not when unchanged or empty). Apply it to the data and set items."
+            },
+            {
+              "name": "ray-move",
+              "type": {
+                "text": "CustomEvent<{ keys: Array<string | number>; target: string | number; position: \"inside\" | \"before\" | \"after\" }>"
+              },
+              "description": "Rows were dropped; detail: { keys, target, position }: inside the target, or before or after it. Apply it to the data and set items."
+            },
             {
               "name": "ray-select",
               "type": {
@@ -21957,6 +22040,10 @@
           ],
           "slots": [],
           "cssParts": [
+            {
+              "name": "rename",
+              "description": "The field of a label being edited."
+            },
             {
               "name": "tree",
               "description": "The scroller (role tree): give the ray-tree a height for a long tree, so only the rows in view are rendered."

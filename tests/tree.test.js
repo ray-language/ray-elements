@@ -160,3 +160,72 @@ T.test("tree: multiple selection, activation, the row's menu and actions", async
   T.eq(row("src").querySelector(".action"), null, "only the rows given actions");
   box.remove();
 });
+
+T.test("tree: renamable, F2 edits the label in its row", async (T) => {
+  const box = await mount(`<ray-tree renamable></ray-tree>`);
+  const tree = box.firstElementChild;
+  tree.items = files();
+  tree.expanded = ["src"];
+  await T.settle();
+  const renamed = [];
+  tree.addEventListener("ray-rename", (e) => renamed.push(`${e.detail.key}=${e.detail.value}`));
+  tree.scroller.focus();
+  tree.reveal("src/main.ray");
+  key(tree.scroller, "F2");
+  const field = tree.shadowRoot.querySelector(".rename");
+  T.ok(field, "a field in the row");
+  T.eq(tree.shadowRoot.activeElement, field, "focused");
+  T.eq(field.value.slice(field.selectionStart, field.selectionEnd), "main", "the name without its extension selected");
+  key(field, "ArrowDown");
+  T.eq(tree.active, "src/main.ray", "keys stay in the field");
+  field.value = "app.ray";
+  key(field, "Enter");
+  T.eq(renamed.join(), "src/main.ray=app.ray", "Enter: ray-rename");
+  T.eq(tree.shadowRoot.querySelector(".rename"), null, "the field goes");
+  T.eq(tree.shadowRoot.activeElement, tree.scroller, "focus back to the tree");
+  tree.rename("ray.toml");
+  const again = tree.shadowRoot.querySelector(".rename");
+  again.value = "other.toml";
+  key(again, "Escape");
+  T.eq(renamed.length, 1, "Escape gives up");
+  box.remove();
+});
+
+T.test("tree: reorderable, a row drags onto, before or after another", async (T) => {
+  const box = await mount(`<ray-tree reorderable></ray-tree>`);
+  const tree = box.firstElementChild;
+  tree.items = files();
+  tree.expanded = ["src"];
+  await T.settle();
+  const row = (k) => [...tree.shadowRoot.querySelectorAll(".row")].find((r) => r.getAttribute("aria-label") === k) ?? (() => { throw new Error(`no row ${k}: ${[...tree.shadowRoot.querySelectorAll(".row")].map((r) => r.getAttribute("aria-label"))}`); })();
+  const moves = [];
+  tree.addEventListener("ray-move", (e) => moves.push(`${e.detail.keys.join("+")}>${e.detail.position}:${e.detail.target}`));
+  const drag = (type, el, y, dt) => {
+    const r = el.getBoundingClientRect();
+    const ev = new DragEvent(type, { bubbles: true, composed: true, cancelable: true, clientX: r.left + 10, clientY: r.top + r.height * y, dataTransfer: dt });
+    el.dispatchEvent(ev);
+    return ev;
+  };
+  T.eq(row("ray.toml").draggable, true, "rows are draggable");
+  const dt = new DataTransfer();
+  drag("dragstart", row("ray.toml"), 0.5, dt);
+  T.ok(row("ray.toml").hasAttribute("data-dragging"));
+  T.eq(drag("dragover", row("src"), 0.5, dt).defaultPrevented, true, "a parent takes it");
+  T.eq(row("src").getAttribute("data-drop"), "inside");
+  drag("dragover", row("main.ray"), 0.2, dt);
+  T.eq(row("main.ray").getAttribute("data-drop"), "before", "the top of a leaf: before");
+  T.eq(row("src").hasAttribute("data-drop"), false, "one mark at a time");
+  drag("drop", row("main.ray"), 0.2, dt);
+  drag("dragend", row("ray.toml"), 0.5, dt);
+  T.eq(moves.join(), "ray.toml>before:src/main.ray", "ray-move");
+  T.eq(tree.shadowRoot.querySelector("[data-drop], [data-dragging]"), null, "marks cleared");
+  // Not into itself.
+  const dt2 = new DataTransfer();
+  drag("dragstart", row("src"), 0.5, dt2);
+  T.eq(drag("dragover", row("main.ray"), 0.5, dt2).defaultPrevented, false, "a parent cannot go under itself");
+  drag("dragend", row("src"), 0.5, dt2);
+  tree.reorderable = false;
+  await T.settle();
+  T.eq(row("ray.toml").draggable, false, "off: not draggable");
+  box.remove();
+});
