@@ -499,6 +499,67 @@ T.test("palette: the arrows and Enter work right after opening, before typing", 
   restore();
 });
 
+T.test("palette as a picker: filter, checked, trailing, ray-active, header/footer, limit note, close reason", async (T) => {
+  const restore = silencePagePalettes();
+  const box = await mount(`<ray-command-palette><span slot="header" id="note">Pick a theme</span><button slot="footer" id="browse">Browse…</button></ray-command-palette>`);
+  const p = box.querySelector("ray-command-palette");
+  const themes = ["Light", "Monokai", "Solarized", "Dracula", "Nord"].map((label, i) => ({ id: label, label, checked: i === 1, trailing: i % 2 ? "Dark" : "Light" }));
+  const active = [];
+  const closed = [];
+  p.addEventListener("ray-active", (e) => active.push(e.detail.action?.id ?? null));
+  p.addEventListener("ray-close", (e) => closed.push(e.detail.reason));
+  p.actions = themes;
+  p.filter = false;
+  await T.settle();
+  p.show();
+  await T.settle();
+  const opts = () => [...p.list.querySelectorAll(".option")];
+  T.eq(p.input.getAttribute("aria-activedescendant"), "option-1", "it opens on the checked row");
+  T.eq(opts()[1].getAttribute("aria-current"), "true", "marked as in use");
+  T.eq(getComputedStyle(opts()[1].querySelector(".mark")).visibility, "visible");
+  T.eq(getComputedStyle(opts()[0].querySelector(".mark")).visibility, "hidden", "the others keep the column");
+  T.eq(opts()[0].querySelector(".trailing").textContent, "Light", "trailing text");
+  T.eq(opts()[0].querySelector(".shortcut"), null, "not split into keys");
+  T.eq(active.join(), "Monokai", "ray-active on open");
+  key(p.input, "ArrowDown");
+  T.eq(active.join(), "Monokai,Solarized", "and on every move");
+  p.input.value = "zzz";
+  p.input.dispatchEvent(new Event("input"));
+  await T.settle();
+  T.eq(opts().length, 5, "filter=false: listed as given, whatever is typed");
+  p.filter = (a, q) => (a.label.toLowerCase().endsWith(q) ? 1 : 0);
+  p.input.value = "rd";
+  p.input.dispatchEvent(new Event("input"));
+  await T.settle();
+  T.eq(p.results.map((a) => a.id).join(), "Nord", "a filter of its own");
+  T.ok(getComputedStyle(p.shadowRoot.querySelector(".header")).display !== "none" && getComputedStyle(p.shadowRoot.querySelector(".footer")).display !== "none", "header and footer slots");
+  p.filter = undefined;
+  p.query = "";
+  p.limit = 3;
+  await T.settle();
+  T.eq(p.shadowRoot.querySelector(".more").textContent, "3 of 5", "limit says so");
+  p.limit = 0;
+  await T.settle();
+  T.eq(opts().length, 5, "limit 0: no limit");
+  T.eq(p.shadowRoot.querySelector(".more").hidden, true);
+  key(p.input, "Enter");
+  await T.settle();
+  T.ok(await new Promise((r) => { const end = performance.now() + 2000; (function w() { if (closed.length) r(true); else if (performance.now() > end) r(false); else setTimeout(w, 20); })(); }), "closed");
+  T.eq(closed.join(), "select", "reason: select");
+  p.show();
+  await T.settle();
+  p.dialog.close(); // Escape: the dialog closes natively
+  await T.settle();
+  T.eq(closed.join(), "select,cancel", "reason: cancel");
+  p.show();
+  await T.settle();
+  p.hide();
+  await new Promise((r) => setTimeout(r, 400));
+  T.eq(closed.join(), "select,cancel,code", "reason: code");
+  box.remove();
+  restore();
+});
+
 T.test("palette: hotkey, filter, combobox ARIA, run, close", async (T) => {
   // The docs page has its own palettes (the site search takes ⌘K): silence them here.
   const restore = silencePagePalettes();
