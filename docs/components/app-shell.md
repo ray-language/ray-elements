@@ -6,7 +6,7 @@ Import: `import "@raylang/elements/app-shell";` · Category: Layout
 
 ## `<ray-app-shell>` (RayAppShell, extends RayElement)
 
-The layout follows the shell's own width (a phone-sized frame shows the phone layout). Below breakpoint the navbar and the aside take no room (a ray-sidebar there still opens as its drawer) and the bottom slot shows. It fills the window's height (100dvh) unless sized. In a std/ui full_content window (ray-elements/core/raylang.js) the header becomes the title bar: room for the window buttons, and it drags the window; with layout="alt" or no header, the navbar and main start below it.
+The layout follows the shell's own width (a phone-sized frame shows the phone layout). Below breakpoint the navbar and the aside take no room (a ray-sidebar there still opens as its drawer) and the bottom slot shows. It fills the window's height (100dvh) unless sized. In a std/ui full_content window (ray-elements/core/raylang.js) the header becomes the title bar: room for the window buttons, and it drags the window; a ray-app-bar there takes the title bar's height. With layout="alt" a ray-sidebar in the navbar reaches the top of the window and keeps the title bar's strip in its own panel (its color; it drags the window); other navbar content starts below it, and without a header so does main.
 
 Properties:
 
@@ -44,7 +44,7 @@ Methods and properties:
 
 ## In a raylang app
 
-In a `std/ui` window opened as `full_content` (the page under a transparent title bar, macOS), with [the native bridge](https://elements.raylang.dev/raylang.html#using-the-bridge), the header becomes the title bar: at least as tall, with room for the window buttons, and dragging it moves the window (buttons in it stay buttons). With `layout="alt"` or without a header, the navbar and the main content start below the title bar.
+In a `std/ui` window opened as `full_content` (the page under a transparent title bar, macOS), with [the native bridge](https://elements.raylang.dev/raylang.html#using-the-bridge), the header becomes the title bar: at least as tall, with room for the window buttons, and dragging it moves the window (buttons in it stay buttons). A `ray-app-bar` in the header takes the title bar's height (`--ray-app-bar-height`), so its title lines up with the window buttons. With `layout="alt"` (the sidebar the full height, as in Finder or Notes) a `ray-sidebar` in the navbar reaches the top of the window and keeps the title bar's strip inside its own panel, in its color and dragging the window; other navbar content starts below the title bar, and without a header so does the main content.
 
 ```ray
 var o = ui.options(1100, 720);

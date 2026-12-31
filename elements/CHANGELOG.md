@@ -27,12 +27,22 @@ change the API.
   them aside with no menu, `overflow="none"` keeps the old shrinking.
   Before, they shrank and the left side ran over the right one.
 - The icon role `ui.more` (`more-horizontal`).
+- `--ray-app-bar-height` sets the height of a `ray-app-bar`'s row.
 
 ### Changed
 
 - `ray-menu`: the pointer moves the focus over the items, and the lit row
   is the focused one, so the pointer and the arrow keys no longer light
   two rows at once.
+
+### Fixed
+
+- `ray-app-shell layout="alt"` under a transparent title bar: a
+  `ray-sidebar` in the navbar reaches the top of the window and keeps the
+  title bar's strip in its own panel, in its color and dragging the
+  window (it was a strip of the page's color that did not drag). A
+  `ray-app-bar` in the header takes the title bar's height, so its title
+  lines up with the window buttons.
 
 ## [0.47.0] - 2026-12-30
 

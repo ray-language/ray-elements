@@ -12,7 +12,7 @@ import { scrollerOf, watchScroll } from "../../core/scroll.js";
 
 const styles = css`
   :host {
-    --_h: 3.5rem;
+    --_h: var(--ray-app-bar-height, 3.5rem);
     --_bg: var(--ray-background);
     --_fg: var(--ray-foreground);
     --_muted: var(--ray-muted-foreground);
@@ -30,8 +30,8 @@ const styles = css`
   :host([sticky]) { position: sticky; top: 0; }
   :host([variant="filled"]) { --_bg: var(--ray-primary-filled); --_fg: var(--ray-primary-contrast); --_muted: color-mix(in srgb, var(--ray-primary-contrast) 75%, transparent); }
   :host([variant="transparent"]) { --_bg: transparent; }
-  :host([size="sm"]) { --_h: 3rem; }
-  :host([size="lg"]) { --_h: 4rem; }
+  :host([size="sm"]) { --_h: var(--ray-app-bar-height, 3rem); }
+  :host([size="lg"]) { --_h: var(--ray-app-bar-height, 4rem); }
   /* The row that closes (no padding, no border: it can reach 0). */
   .fold { min-height: 0; }
   .bar {

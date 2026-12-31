@@ -14795,6 +14795,10 @@
               "description": "The panel (in the drawer on narrow screens)."
             },
             {
+              "name": "titlebar",
+              "description": "The title bar's strip at the top of the panel, in a ray-app-shell layout=\"alt\" under a transparent title bar (0 high otherwise); it drags the window."
+            },
+            {
               "name": "header",
               "description": "The header area."
             },
@@ -23403,7 +23407,7 @@
               "type": {
                 "text": "\"sm\" | \"md\" | \"lg\""
               },
-              "description": "Height: 48, 56 or 64 px.",
+              "description": "Height: 48, 56 or 64 px; --ray-app-bar-height sets another (in a ray-app-shell header under a transparent title bar it is the title bar's height).",
               "fieldName": "size",
               "default": "md"
             },
@@ -23481,7 +23485,7 @@
               "type": {
                 "text": "\"sm\" | \"md\" | \"lg\""
               },
-              "description": "Height: 48, 56 or 64 px.",
+              "description": "Height: 48, 56 or 64 px; --ray-app-bar-height sets another (in a ray-app-shell header under a transparent title bar it is the title bar's height).",
               "attribute": "size",
               "reflects": true,
               "default": "md"
@@ -23594,7 +23598,7 @@
           "name": "RayAppShell",
           "tagName": "ray-app-shell",
           "customElement": true,
-          "description": "The layout follows the shell's own width (a phone-sized frame shows the phone layout). Below breakpoint the navbar and the aside take no room (a ray-sidebar there still opens as its drawer) and the bottom slot shows. It fills the window's height (100dvh) unless sized. In a std/ui full_content window (ray-elements/core/raylang.js) the header becomes the title bar: room for the window buttons, and it drags the window; with layout=\"alt\" or no header, the navbar and main start below it.",
+          "description": "The layout follows the shell's own width (a phone-sized frame shows the phone layout). Below breakpoint the navbar and the aside take no room (a ray-sidebar there still opens as its drawer) and the bottom slot shows. It fills the window's height (100dvh) unless sized. In a std/ui full_content window (ray-elements/core/raylang.js) the header becomes the title bar: room for the window buttons, and it drags the window; a ray-app-bar there takes the title bar's height. With layout=\"alt\" a ray-sidebar in the navbar reaches the top of the window and keeps the title bar's strip in its own panel (its color; it drags the window); other navbar content starts below it, and without a header so does main.",
           "superclass": {
             "name": "RayElement"
           },

@@ -15,8 +15,12 @@
 // Under a transparent title bar (a std/ui full_content window with
 // core/raylang.js; see titlebar() in core/host.js) the header is the title
 // bar: it is at least as tall, leaves room for the window buttons and drags
-// the window. With layout="alt", or without a header, the navbar and the
-// main content start below the title bar instead.
+// the window. With layout="alt" a ray-sidebar in the navbar reaches the top
+// of the window and keeps the title bar's strip in its own panel (its
+// color, it drags the window); other navbar content, and everything when
+// there is no header, starts below the title bar. A ray-app-bar in the
+// header takes the title bar's height (--ray-app-bar-height), so its title
+// lines up with the window buttons.
 
 import { RayElement, css, define } from "../../core/core.js";
 import { spaceValue } from "../../core/styles.js";
@@ -89,10 +93,12 @@ const styles = css`
 
   /* Under a transparent title bar (data-titlebar, from the host). */
   :host([data-titlebar]) .header { min-height: var(--ray-titlebar-height, 0px); }
+  :host([data-titlebar]:not([data-mobile])) .header { --ray-app-bar-height: var(--ray-titlebar-height); }
+  :host([data-titlebar][layout="alt"]:not([data-mobile])) .navbar { --_shell-titlebar: var(--ray-titlebar-height, 0px); }
+  :host([data-titlebar][layout="alt"]:not([data-mobile])) ::slotted([slot="navbar"]:not(ray-sidebar)) { margin-top: var(--ray-titlebar-height, 0px); }
   :host([data-titlebar]:not([layout="alt"])) .header,
   :host([data-titlebar][data-mobile]) .header { padding-inline-start: var(--ray-titlebar-inset, 0px); }
-  :host([data-titlebar][layout="alt"]:not([data-mobile])) .navbar,
-  :host([data-titlebar][data-no-header]) .navbar,
+  :host([data-titlebar][data-no-header]:not([layout="alt"])) .navbar,
   :host([data-titlebar][data-no-header]) .aside { padding-top: var(--ray-titlebar-height, 0px); }
   :host([data-titlebar][data-no-header]) .main { padding-top: calc(var(--_p, 0px) + var(--ray-titlebar-height, 0px)); }
 `;

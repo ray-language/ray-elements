@@ -14,7 +14,7 @@ Properties:
 - `description`: string. A line under the title.
 - `center`: boolean, reflects. The title centered (iOS).
 - `variant`: `default` | `filled` | `transparent`, default `default`, reflects. default: the page background; filled: the primary color; transparent: until it elevates.
-- `size`: `sm` | `md` | `lg`, default `md`, reflects. Height: 48, 56 or 64 px.
+- `size`: `sm` | `md` | `lg`, default `md`, reflects. Height: 48, 56 or 64 px; --ray-app-bar-height sets another (in a ray-app-shell header under a transparent title bar it is the title bar's height).
 - `scrollBehavior` (attribute `scroll-behavior`): `elevate` | `hide` | `none`, default `elevate`, reflects. While the content scrolls: elevate (border and shadow), hide (also slides away going down, back going up), none.
 - `sticky`: boolean, reflects. Sticks to the top of the window (outside a shell).
 - `scrollTarget` (attribute `scroll-target`): string. A selector of the element whose scrolling it follows (default: its shell's, else the window).

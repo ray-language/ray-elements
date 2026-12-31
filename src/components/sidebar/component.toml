@@ -114,6 +114,9 @@ description = "Bottom area (user, settings)."
 [ray-sidebar.parts.panel]
 description = "The panel (in the drawer on narrow screens)."
 
+[ray-sidebar.parts.titlebar]
+description = "The title bar's strip at the top of the panel, in a ray-app-shell layout=\"alt\" under a transparent title bar (0 high otherwise); it drags the window."
+
 [ray-sidebar.parts.header]
 description = "The header area."
 

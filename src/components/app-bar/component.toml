@@ -36,7 +36,7 @@ type = "string"
 values = ["sm", "md", "lg"]
 default = "md"
 reflect = true
-description = "Height: 48, 56 or 64 px."
+description = "Height: 48, 56 or 64 px; --ray-app-bar-height sets another (in a ray-app-shell header under a transparent title bar it is the title bar's height)."
 
 [ray-app-bar.properties.scrollBehavior]
 attribute = "scroll-behavior"

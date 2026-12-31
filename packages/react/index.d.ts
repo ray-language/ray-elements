@@ -2668,7 +2668,7 @@ export interface RayAppBarOwnProps {
   center?: boolean;
   /** default: the page background; filled: the primary color; transparent: until it elevates. */
   variant?: "default" | "filled" | "transparent";
-  /** Height: 48, 56 or 64 px. */
+  /** Height: 48, 56 or 64 px; --ray-app-bar-height sets another (in a ray-app-shell header under a transparent title bar it is the title bar's height). */
   size?: "sm" | "md" | "lg";
   /** While the content scrolls: elevate (border and shadow), hide (also slides away going down, back going up), none. */
   scrollBehavior?: "elevate" | "hide" | "none";

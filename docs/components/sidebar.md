@@ -41,6 +41,7 @@ Slots:
 Parts (`::part()`):
 
 - `panel`: The panel (in the drawer on narrow screens).
+- `titlebar`: The title bar's strip at the top of the panel, in a ray-app-shell layout="alt" under a transparent title bar (0 high otherwise); it drags the window.
 - `header`: The header area.
 - `content`: The scrolling <nav>.
 - `footer`: The footer area.
