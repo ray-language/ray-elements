@@ -21,6 +21,14 @@
 // or when the answer arrives. An action with `always: true` is listed
 // whatever the query (it does not have to match it), before the matches;
 // the active one stays active when `actions` change.
+//
+// As a picker (a theme, a file, a symbol): `filter` replaces the scoring
+// (a function like score(), or false to list the actions as given),
+// `checked: true` marks the action in use and the palette opens on it,
+// `trailing` is text on the right, `ray-active` ({ action, index }) follows
+// the active row (a preview), and `ray-close` says why ({ reason: "select",
+// "cancel" or "code" }), so a preview can be undone on cancel. `limit` cuts
+// the list (0: no limit) and says so at its end ("50 of 312").
 
 import { RayElement, css, define, getIcon, defineStrings } from "../../core/core.js";
 import { matchesHotkey, formatHotkey } from "../../core/hotkey.js";
@@ -37,6 +45,7 @@ const STRINGS = {
   "command-palette.run": "run",
   "command-palette.close": "close",
   "command-palette.shortcut": "Shortcut {shortcut}",
+  "command-palette.more": "{shown} of {total}",
 };
 defineStrings(STRINGS);
 
@@ -125,6 +134,16 @@ const styles = css`
     border: 1px solid var(--ray-border);
     border-radius: var(--ray-radius-sm);
   }
+  .mark { flex: none; display: inline-flex; width: 1rem; height: 1rem; visibility: hidden; }
+  .option[aria-current="true"] .mark { visibility: visible; }
+  .mark svg, .mark [data-ray-icon] { width: 1rem; height: 1rem; }
+  .trailing { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
+  .option[aria-selected="true"] .trailing { color: inherit; opacity: 0.8; }
+  .more { padding: var(--ray-space-2) var(--ray-space-3) 0; font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
+  .header, .footer { flex: none; }
+  .header { padding: 0 var(--ray-space-4) var(--ray-space-2); font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); }
+  .footer { display: flex; align-items: center; gap: var(--ray-space-2); padding: var(--ray-space-2) var(--ray-space-3); border-top: 1px solid var(--ray-border); }
+  .header:not([data-filled]), .footer:not([data-filled]) { display: none; }
   .empty { padding: var(--ray-space-8) var(--ray-space-4); text-align: center; font-size: var(--ray-font-size-sm); color: var(--ray-muted-foreground); }
   .empty[hidden] { display: none; }
   .hint { display: flex; gap: var(--ray-space-4); padding: var(--ray-space-2) var(--ray-space-4); font-size: var(--ray-font-size-xs); color: var(--ray-muted-foreground); border-top: 1px solid var(--ray-border); }
@@ -205,6 +224,7 @@ export class RayCommandPalette extends RayElement {
     placeholder: { type: String, string: "command-palette.placeholder" },
     hotkey: { type: String, default: "mod+k" },
     limit: { type: Number, default: 50 },
+    filter: { attribute: false },
     emptyLabel: { type: String, string: "command-palette.empty" },
     label: { type: String, string: "command-palette.label" },
     hideHint: { type: Boolean, reflect: true },
@@ -218,9 +238,12 @@ export class RayCommandPalette extends RayElement {
   static template = `
     <dialog part="dialog">
       <div class="search" part="search">${SEARCH_ICON}<input id="input" part="input" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" autocomplete="off" spellcheck="false"></div>
+      <div class="header" part="header"><slot name="header"></slot></div>
       <div class="list" id="list" role="listbox" part="list"></div>
+      <div class="more" part="more" hidden></div>
       <div class="empty" part="empty" hidden></div>
       <div class="hint" part="hint"><span><b>↑↓</b> <span id="hint-navigate"></span></span><span><b>↵</b> <span id="hint-run"></span></span><span><b>esc</b> <span id="hint-close"></span></span></div>
+      <div class="footer" part="footer"><slot name="footer"></slot></div>
       <slot name="overlay"></slot>
     </dialog>`;
 
@@ -232,6 +255,13 @@ export class RayCommandPalette extends RayElement {
     this._active = 0;
     this._shown = [];
     this._menuActions = [];
+    this._total = 0;
+    this._reason = null;
+    this._reported = undefined;
+    for (const name of ["header", "footer"]) {
+      const slot = this.$(`slot[name="${name}"]`);
+      slot.addEventListener("slotchange", () => slot.parentElement.toggleAttribute("data-filled", slot.assignedNodes().length > 0));
+    }
     this.input.addEventListener("input", () => {
       this.commitProperty("query", this.input.value);
       this._active = 0;
@@ -254,13 +284,17 @@ export class RayCommandPalette extends RayElement {
     this.dialog.addEventListener("click", (e) => {
       if (e.target !== this.dialog) return;
       const r = this.dialog.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.hide();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        this._reason ??= "cancel";
+        this.hide();
+      }
     });
     this._onHotkey = (e) => {
       // Another palette with the same hotkey already took it: one opens, not all.
       if (e.defaultPrevented) return;
       if (this._matchesHotkey(e)) {
         e.preventDefault();
+        if (this.open) this._reason ??= "cancel";
         this.toggle();
       }
     };
@@ -281,15 +315,22 @@ export class RayCommandPalette extends RayElement {
   hide() { this.open = false; }
   toggle() { this.open = !this.open; }
 
-  /** The actions matching the current query, best first, grouped. */
+  /**
+   * The actions matching the current query, best first, grouped (with
+   * filter=false: all of them, in their order), at most `limit`.
+   */
   get results() {
     const all = (Array.isArray(this.actions) ? this.actions : []).concat(this._menuActions);
+    const query = this.query ?? "";
+    const rate = this.filter === false ? () => 1 : typeof this.filter === "function" ? this.filter : score;
     const scored = all
-      .map((action, i) => ({ action, i, s: action.always ? Infinity : score(action, this.query ?? "") }))
+      .map((action, i) => ({ action, i, s: action.always ? Infinity : Number(rate(action, query)) || 0 }))
       .filter((x) => x.s > 0);
-    if ((this.query ?? "").trim()) scored.sort((a, b) => b.s - a.s || a.i - b.i);
+    if (this.filter !== false && query.trim()) scored.sort((a, b) => b.s - a.s || a.i - b.i);
     else scored.sort((a, b) => (b.s === Infinity) - (a.s === Infinity) || a.i - b.i);
-    const limited = scored.slice(0, this.limit ?? 50).map((x) => x.action);
+    this._total = scored.length;
+    const limit = this.limit ?? 50;
+    const limited = (limit > 0 ? scored.slice(0, limit) : scored).map((x) => x.action);
     // Keep groups together, in the order their best match appears.
     const order = [];
     for (const a of limited) if (!order.includes(a.group ?? "")) order.push(a.group ?? "");
@@ -315,11 +356,17 @@ export class RayCommandPalette extends RayElement {
         this._exit.cancel();
         this._exit = null;
       } else if (this.open && !this.dialog.open) {
-        this._shown = true;
+        this._opened = true;
+        this._reason = null;
         this._returnFocus = document.activeElement;
         this.dialog.showModal();
         this.input.focus();
         this.input.select();
+        // A picker opens on the row in use.
+        const inUse = this._shown.findIndex((a) => a.checked === true);
+        this._active = Math.max(0, inUse);
+        this._reported = undefined;
+        this._paintActive();
         this._loadMenus();
         this.emit("ray-open");
       } else if (!this.open && this.dialog.open && !this._exit) {
@@ -360,6 +407,7 @@ export class RayCommandPalette extends RayElement {
 
   // Animate out (panel and backdrop), then really close.
   async _leave() {
+    this._reason ??= "code";
     const exit = playAll([
       play(this.dialog, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-0.25rem) scale(0.98)" }], { speed: "fast" }),
       play(this.dialog, [{ opacity: 1 }, { opacity: 0 }], { speed: "fast", pseudoElement: "::backdrop" }),
@@ -379,12 +427,15 @@ export class RayCommandPalette extends RayElement {
 
   // Once per opening (after hide() or the native close event, the first).
   _closed() {
-    if (!this._shown) return;
-    this._shown = false;
+    if (!this._opened) return;
+    this._opened = false;
     if (this.open) this.commitProperty("open", false);
     this._returnFocus?.focus?.({ preventScroll: true });
     this._returnFocus = null;
-    this.emit("ray-close");
+    // Escape closes the dialog natively: a cancel too.
+    const reason = this._reason ?? "cancel";
+    this._reason = null;
+    this.emit("ray-close", { reason });
   }
 
   _render() {
@@ -402,6 +453,8 @@ export class RayCommandPalette extends RayElement {
     const frag = document.createDocumentFragment();
     let group = null;
     let container = frag;
+    // A picker's rows (an action with checked, true or false) keep a column for the mark.
+    this._marks = results.some((a) => typeof a.checked === "boolean");
     results.forEach((a, index) => {
       const g = a.group ?? "";
       if (g !== group) {
@@ -425,6 +478,9 @@ export class RayCommandPalette extends RayElement {
       container.append(this._option(a, index));
     });
     this.list.replaceChildren(frag);
+    const more = this.$(".more");
+    more.hidden = results.length >= this._total;
+    more.textContent = more.hidden ? "" : this.t("command-palette.more", { shown: results.length, total: this._total });
     const empty = this.$(".empty");
     empty.hidden = results.length > 0;
     empty.textContent = this.emptyLabel || this.t("command-palette.empty");
@@ -439,6 +495,14 @@ export class RayCommandPalette extends RayElement {
     opt.setAttribute("role", "option");
     opt.setAttribute("part", "option");
     if (a.disabled) opt.setAttribute("aria-disabled", "true");
+    if (a.checked === true) opt.setAttribute("aria-current", "true");
+    if (this._marks) {
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.innerHTML = getIcon("ui.checked");
+      opt.append(mark);
+    }
     if (a.icon) {
       const icon = document.createElement("span");
       icon.className = "icon";
@@ -470,6 +534,15 @@ export class RayCommandPalette extends RayElement {
       text.append(d);
     }
     opt.append(text);
+    // Text on the right that is not a shortcut (a path, a kind, a count).
+    if (a.trailing !== undefined && a.trailing !== null && a.trailing !== "") {
+      const tr = document.createElement("span");
+      tr.className = "trailing";
+      tr.setAttribute("part", "trailing");
+      if (a.trailing instanceof Node) tr.append(a.trailing);
+      else tr.textContent = String(a.trailing);
+      opt.append(tr);
+    }
     if (a.shortcut) {
       const sc = document.createElement("span");
       sc.className = "shortcut";
@@ -494,6 +567,13 @@ export class RayCommandPalette extends RayElement {
     } else {
       this.input.removeAttribute("aria-activedescendant");
     }
+    // ray-active when the active action changes (a preview follows it);
+    // null when the list is empty.
+    if (!this.open || !this.dialog.open) return;
+    const action = this._shown[this._active] ?? null;
+    if (action === this._reported) return;
+    this._reported = action;
+    this.emit("ray-active", { action, index: action ? this._active : -1 });
   }
 
   _key(e) {
@@ -518,6 +598,7 @@ export class RayCommandPalette extends RayElement {
   _run(index) {
     const action = this._shown[index];
     if (!action || action.disabled) return;
+    this._reason = "select";
     this.hide();
     this.emit("ray-select", { action });
     if (typeof action.onSelect === "function") action.onSelect(action);

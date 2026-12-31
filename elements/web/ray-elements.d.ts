@@ -1995,8 +1995,8 @@ export declare class RayTabPanel extends RayElement {
 }
 
 // --- Command palette (command-palette)
-/** An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query). */
-export type CommandAction = { id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void };
+/** An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query). checked: the action in use, marked, and the palette opens on it (true or false gives the rows a column for the mark). trailing: text or a Node on the right that is not a shortcut (a path, a kind). */
+export type CommandAction = { id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; checked?: boolean; trailing?: string | Node; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void };
 /** How well an action matches a query (0 = not at all). */
 export declare function score(action: CommandAction, query: string): number;
 /** <ray-command-palette> Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. Results that depend on what is typed (a calculation, a search in the program): listen to ray-query and assign actions again, at once or when the answer arrives (check that detail.query is still the query); an action with always: true is listed whatever the query, before the matches, and the active action stays active when actions change. palette.addEventListener("ray-query", async (e) => { const found = await search(e.detail.query); if (palette.query === e.detail.query) palette.actions = [...base, ...found.map((f) => ({ id: f.id, label: f.title, group: "Notes", always: true }))]; }); */
@@ -2011,7 +2011,9 @@ export declare class RayCommandPalette extends RayElement {
   placeholder: string;
   /** Toggle shortcut (mod = ⌘ on macOS, Ctrl elsewhere); empty to disable. */
   hotkey: string;
-  /** Maximum results. */
+  /** How the actions match the query: a function like score() (0 hides it, higher comes first), or false to list them as given (filter in ray-query). Default: score. */
+  filter: ((action: CommandAction, query: string) => number) | false | undefined;
+  /** Maximum results; 0: no limit. When it cuts, the end of the list says so ("50 of 312"). */
   limit: number;
   /** Text without results. */
   emptyLabel: string;
@@ -2049,8 +2051,10 @@ export interface RayCommandPaletteEventMap extends HTMLElementEventMap {
   "ray-query": CustomEvent<{ query: string }>;
   /** After it opened. */
   "ray-open": CustomEvent<unknown>;
-  /** After it closed. */
-  "ray-close": CustomEvent<unknown>;
+  /** After it closed; detail: { reason }: select (an action ran), cancel (Escape, a click outside, the hotkey) or code (open = false, hide()). */
+  "ray-close": CustomEvent<{ reason: "select" | "cancel" | "code" }>;
+  /** The active row changed (arrows, the pointer, opening, new results): show a preview; detail: { action, index }, action null when nothing is listed. */
+  "ray-active": CustomEvent<{ action: CommandAction | null; index: number }>;
 }
 
 // --- Dialog (dialog)

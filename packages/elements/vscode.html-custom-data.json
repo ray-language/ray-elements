@@ -5338,7 +5338,7 @@
         },
         {
           "name": "limit",
-          "description": "Maximum results."
+          "description": "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\")."
         },
         {
           "name": "empty-label",
