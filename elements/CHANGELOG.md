@@ -7,6 +7,12 @@ change the API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `ray-command-palette`: right after it opened, before anything was
+  typed, the arrows and Enter did nothing (since 0.47.0: the flag of an
+  opening took the name of the list of results).
+
 ## [0.48.0] - 2026-12-31
 
 ### Added

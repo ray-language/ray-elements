@@ -481,6 +481,24 @@ T.test("palette: prefix, text or a node, before the label; not searched", async 
   box.remove();
 });
 
+T.test("palette: the arrows and Enter work right after opening, before typing", async (T) => {
+  const restore = silencePagePalettes();
+  const box = await mount(`<ray-command-palette></ray-command-palette>`);
+  const p = box.querySelector("ray-command-palette");
+  const ran = [];
+  p.actions = [{ id: "a", label: "Alpha", onSelect: (a) => ran.push(a.id) }, { id: "b", label: "Beta", onSelect: (a) => ran.push(a.id) }];
+  await T.settle();
+  p.show();
+  await T.settle();
+  key(p.input, "ArrowDown");
+  T.eq(p.input.getAttribute("aria-activedescendant"), "option-1", "ArrowDown moves at once");
+  key(p.input, "Enter");
+  await T.settle();
+  T.eq(ran.join(), "b", "Enter runs the active one");
+  box.remove();
+  restore();
+});
+
 T.test("palette: hotkey, filter, combobox ARIA, run, close", async (T) => {
   // The docs page has its own palettes (the site search takes ⌘K): silence them here.
   const restore = silencePagePalettes();
