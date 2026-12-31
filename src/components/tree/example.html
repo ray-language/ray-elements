@@ -1,0 +1,20 @@
+<ray-tree id="demo-tree" label="Files" style="height: 16rem; max-width: 22rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); padding: var(--ray-space-1)"></ray-tree>
+<script type="module">
+  const tree = document.getElementById("demo-tree");
+  tree.items = [
+    { key: "src", label: "src", icon: "folder", children: [
+      { key: "src/main.ray", label: "main.ray", icon: "file", description: "entry" },
+      { key: "src/ui", label: "ui", icon: "folder", children: [
+        { key: "src/ui/app.ray", label: "app.ray", icon: "file" },
+        { key: "src/ui/theme.ray", label: "theme.ray", icon: "file" },
+      ] },
+    ] },
+    { key: "deps", label: "deps (loaded on opening)", icon: "folder", children: null },
+    { key: "ray.toml", label: "ray.toml", icon: "file" },
+  ];
+  tree.expanded = ["src"];
+  tree.actions = (node) => (node.children !== undefined ? [{ id: "new", label: "New file", icon: "plus" }] : []);
+  tree.addEventListener("ray-load", (e) => {
+    setTimeout(() => tree.setChildren(e.detail.key, Array.from({ length: 200 }, (_, i) => ({ key: `deps/${i}`, label: `package-${i}`, icon: "file" }))), 400);
+  });
+</script>

@@ -62,6 +62,7 @@ export { RayQr } from "./components/qr.js";
 export { RayStat } from "./components/stat.js";
 export { RayTable } from "./components/table.js";
 export { RayTimeline, RayTimelineItem } from "./components/timeline.js";
+export { RayTree } from "./components/tree.js";
 export { RayAlert } from "./components/alert.js";
 export { RayEmptyState } from "./components/empty-state.js";
 export { RayNotification, RayToaster } from "./components/notification.js";

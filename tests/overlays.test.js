@@ -329,6 +329,10 @@ T.test("tooltip: for-titles serves every title and data-tooltip, without wrappin
     </div>`);
   const tip = box.querySelector("ray-tooltip");
   const host = box.querySelector("#host");
+  // The real pointer over the window (a layout change under it fires
+  // pointerover too) would move the tooltip: only the test's events count.
+  const real = (e) => { if (e.isTrusted) e.stopImmediatePropagation(); };
+  for (const type of ["pointerover", "pointerout", "pointerdown"]) window.addEventListener(type, real, true);
   host.attachShadow({ mode: "open" }).innerHTML = `<b id="inner" title="In a shadow root">i</b>`;
   const $ = (id) => box.querySelector(`#${id}`);
   const shown = () => tip.panel.matches(":popover-open");
@@ -371,6 +375,7 @@ T.test("tooltip: for-titles serves every title and data-tooltip, without wrappin
   over($("save"));
   await wait(50);
   T.eq(shown(), false, "without for-titles it no longer listens");
+  for (const type of ["pointerover", "pointerout", "pointerdown"]) window.removeEventListener(type, real, true);
   box.remove();
 });
 

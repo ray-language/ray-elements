@@ -2459,6 +2459,40 @@ export type RayTimelineItemProps = RayTimelineItemOwnProps & Omit<React.HTMLAttr
 /** <ray-timeline-item> as a React component. */
 export declare const RayTimelineItem: React.ForwardRefExoticComponent<RayTimelineItemProps & React.RefAttributes<Ray.RayTimelineItem>>;
 
+export interface RayTreeOwnProps {
+  /** The top-level nodes. Assign a new array when the data changes (what is open, selected and the cursor are kept by key), or change nodes in place and call refresh(). */
+  items?: Ray.TreeNode[];
+  /** The keys of the open nodes; it follows the user. */
+  expanded?: Array<string | number>;
+  /** The selected key (selection=single) or keys (multiple); it follows the user. */
+  selected?: string | number | Array<string | number> | null;
+  /** The key of the cursor row (the tree's aria-activedescendant); it follows the user. */
+  active?: string | number | undefined;
+  /** single: the cursor selects as it moves; multiple: Space and ⌘/Ctrl+click toggle, Shift extends; none: no selection, only the cursor and ray-activate. */
+  selection?: "single" | "multiple" | "none";
+  /** Accessible name. */
+  label?: string;
+  /** The content of a row instead of label and description: text or a Node (return null for the default). Called for the rows in view, again when they come back into view. */
+  render?: ((node: Ray.TreeNode, row: { key: string | number; level: number; open: boolean }) => string | Node | null | undefined) | null;
+  /** The buttons of a row (new file, delete…), shown on hover and on the cursor row. */
+  actions?: ((node: Ray.TreeNode) => Ray.TreeAction[]) | null;
+  /** The user changed the selection; detail: { key, node, keys }. */
+  onRaySelect?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode; keys: Array<string | number> }>) => void;
+  /** Enter or a double click on a row; detail: { key, node }. Cancelable: the default opens or closes a parent. */
+  onRayActivate?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode }>) => void;
+  /** The user opened or closed a node; detail: { key, node, open }. */
+  onRayToggle?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode; open: boolean }>) => void;
+  /** A node with children: null was opened: answer with setChildren(key, children), now or later (the row shows it is busy until then). */
+  onRayLoad?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode }>) => void;
+  /** A right click, Shift+F10 or the menu key on a row; detail: { key, node, x, y }, the point for menu.openAt({ x, y }). */
+  onRayRowMenu?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode; x: number; y: number }>) => void;
+  /** A row's button was pressed; detail: { key, node, action } (the action's id). */
+  onRayRowAction?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode; action: string }>) => void;
+}
+export type RayTreeProps = RayTreeOwnProps & Omit<React.HTMLAttributes<Ray.RayTree>, keyof RayTreeOwnProps> & { children?: React.ReactNode };
+/** <ray-tree> as a React component. */
+export declare const RayTree: React.ForwardRefExoticComponent<RayTreeProps & React.RefAttributes<Ray.RayTree>>;
+
 export interface RayAlertOwnProps {
   /** Title. */
   label?: string;

@@ -7328,6 +7328,31 @@
       ]
     },
     {
+      "name": "ray-tree",
+      "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu.",
+      "attributes": [
+        {
+          "name": "selection",
+          "description": "single: the cursor selects as it moves; multiple: Space and ⌘/Ctrl+click toggle, Shift extends; none: no selection, only the cursor and ray-activate.",
+          "values": [
+            {
+              "name": "single"
+            },
+            {
+              "name": "multiple"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "Accessible name."
+        }
+      ]
+    },
+    {
       "name": "ray-alert",
       "description": "Announced as an alert. The icon follows the color (info, circle-check, alert-triangle, circle-x) unless icon or slot=icon.",
       "attributes": [
