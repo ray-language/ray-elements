@@ -25,6 +25,12 @@
 // node, open }), ray-load ({ key, node }: answer with setChildren), ray-row-menu
 // ({ key, node, x, y }: menu.openAt({ x, y })), ray-row-action ({ key, node,
 // action }).
+//
+// With `renamable`, F2 (or rename(key)) edits a label in its row: Enter or
+// leaving the field fires ray-rename ({ key, node, value }), Escape gives
+// up. With `reorderable`, rows drag onto, before or after others (a closed
+// parent opens when held over): ray-move ({ keys, target, position }). The
+// tree changes no data on its own: the app applies both and sets `items`.
 
 import { RayElement, css, define, getIcon } from "../../core/core.js";
 import { RowWindow } from "../../core/rows.js";
@@ -92,6 +98,23 @@ const styles = css`
   }
   .action:hover { color: var(--ray-foreground); background: var(--ray-muted); }
   .action svg { width: 0.875rem; height: 0.875rem; }
+  .rename {
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--_row-h) - 4px);
+    padding: 0 var(--ray-space-1);
+    font: inherit;
+    color: var(--ray-foreground);
+    background: var(--ray-background);
+    border: 1px solid var(--ray-ring);
+    border-radius: var(--ray-radius-sm);
+    outline: none;
+  }
+  /* Where a dragged row would go. */
+  .row[data-drop="inside"] { box-shadow: inset 0 0 0 2px var(--ray-primary); }
+  .row[data-drop="before"] { box-shadow: inset 0 2px 0 var(--ray-primary); }
+  .row[data-drop="after"] { box-shadow: inset 0 -2px 0 var(--ray-primary); }
+  .row[data-dragging] { opacity: 0.5; }
   @media (prefers-reduced-motion: reduce) { .twisty { transition: none; } }
 `;
 
@@ -113,6 +136,8 @@ export class RayTree extends RayElement {
     label: { type: String },
     render: { attribute: false },
     actions: { attribute: false },
+    renamable: { type: Boolean, reflect: true },
+    reorderable: { type: Boolean, reflect: true },
   };
   static styles = [styles];
   static template = `<div class="scroll" part="tree" role="tree" tabindex="0"><div class="rows" part="rows"></div></div>`;
@@ -139,6 +164,13 @@ export class RayTree extends RayElement {
   #typedTimer = 0;
   #id = `ray-tree-${++ids}`;
   #rows;
+  /** The key being renamed, and its field (kept across renders). */
+  #editing = undefined;
+  #field = null;
+  /** The keys being dragged, and where they would drop. */
+  #dragged = null;
+  #drop = null;
+  #holdTimer = 0;
 
   constructor() {
     super();
@@ -164,8 +196,15 @@ export class RayTree extends RayElement {
     });
     // A press anywhere focuses the tree (rows are not focusable themselves).
     content.addEventListener("pointerdown", (e) => {
-      if (!e.target.closest(".action")) this.scroller.focus({ preventScroll: true });
+      if (!e.target.closest(".action, .rename")) this.scroller.focus({ preventScroll: true });
     });
+    content.addEventListener("dragstart", (e) => this.#dragStart(e));
+    content.addEventListener("dragover", (e) => this.#dragOver(e));
+    content.addEventListener("dragleave", (e) => {
+      if (!e.relatedTarget || !content.contains(e.relatedTarget)) this.#setDrop(null);
+    });
+    content.addEventListener("drop", (e) => this.#dropped(e));
+    content.addEventListener("dragend", () => this.#dragEnd());
   }
 
   disconnectedCallback() {
@@ -240,6 +279,135 @@ export class RayTree extends RayElement {
     if (children === null) this.#loaded.delete(key);
     else this.#loaded.set(key, Array.isArray(children) ? children : []);
     this.requestUpdate();
+  }
+
+  /**
+   * Edits the label of `key` in its row (renamable or not): Enter or leaving
+   * the field fires ray-rename, Escape gives up.
+   */
+  rename(key) {
+    const node = this.#nodes.get(key);
+    if (!node || node.disabled) return;
+    this.reveal(key);
+    this.#editing = key;
+    this.#field = null;
+    this.#rows.refresh();
+    const f = this.#field;
+    if (f) {
+      f.focus();
+      const v = f.value;
+      // The name without its extension, as a file manager does.
+      const dot = v.lastIndexOf(".");
+      f.setSelectionRange(0, dot > 0 ? dot : v.length);
+    }
+  }
+
+  #endRename(commit) {
+    const key = this.#editing;
+    if (key === undefined) return;
+    const value = this.#field?.value ?? "";
+    this.#editing = undefined;
+    this.#field = null;
+    this.#rows.refresh();
+    this.scroller.focus({ preventScroll: true });
+    const node = this.#nodes.get(key);
+    if (commit && node && value.trim() && value !== String(node.label ?? "")) this.emit("ray-rename", { key, node, value });
+  }
+
+  #renameField(node) {
+    if (this.#field) return this.#field;
+    const f = document.createElement("input");
+    f.className = "rename";
+    f.setAttribute("part", "rename");
+    f.setAttribute("aria-label", String(node.label ?? ""));
+    f.value = String(node.label ?? "");
+    f.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Enter") {
+        e.preventDefault();
+        this.#endRename(true);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        this.#endRename(false);
+      }
+    });
+    f.addEventListener("blur", () => { if (this.#field === f) this.#endRename(true); });
+    for (const type of ["click", "dblclick", "pointerdown"]) f.addEventListener(type, (e) => e.stopPropagation());
+    this.#field = f;
+    return f;
+  }
+
+  // --- drag and drop ----------------------------------------------------
+
+  #dragStart(e) {
+    const row = this.#rowOf(e);
+    if (!row || !this.reorderable || this.#editing !== undefined || row.node.disabled) {
+      if (row) e.preventDefault();
+      return;
+    }
+    // The selection when the row is in it, else the row.
+    const keys = this.#sel.has(row.key) ? this.#flat.filter((r) => this.#sel.has(r.key)).map((r) => r.key) : [row.key];
+    this.#dragged = keys;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", keys.map((k) => String(this.#nodes.get(k)?.label ?? k)).join("\n"));
+    for (const el of this.$(".rows").children) el.toggleAttribute("data-dragging", keys.includes(this.#flat[Number(el.dataset.index)]?.key));
+  }
+
+  // Whether `key` is one of the dragged keys or under one of them.
+  #underDragged(key) {
+    for (let k = key; k !== undefined; k = this.#parents.get(k)) if (this.#dragged.includes(k)) return true;
+    return false;
+  }
+
+  #dragOver(e) {
+    if (!this.#dragged) return;
+    const row = this.#rowOf(e);
+    if (!row || this.#underDragged(row.key)) {
+      this.#setDrop(null);
+      return;
+    }
+    const el = e.target.closest(".row");
+    const r = el.getBoundingClientRect();
+    const y = (e.clientY - r.top) / r.height;
+    const parent = hasChildren(row.node, row.kids) || Array.isArray(row.kids);
+    const position = parent ? (y < 0.25 ? "before" : y > 0.75 ? "after" : "inside") : (y < 0.5 ? "before" : "after");
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    this.#setDrop({ key: row.key, position });
+  }
+
+  #setDrop(drop) {
+    const same = drop && this.#drop && drop.key === this.#drop.key && drop.position === this.#drop.position;
+    if (same) return;
+    if (!drop || drop.key !== this.#drop?.key) clearTimeout(this.#holdTimer);
+    this.#drop = drop;
+    for (const el of this.$(".rows").children) {
+      const k = this.#flat[Number(el.dataset.index)]?.key;
+      if (drop && k === drop.key) el.setAttribute("data-drop", drop.position);
+      else el.removeAttribute("data-drop");
+    }
+    // Held over a closed parent: it opens.
+    if (drop?.position === "inside" && !this.#open.has(drop.key)) {
+      clearTimeout(this.#holdTimer);
+      const key = drop.key;
+      this.#holdTimer = setTimeout(() => { if (this.#drop?.key === key) this.#setOpen(key, true, true); }, 700);
+    }
+  }
+
+  #dropped(e) {
+    if (!this.#dragged || !this.#drop) return;
+    e.preventDefault();
+    const { key, position } = this.#drop;
+    const keys = this.#dragged;
+    this.#dragEnd();
+    this.emit("ray-move", { keys, target: key, position });
+  }
+
+  #dragEnd() {
+    clearTimeout(this.#holdTimer);
+    this.#dragged = null;
+    this.#setDrop(null);
+    for (const el of this.$(".rows").children) el.removeAttribute("data-dragging");
   }
 
   /** The keys of the visible rows, in order. */
@@ -336,6 +504,10 @@ export class RayTree extends RayElement {
     if (node.disabled) el.setAttribute("aria-disabled", "true");
     else el.removeAttribute("aria-disabled");
     el.toggleAttribute("data-cursor", key === this.#cursor);
+    el.draggable = Boolean(this.reorderable) && !node.disabled;
+    el.toggleAttribute("data-dragging", Boolean(this.#dragged?.includes(key)));
+    if (this.#drop?.key === key) el.setAttribute("data-drop", this.#drop.position);
+    else el.removeAttribute("data-drop");
     const icon = el.querySelector(".icon");
     const name = node.icon;
     if (name instanceof Node) icon.replaceChildren(name.cloneNode(true));
@@ -345,6 +517,13 @@ export class RayTree extends RayElement {
       else icon.textContent = String(name);
     } else icon.textContent = "";
     const content = el.querySelector(".content");
+    if (key === this.#editing) {
+      const f = this.#renameField(node);
+      if (f.parentNode !== content) content.replaceChildren(f);
+      el.querySelector(".actions").replaceChildren();
+      el.setAttribute("aria-label", String(node.label ?? key ?? ""));
+      return;
+    }
     const own = typeof this.render === "function" ? this.render(node, { key, level, open: this.#open.has(key) }) : undefined;
     if (own instanceof Node) content.replaceChildren(own);
     else if (own !== undefined && own !== null) content.textContent = String(own);
@@ -499,6 +678,12 @@ export class RayTree extends RayElement {
           for (const r of flat.filter((x) => x.parent === row.parent)) {
             if (hasChildren(r.node, r.kids)) this.#setOpen(r.key, true, true);
           }
+        }
+        return;
+      case "F2":
+        if (row && this.renamable) {
+          e.preventDefault();
+          this.rename(row.key);
         }
         return;
       case "ContextMenu":

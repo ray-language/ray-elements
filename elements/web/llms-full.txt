@@ -3668,7 +3668,7 @@ Parts (`::part()`):
 
 ### Tree
 
-Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu.
+Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. renamable: F2 edits a label in its row (ray-rename); reorderable: rows drag onto, before or after others (ray-move); the app applies both.
 
 Import: `import "@raylang/elements/tree";` · Category: Data display
 
@@ -3684,9 +3684,13 @@ Properties:
 - `label`: string. Accessible name.
 - `render` (property only): `((node: TreeNode, row: { key: string | number; level: number; open: boolean }) => string | Node | null | undefined) | null`. The content of a row instead of label and description: text or a Node (return null for the default). Called for the rows in view, again when they come back into view.
 - `actions` (property only): `((node: TreeNode) => TreeAction[]) | null`. The buttons of a row (new file, delete…), shown on hover and on the cursor row.
+- `renamable`: boolean, reflects. F2 edits the cursor row's label in place (the name without its extension selected): Enter or leaving the field fires ray-rename, Escape gives up. rename(key) does it from code either way.
+- `reorderable`: boolean, reflects. Rows drag (the selection when the row is in it): onto a parent, before or after a row, never under themselves; a closed parent held over opens. Drops fire ray-move.
 
 Events:
 
+- `ray-rename` (detail `{ key: string | number; node: TreeNode; value: string }`): A label was edited; detail: { key, node, value } (not when unchanged or empty). Apply it to the data and set items.
+- `ray-move` (detail `{ keys: Array<string | number>; target: string | number; position: "inside" | "before" | "after" }`): Rows were dropped; detail: { keys, target, position }: inside the target, or before or after it. Apply it to the data and set items.
 - `ray-select` (detail `{ key: string | number; node: TreeNode; keys: Array<string | number> }`): The user changed the selection; detail: { key, node, keys }.
 - `ray-activate` (detail `{ key: string | number; node: TreeNode }`): Enter or a double click on a row; detail: { key, node }. Cancelable: the default opens or closes a parent.
 - `ray-toggle` (detail `{ key: string | number; node: TreeNode; open: boolean }`): The user opened or closed a node; detail: { key, node, open }.
@@ -3696,6 +3700,7 @@ Events:
 
 Parts (`::part()`):
 
+- `rename`: The field of a label being edited.
 - `tree`: The scroller (role tree): give the ray-tree a height for a long tree, so only the rows in view are rendered.
 - `row`: Every row (treeitem); its height is --ray-tree-row-height (1.75rem), the indent per level --ray-tree-indent (1rem), a selected row --ray-tree-selected-background.
 - `twisty`: The open/closed arrow.
@@ -3706,6 +3711,7 @@ Parts (`::part()`):
 
 Methods and properties:
 
+- `rename(key: string | number): void`: Edits a node's label in its row (it reveals it first).
 - `expand(key: string | number): void`: Opens a node (ray-load when its children are null).
 - `collapse(key: string | number): void`: Closes a node.
 - `toggle(key: string | number): void`: Opens or closes a node.
