@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.48.0] - 2026-12-31
+
 ### Added
 
 - `ray-menu`: `openAt(point | element | rect, { focus })` opens it from
