@@ -1,7 +1,7 @@
 [component]
 name = "Menu"
 category = "Overlays"
-summary = "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone)."
+summary = "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. The pointer moves the focus over the items, so one row is lit. From code, openAt() opens it at a point or beside an element, with no trigger, and the focus comes back to where it was. In a raylang app, native opens it as the system's menu (desktop and phone)."
 files = ["menu.js"]
 requires = []
 tags = ["ray-menu", "ray-menu-item", "ray-menu-label", "ray-menu-divider"]
@@ -31,7 +31,7 @@ description = "Opens on right click (contextmenu) over the trigger area, at the 
 attribute = "keep-open"
 type = "boolean"
 reflect = true
-description = "Choosing an item does not close the menu."
+description = "Choosing an item does not close the menu (a single item: keep-open on the ray-menu-item)."
 
 [ray-menu.properties.native]
 type = "boolean"
@@ -103,6 +103,12 @@ type = "string"
 reflect = true
 description = "The group of a radio item: one checked per name in the menu."
 
+[ray-menu-item.properties.keepOpen]
+attribute = "keep-open"
+type = "boolean"
+reflect = true
+description = "Choosing this item does not close the menu (a checkbox among actions, say)."
+
 [ray-menu-item.members.checkable]
 ts = "readonly checkable: boolean"
 description = "Whether type is checkbox or radio."
@@ -136,6 +142,10 @@ events = ["ray-open", "ray-close"]
 [ray-menu.members.popupNative]
 ts = "popupNative(): Promise<RayMenuItem | null>"
 description = "Opens the items as the system's menu (needs a native host): at the pointer on a desktop, at the point pressed or under the trigger on a phone; resolves to the chosen item, or null."
+
+[ray-menu.members.openAt]
+ts = "openAt(where: { x: number; y: number } | Element | DOMRect, options?: { focus?: \"panel\" | \"first\" | \"last\" | \"checked\" }): void"
+description = "Opens it from code at a point (the pointer: { x, y } in client coordinates), beside an element or a rect, for this opening only; no trigger needed. focus: panel (none lit; the default from a pointer), first (the default from the keyboard), last, or checked (the first checked item, else the first). Already open, it moves there. On close the focus goes back to the trigger, or to what had it before it opened."
 
 [ray-menu.members.show]
 ts = "show(): void"

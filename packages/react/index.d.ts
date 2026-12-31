@@ -1946,7 +1946,7 @@ export interface RayMenuOwnProps {
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start";
   /** Opens on right click (contextmenu) over the trigger area, at the pointer. */
   context?: boolean;
-  /** Choosing an item does not close the menu. */
+  /** Choosing an item does not close the menu (a single item: keep-open on the ray-menu-item). */
   keepOpen?: boolean;
   /** With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's menu: at the pointer on a desktop; on a phone (raylang 1.27.120+) at the point pressed (context) or under the trigger. Items and dividers (not labels, icons nor nested menus), checkable items with their mark; the same ray-select. Without a host, or when the call fails, the page's menu opens. */
   native?: boolean;
@@ -1980,6 +1980,8 @@ export interface RayMenuItemOwnProps {
   checked?: boolean;
   /** The group of a radio item: one checked per name in the menu. */
   name?: string;
+  /** Choosing this item does not close the menu (a checkbox among actions, say). */
+  keepOpen?: boolean;
 }
 export type RayMenuItemProps = RayMenuItemOwnProps & Omit<React.HTMLAttributes<Ray.RayMenuItem>, keyof RayMenuItemOwnProps> & { children?: React.ReactNode };
 /** <ray-menu-item> as a React component. */
@@ -2036,6 +2038,8 @@ export interface RayTooltipOwnProps {
   color?: string;
   /** Never shows. */
   disabled?: boolean;
+  /** One per page, with no child: the tooltip of every element with a title or data-tooltip attribute (data-tooltip wins; in open shadow roots too, not inside another ray-tooltip), on pointer hover and keyboard focus. Over an element its title is set aside, so the native tooltip does not show too, and put back on leaving; going from one to the next while it shows, the next shows at once. label and anchor follow the element. */
+  forTitles?: boolean;
   /** Shown. */
   open?: boolean;
   /** Gap to the anchor in px. */
