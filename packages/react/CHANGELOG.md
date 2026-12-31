@@ -7,6 +7,17 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-command-palette` as a picker (themes, files, symbols): `filter`
+  takes a function like `score()` or `false` (the actions as given);
+  `checked` marks the action in use and the palette opens on it;
+  `trailing` is text on the right that is not a shortcut; `ray-active`
+  ({ action, index }) follows the active row, for a preview; `ray-close`
+  says why ({ reason: "select", "cancel" or "code" }); `header` and
+  `footer` slots. `limit="0"` lists everything, and when `limit` cuts,
+  the end of the list says so ("50 of 312").
+
 ### Fixed
 
 - `ray-command-palette`: right after it opened, before anything was

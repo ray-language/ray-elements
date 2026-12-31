@@ -5,6 +5,6 @@ import { createComponent } from "../create.js";
 
 export const RayCommandPalette = /*#__PURE__*/ createComponent("ray-command-palette", {
   displayName: "RayCommandPalette",
-  properties: ["open", "actions", "query", "placeholder", "hotkey", "limit", "emptyLabel", "label", "hideHint", "navigateLabel", "runLabel", "closeLabel", "nativeMenus", "overlayBlur"],
-  events: { onRaySelect: "ray-select", onRayQuery: "ray-query", onRayOpen: "ray-open", onRayClose: "ray-close" },
+  properties: ["open", "actions", "query", "placeholder", "hotkey", "filter", "limit", "emptyLabel", "label", "hideHint", "navigateLabel", "runLabel", "closeLabel", "nativeMenus", "overlayBlur"],
+  events: { onRaySelect: "ray-select", onRayQuery: "ray-query", onRayOpen: "ray-open", onRayClose: "ray-close", onRayActive: "ray-active" },
 });

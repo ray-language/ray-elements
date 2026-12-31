@@ -1,7 +1,7 @@
 [component]
 name = "Command palette"
 category = "Overlays"
-summary = "Search and run actions from the keyboard (Mantine's Spotlight): fuzzy search, groups, shortcuts, ⌘K / Ctrl+K; combobox + listbox pattern in a modal dialog."
+summary = "Search and run actions from the keyboard (Mantine's Spotlight): fuzzy search, groups, shortcuts, ⌘K / Ctrl+K; combobox + listbox pattern in a modal dialog. As a picker (themes, files, symbols): filter of its own or none, the row in use (checked), ray-active to preview the active row, ray-close with the reason."
 files = ["command-palette.js"]
 requires = []
 tags = ["ray-command-palette"]
@@ -12,8 +12,8 @@ extends = "RayElement"
 summary = "Running an action fires ray-select and calls its onSelect. The best matches come first, grouped. Results that depend on what is typed (a calculation, a search in the program): listen to ray-query and assign actions again, at once or when the answer arrives (check that detail.query is still the query); an action with always: true is listed whatever the query, before the matches, and the active action stays active when actions change. palette.addEventListener(\"ray-query\", async (e) => { const found = await search(e.detail.query); if (palette.query === e.detail.query) palette.actions = [...base, ...found.map((f) => ({ id: f.id, label: f.title, group: \"Notes\", always: true }))]; });"
 
 [component.types.CommandAction]
-ts = "{ id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void }"
-description = "An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query)."
+ts = "{ id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; checked?: boolean; trailing?: string | Node; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void }"
+description = "An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query). checked: the action in use, marked, and the palette opens on it (true or false gives the rows a column for the mark). trailing: text or a Node on the right that is not a shortcut (a path, a kind)."
 
 [component.exports.score]
 ts = "function score(action: CommandAction, query: string): number"
@@ -45,10 +45,16 @@ type = "string"
 default = "mod+k"
 description = "Toggle shortcut (mod = ⌘ on macOS, Ctrl elsewhere); empty to disable."
 
+[ray-command-palette.properties.filter]
+attribute = false
+type = "object"
+ts = "((action: CommandAction, query: string) => number) | false | undefined"
+description = "How the actions match the query: a function like score() (0 hides it, higher comes first), or false to list them as given (filter in ray-query). Default: score."
+
 [ray-command-palette.properties.limit]
 type = "number"
 default = "50"
-description = "Maximum results."
+description = "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\")."
 
 [ray-command-palette.properties.emptyLabel]
 attribute = "empty-label"
@@ -108,13 +114,27 @@ detail = "{ query: string }"
 description = "After it opened."
 
 [ray-command-palette.events.ray-close]
-description = "After it closed."
+description = "After it closed; detail: { reason }: select (an action ran), cancel (Escape, a click outside, the hotkey) or code (open = false, hide())."
+detail = "{ reason: \"select\" | \"cancel\" | \"code\" }"
+
+[ray-command-palette.events.ray-active]
+description = "The active row changed (arrows, the pointer, opening, new results): show a preview; detail: { action, index }, action null when nothing is listed."
+detail = "{ action: CommandAction | null; index: number }"
+
+[ray-command-palette.slots.header]
+description = "Under the search field: a note, mode chips."
+
+[ray-command-palette.slots.footer]
+description = "At the bottom, under the keyboard hint (hide-hint to leave only it): buttons."
 
 [ray-command-palette.parts.dialog]
 description = "The dialog."
 
 [ray-command-palette.parts.input]
 description = "The search field."
+
+[ray-command-palette.parts.trailing]
+description = "The trailing text of a result."
 
 [ray-command-palette.parts.option]
 description = "Each result."
