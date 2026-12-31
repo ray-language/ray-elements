@@ -2480,6 +2480,14 @@ export interface RayTreeOwnProps {
   render?: ((node: Ray.TreeNode, row: { key: string | number; level: number; open: boolean }) => string | Node | null | undefined) | null;
   /** The buttons of a row (new file, delete…), shown on hover and on the cursor row. */
   actions?: ((node: Ray.TreeNode) => Ray.TreeAction[]) | null;
+  /** F2 edits the cursor row's label in place (the name without its extension selected): Enter or leaving the field fires ray-rename, Escape gives up. rename(key) does it from code either way. */
+  renamable?: boolean;
+  /** Rows drag (the selection when the row is in it): onto a parent, before or after a row, never under themselves; a closed parent held over opens. Drops fire ray-move. */
+  reorderable?: boolean;
+  /** A label was edited; detail: { key, node, value } (not when unchanged or empty). Apply it to the data and set items. */
+  onRayRename?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode; value: string }>) => void;
+  /** Rows were dropped; detail: { keys, target, position }: inside the target, or before or after it. Apply it to the data and set items. */
+  onRayMove?: (event: CustomEvent<{ keys: Array<string | number>; target: string | number; position: "inside" | "before" | "after" }>) => void;
   /** The user changed the selection; detail: { key, node, keys }. */
   onRaySelect?: (event: CustomEvent<{ key: string | number; node: Ray.TreeNode; keys: Array<string | number> }>) => void;
   /** Enter or a double click on a row; detail: { key, node }. Cancelable: the default opens or closes a parent. */

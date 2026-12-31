@@ -26,7 +26,9 @@ change the API.
   stop with `aria-activedescendant`; arrows, Home/End, Page Up/Down,
   typeahead, `*`, Enter, Space; single or multiple selection; `render()`
   for a row's content, `actions()` for its buttons, `ray-row-menu` for
-  `menu.openAt()`, and `reveal(key)`.
+  `menu.openAt()`, and `reveal(key)`. With `renamable`, F2 edits a label
+  in its row (`ray-rename`); with `reorderable`, rows drag onto, before
+  or after others (`ray-move`); the app applies both to its data.
 
 ### Fixed
 

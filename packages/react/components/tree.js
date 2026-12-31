@@ -5,6 +5,6 @@ import { createComponent } from "../create.js";
 
 export const RayTree = /*#__PURE__*/ createComponent("ray-tree", {
   displayName: "RayTree",
-  properties: ["items", "expanded", "selected", "active", "selection", "label", "render", "actions"],
-  events: { onRaySelect: "ray-select", onRayActivate: "ray-activate", onRayToggle: "ray-toggle", onRayLoad: "ray-load", onRayRowMenu: "ray-row-menu", onRayRowAction: "ray-row-action" },
+  properties: ["items", "expanded", "selected", "active", "selection", "label", "render", "actions", "renamable", "reorderable"],
+  events: { onRayRename: "ray-rename", onRayMove: "ray-move", onRaySelect: "ray-select", onRayActivate: "ray-activate", onRayToggle: "ray-toggle", onRayLoad: "ray-load", onRayRowMenu: "ray-row-menu", onRayRowAction: "ray-row-action" },
 });

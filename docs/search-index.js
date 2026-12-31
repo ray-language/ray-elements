@@ -682,7 +682,7 @@ export default [
   {
     "label": "Tree",
     "group": "Components · Data display",
-    "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu.",
+    "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. renamable: F2 edits a label in its row (ray-rename); reorderable: rows drag onto, before or after others (ray-move); the app applies both.",
     "href": "components/tree.html",
     "keywords": [
       "tree",

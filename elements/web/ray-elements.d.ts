@@ -2760,7 +2760,7 @@ export declare class RayTimelineItem extends RayElement {
 export type TreeNode = { key: string | number; label?: string; description?: string; icon?: string | Node; children?: TreeNode[] | null; hasChildren?: boolean; disabled?: boolean; [field: string]: unknown };
 /** A button of a row, shown on hover and on the cursor row (ray-row-action). */
 export type TreeAction = { id: string; label: string; icon?: string };
-/** <ray-tree> Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. */
+/** <ray-tree> Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. renamable: F2 edits a label in its row (ray-rename); reorderable: rows drag onto, before or after others (ray-move); the app applies both. */
 export declare class RayTree extends RayElement {
   /** The top-level nodes. Assign a new array when the data changes (what is open, selected and the cursor are kept by key), or change nodes in place and call refresh(). */
   items: TreeNode[] | undefined;
@@ -2778,6 +2778,12 @@ export declare class RayTree extends RayElement {
   render: ((node: TreeNode, row: { key: string | number; level: number; open: boolean }) => string | Node | null | undefined) | null;
   /** The buttons of a row (new file, delete…), shown on hover and on the cursor row. */
   actions: ((node: TreeNode) => TreeAction[]) | null;
+  /** F2 edits the cursor row's label in place (the name without its extension selected): Enter or leaving the field fires ray-rename, Escape gives up. rename(key) does it from code either way. */
+  renamable: boolean | undefined;
+  /** Rows drag (the selection when the row is in it): onto a parent, before or after a row, never under themselves; a closed parent held over opens. Drops fire ray-move. */
+  reorderable: boolean | undefined;
+  /** Edits a node's label in its row (it reveals it first). */
+  rename(key: string | number): void;
   /** Opens a node (ray-load when its children are null). */
   expand(key: string | number): void;
   /** Closes a node. */
@@ -2800,6 +2806,10 @@ export declare class RayTree extends RayElement {
   removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
 }
 export interface RayTreeEventMap extends HTMLElementEventMap {
+  /** A label was edited; detail: { key, node, value } (not when unchanged or empty). Apply it to the data and set items. */
+  "ray-rename": CustomEvent<{ key: string | number; node: TreeNode; value: string }>;
+  /** Rows were dropped; detail: { keys, target, position }: inside the target, or before or after it. Apply it to the data and set items. */
+  "ray-move": CustomEvent<{ keys: Array<string | number>; target: string | number; position: "inside" | "before" | "after" }>;
   /** The user changed the selection; detail: { key, node, keys }. */
   "ray-select": CustomEvent<{ key: string | number; node: TreeNode; keys: Array<string | number> }>;
   /** Enter or a double click on a row; detail: { key, node }. Cancelable: the default opens or closes a parent. */
