@@ -2976,7 +2976,7 @@ export declare class RayAppBar extends RayElement {
   center: boolean | undefined;
   /** default: the page background; filled: the primary color; transparent: until it elevates. */
   variant: "default" | "filled" | "transparent";
-  /** Height: 48, 56 or 64 px. */
+  /** Height: 48, 56 or 64 px; --ray-app-bar-height sets another (in a ray-app-shell header under a transparent title bar it is the title bar's height). */
   size: "sm" | "md" | "lg";
   /** While the content scrolls: elevate (border and shadow), hide (also slides away going down, back going up), none. */
   scrollBehavior: "elevate" | "hide" | "none";
@@ -2989,7 +2989,7 @@ export declare class RayAppBar extends RayElement {
 }
 
 // --- App shell (app-shell)
-/** <ray-app-shell> The layout follows the shell's own width (a phone-sized frame shows the phone layout). Below breakpoint the navbar and the aside take no room (a ray-sidebar there still opens as its drawer) and the bottom slot shows. It fills the window's height (100dvh) unless sized. In a std/ui full_content window (ray-elements/core/raylang.js) the header becomes the title bar: room for the window buttons, and it drags the window; with layout="alt" or no header, the navbar and main start below it. */
+/** <ray-app-shell> The layout follows the shell's own width (a phone-sized frame shows the phone layout). Below breakpoint the navbar and the aside take no room (a ray-sidebar there still opens as its drawer) and the bottom slot shows. It fills the window's height (100dvh) unless sized. In a std/ui full_content window (ray-elements/core/raylang.js) the header becomes the title bar: room for the window buttons, and it drags the window; a ray-app-bar there takes the title bar's height. With layout="alt" a ray-sidebar in the navbar reaches the top of the window and keeps the title bar's strip in its own panel (its color; it drags the window); other navbar content starts below it, and without a header so does main. */
 export declare class RayAppShell extends RayElement {
   /** default: the header across the top; alt: the navbar full height, the header beside it. */
   layout: "default" | "alt";

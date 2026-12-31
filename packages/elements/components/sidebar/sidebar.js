@@ -19,6 +19,7 @@ import { RayElement, css, define, defineStrings } from "../../core/core.js";
 import { overlayStyles } from "../../core/styles.js";
 import { isRtl } from "../../core/direction.js";
 import { play, playAll } from "../../core/motion.js";
+import { dragRegion } from "../../core/host.js";
 
 // The texts it writes, in English (setStrings translates them; one per line: the tools read them).
 const STRINGS = {
@@ -62,6 +63,11 @@ const styles = css`
   :host([side="right"]) .panel { border: 0; border-left: 1px solid var(--ray-border); } /* physical */
   :host([variant="floating"]:not([data-mobile])) { padding: var(--ray-space-2); box-sizing: border-box; }
   :host([variant="floating"]) .panel { border: 1px solid var(--ray-border); border-radius: var(--ray-radius-lg); box-shadow: var(--ray-shadow-sm); }
+  /* The title bar's strip, in a ray-app-shell layout="alt" under a
+     transparent title bar (the shell sets --_shell-titlebar): the panel
+     reaches the top of the window, with its color under the window buttons,
+     and the strip drags the window. */
+  .titlebar { flex: none; height: var(--_shell-titlebar, 0px); }
   .header, .footer { flex: none; padding: var(--ray-space-2); }
   .header:not([data-filled]), .footer:not([data-filled]) { display: none; }
   .content { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: var(--ray-space-2); }
@@ -138,6 +144,7 @@ export class RaySidebar extends RayElement {
   static styles = [overlayStyles, styles];
   static template = `
     <div class="panel" part="panel">
+      <div class="titlebar" part="titlebar" aria-hidden="true"></div>
       <div class="header" part="header"><slot name="header"></slot></div>
       <nav class="content" part="content"><slot></slot></nav>
       <div class="footer" part="footer"><slot name="footer"></slot></div>
@@ -184,6 +191,7 @@ export class RaySidebar extends RayElement {
   connectedCallback() {
     super.connectedCallback();
     this._watch();
+    this._undrag ??= dragRegion(this.$(".titlebar"));
     if (this.autosave && !this._restored) {
       this._restored = true;
       try {
@@ -200,6 +208,8 @@ export class RaySidebar extends RayElement {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this._undrag?.();
+    this._undrag = null;
     this.#mq?.removeEventListener("change", this._onMedia);
     this.#mq = null;
     if (this.dialog.open) this.dialog.close();

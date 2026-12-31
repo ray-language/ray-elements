@@ -494,6 +494,29 @@ T.test("raylang: under a title bar (full_content)", async (T) => {
     dispatchEvent(new PointerEvent("pointerup"));
     shell.setAttribute("layout", "alt");
     await T.settle();
+    await customElements.whenDefined("ray-sidebar");
+    // layout="alt": the sidebar reaches the top, the strip is its own and
+    // drags; the app bar's row takes the title bar's height.
+    const alt = await mount(`
+      <ray-app-shell layout="alt" style="height: 300px; width: 1000px">
+        <ray-sidebar slot="navbar"><span slot="header">Brand</span><a href="#a">A</a></ray-sidebar>
+        <ray-app-bar slot="header" label="Notes"></ray-app-bar>
+        <p>Content</p>
+      </ray-app-shell>
+      <ray-app-shell layout="alt" style="height: 300px; width: 1000px">
+        <div slot="navbar" id="plain-nav" style="width: 120px">Nav</div>
+        <p>Content</p>
+      </ray-app-shell>`);
+    const altShell = alt.querySelector("ray-app-shell");
+    const side = alt.querySelector("ray-sidebar");
+    const strip = side.shadowRoot.querySelector(".titlebar");
+    T.eq(getComputedStyle(altShell.shadowRoot.querySelector(".navbar")).paddingTop, "0px", "no page-colored strip above the sidebar");
+    T.eq(Math.round(side.shadowRoot.querySelector(".panel").getBoundingClientRect().top), Math.round(altShell.getBoundingClientRect().top), "the sidebar's panel reaches the top");
+    T.eq(Math.round(strip.getBoundingClientRect().height), 28, "the strip is the title bar's height, inside the panel");
+    T.ok(strip.hasAttribute("data-ray-drag"), "and drags the window");
+    T.eq(getComputedStyle(alt.querySelector("ray-app-bar").shadowRoot.querySelector(".row")).minHeight, "28px", "the app bar's row: the title bar's height");
+    T.eq(getComputedStyle(alt.querySelector("#plain-nav")).marginTop, "28px", "other navbar content starts below the title bar");
+    alt.remove();
     T.ok(host === getHost(), "the fake host");
     // No title bar any more: everything back.
     setHost(real);

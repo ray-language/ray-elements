@@ -7,6 +7,19 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `--ray-app-bar-height` sets the height of a `ray-app-bar`'s row.
+
+### Fixed
+
+- `ray-app-shell layout="alt"` under a transparent title bar: a
+  `ray-sidebar` in the navbar reaches the top of the window and keeps the
+  title bar's strip in its own panel, in its color and dragging the
+  window (it was a strip of the page's color that did not drag). A
+  `ray-app-bar` in the header takes the title bar's height, so its title
+  lines up with the window buttons.
+
 ## [0.47.0] - 2026-12-30
 
 ### Added
