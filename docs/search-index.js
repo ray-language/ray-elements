@@ -438,7 +438,7 @@ export default [
   {
     "label": "Command palette",
     "group": "Components · Overlays",
-    "description": "Search and run actions from the keyboard (Mantine's Spotlight): fuzzy search, groups, shortcuts, ⌘K / Ctrl+K; combobox + listbox pattern in a modal dialog.",
+    "description": "Search and run actions from the keyboard (Mantine's Spotlight): fuzzy search, groups, shortcuts, ⌘K / Ctrl+K; combobox + listbox pattern in a modal dialog. As a picker (themes, files, symbols): filter of its own or none, the row in use (checked), ray-active to preview the active row, ray-close with the reason.",
     "href": "components/command-palette.html",
     "keywords": [
       "command-palette",

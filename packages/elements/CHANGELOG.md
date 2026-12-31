@@ -9,6 +9,14 @@ change the API.
 
 ### Added
 
+- `ray-command-palette` as a picker (themes, files, symbols): `filter`
+  takes a function like `score()` or `false` (the actions as given);
+  `checked` marks the action in use and the palette opens on it;
+  `trailing` is text on the right that is not a shortcut; `ray-active`
+  ({ action, index }) follows the active row, for a preview; `ray-close`
+  says why ({ reason: "select", "cancel" or "code" }); `header` and
+  `footer` slots. `limit="0"` lists everything, and when `limit` cuts,
+  the end of the list says so ("50 of 312").
 - `ray-tree`: hierarchical data (files, symbols, results by file) as the
   WAI-ARIA tree view, from `items`. The rows are plain elements in one
   shadow root, and with a height of its own the tree renders only the
@@ -21,6 +29,12 @@ change the API.
   `menu.openAt()`, and `reveal(key)`. With `renamable`, F2 edits a label
   in its row (`ray-rename`); with `reorderable`, rows drag onto, before
   or after others (`ray-move`); the app applies both to its data.
+
+### Fixed
+
+- `ray-command-palette`: right after it opened, before anything was
+  typed, the arrows and Enter did nothing (since 0.47.0: the flag of an
+  opening took the name of the list of results).
 
 ## [0.48.0] - 2026-12-31
 

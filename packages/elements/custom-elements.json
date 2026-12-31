@@ -15739,7 +15739,7 @@
               "type": {
                 "text": "number"
               },
-              "description": "Maximum results.",
+              "description": "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\").",
               "fieldName": "limit",
               "default": "50"
             },
@@ -15866,11 +15866,19 @@
             },
             {
               "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "((action: CommandAction, query: string) => number) | false | undefined"
+              },
+              "description": "How the actions match the query: a function like score() (0 hides it, higher comes first), or false to list them as given (filter in ray-query). Default: score."
+            },
+            {
+              "kind": "field",
               "name": "limit",
               "type": {
                 "text": "number"
               },
-              "description": "Maximum results.",
+              "description": "Maximum results; 0: no limit. When it cuts, the end of the list says so (\"50 of 312\").",
               "attribute": "limit",
               "reflects": false,
               "default": "50"
@@ -16006,12 +16014,28 @@
             {
               "name": "ray-close",
               "type": {
-                "text": "CustomEvent<unknown>"
+                "text": "CustomEvent<{ reason: \"select\" | \"cancel\" | \"code\" }>"
               },
-              "description": "After it closed."
+              "description": "After it closed; detail: { reason }: select (an action ran), cancel (Escape, a click outside, the hotkey) or code (open = false, hide())."
+            },
+            {
+              "name": "ray-active",
+              "type": {
+                "text": "CustomEvent<{ action: CommandAction | null; index: number }>"
+              },
+              "description": "The active row changed (arrows, the pointer, opening, new results): show a preview; detail: { action, index }, action null when nothing is listed."
             }
           ],
-          "slots": [],
+          "slots": [
+            {
+              "name": "header",
+              "description": "Under the search field: a note, mode chips."
+            },
+            {
+              "name": "footer",
+              "description": "At the bottom, under the keyboard hint (hide-hint to leave only it): buttons."
+            }
+          ],
           "cssParts": [
             {
               "name": "dialog",
@@ -16020,6 +16044,10 @@
             {
               "name": "input",
               "description": "The search field."
+            },
+            {
+              "name": "trailing",
+              "description": "The trailing text of a result."
             },
             {
               "name": "option",

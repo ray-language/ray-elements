@@ -1870,7 +1870,9 @@ export interface RayCommandPaletteProps {
   placeholder?: string;
   /** Toggle shortcut (mod = ⌘ on macOS, Ctrl elsewhere); empty to disable. */
   hotkey?: string;
-  /** Maximum results. */
+  /** How the actions match the query: a function like score() (0 hides it, higher comes first), or false to list them as given (filter in ray-query). Default: score. */
+  filter?: ((action: Ray.CommandAction, query: string) => number) | false | undefined;
+  /** Maximum results; 0: no limit. When it cuts, the end of the list says so ("50 of 312"). */
   limit?: number;
   /** Text without results. */
   emptyLabel?: string;
@@ -1897,8 +1899,10 @@ export interface RayCommandPaletteProps {
   onRayQuery?: (event: CustomEvent<{ query: string }>) => void;
   /** After it opened. */
   onRayOpen?: (event: CustomEvent<unknown>) => void;
-  /** After it closed. */
-  onRayClose?: (event: CustomEvent<unknown>) => void;
+  /** After it closed; detail: { reason }: select (an action ran), cancel (Escape, a click outside, the hotkey) or code (open = false, hide()). */
+  onRayClose?: (event: CustomEvent<{ reason: "select" | "cancel" | "code" }>) => void;
+  /** The active row changed (arrows, the pointer, opening, new results): show a preview; detail: { action, index }, action null when nothing is listed. */
+  onRayActive?: (event: CustomEvent<{ action: Ray.CommandAction | null; index: number }>) => void;
 }
 /** <ray-command-palette> as a Vue component. */
 export declare const RayCommandPalette: DefineComponent<RayCommandPaletteProps>;

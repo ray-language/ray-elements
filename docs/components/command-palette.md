@@ -1,6 +1,6 @@
 # Command palette
 
-Search and run actions from the keyboard (Mantine's Spotlight): fuzzy search, groups, shortcuts, ⌘K / Ctrl+K; combobox + listbox pattern in a modal dialog.
+Search and run actions from the keyboard (Mantine's Spotlight): fuzzy search, groups, shortcuts, ⌘K / Ctrl+K; combobox + listbox pattern in a modal dialog. As a picker (themes, files, symbols): filter of its own or none, the row in use (checked), ray-active to preview the active row, ray-close with the reason.
 
 Import: `import "@raylang/elements/command-palette";` · Category: Overlays
 
@@ -15,7 +15,8 @@ Properties:
 - `query`: string. The search text.
 - `placeholder`: string, default `Search commands…` (text `command-palette.placeholder`). Placeholder of the search field.
 - `hotkey`: string, default `mod+k`. Toggle shortcut (mod = ⌘ on macOS, Ctrl elsewhere); empty to disable.
-- `limit`: number, default `50`. Maximum results.
+- `filter` (property only): `((action: CommandAction, query: string) => number) | false | undefined`. How the actions match the query: a function like score() (0 hides it, higher comes first), or false to list them as given (filter in ray-query). Default: score.
+- `limit`: number, default `50`. Maximum results; 0: no limit. When it cuts, the end of the list says so ("50 of 312").
 - `emptyLabel` (attribute `empty-label`): string, default `Nothing found` (text `command-palette.empty`). Text without results.
 - `label`: string, default `Command palette` (text `command-palette.label`). Accessible name.
 - `hideHint` (attribute `hide-hint`): boolean, reflects. No keyboard hint at the bottom.
@@ -30,12 +31,19 @@ Events:
 - `ray-select` (detail `{ action: CommandAction }`): An action was run.
 - `ray-query` (detail `{ query: string }`): The user typed: assign actions for the new query (now or later).
 - `ray-open`: After it opened.
-- `ray-close`: After it closed.
+- `ray-close` (detail `{ reason: "select" | "cancel" | "code" }`): After it closed; detail: { reason }: select (an action ran), cancel (Escape, a click outside, the hotkey) or code (open = false, hide()).
+- `ray-active` (detail `{ action: CommandAction | null; index: number }`): The active row changed (arrows, the pointer, opening, new results): show a preview; detail: { action, index }, action null when nothing is listed.
+
+Slots:
+
+- `header`: Under the search field: a note, mode chips.
+- `footer`: At the bottom, under the keyboard hint (hide-hint to leave only it): buttons.
 
 Parts (`::part()`):
 
 - `dialog`: The dialog.
 - `input`: The search field.
+- `trailing`: The trailing text of a result.
 - `option`: Each result.
 
 Methods and properties:
@@ -53,7 +61,7 @@ Exports (from `@raylang/elements/command-palette` and `@raylang/elements`):
 
 Types:
 
-- `{ id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void }`: An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query).
+- `{ id?: string; label: string; description?: string; group?: string; keywords?: string | string[]; shortcut?: string; icon?: string | Node; prefix?: string | Node; disabled?: boolean; always?: boolean; checked?: boolean; trailing?: string | Node; native?: boolean; tag?: string; onSelect?: (action: CommandAction) => void }`: An action of ray-command-palette. icon is a 1.25rem square (a registered icon name, text or a Node); prefix is content of any width before the label (text or a Node, e.g. a ray-badge with an HTTP method), not searched. always: listed whatever the query, before the matches (a result computed from the query). checked: the action in use, marked, and the palette opens on it (true or false gives the rows a column for the mark). trailing: text or a Node on the right that is not a shortcut (a path, a kind).
 
 Texts (`setStrings`; English):
 
@@ -64,6 +72,7 @@ Texts (`setStrings`; English):
 - `command-palette.run`: run
 - `command-palette.close`: close
 - `command-palette.shortcut`: Shortcut {shortcut}
+- `command-palette.more`: {shown} of {total}
 
 ## In a raylang app
 
