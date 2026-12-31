@@ -585,6 +585,17 @@ export default [
     "icon": "layers"
   },
   {
+    "label": "Data grid",
+    "group": "Components · Data display",
+    "description": "A data sheet (SQL results, a CSV, SQLite tables) as the WAI-ARIA grid, from columns and rows: a cell cursor (arrows, Home/End, ⌘/Ctrl+Home/End, Page Up/Down), ray-cell-activate and ray-cell-menu with the row and the column, ⌘/Ctrl+C copies the cell; a page of a total (row-offset, total: aria-rowcount, aria-rowindex), row numbers and frozen columns on the left, NULL apart from the empty string. Only the rows in view are rendered when it has a height. For a plain table of records, ray-table.",
+    "href": "components/data-grid.html",
+    "keywords": [
+      "data-grid",
+      "ray-data-grid"
+    ],
+    "icon": "layers"
+  },
+  {
     "label": "Icon",
     "group": "Components · Data display",
     "description": "An icon of the registry: the whole set (the components' too) changes with setIcons().",

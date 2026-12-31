@@ -9,6 +9,15 @@ change the API.
 
 ### Added
 
+- `ray-data-grid`: a data sheet (SQL results, a CSV, SQLite tables) as
+  the WAI-ARIA grid, from `columns` and `rows`: a cell cursor (arrows,
+  Home/End, ⌘/Ctrl+Home/End, Page Up/Down) with `ray-cursor`,
+  `ray-cell-activate` (Enter, F2, double click) and `ray-cell-menu` (with
+  a point for `menu.openAt()`), ⌘/Ctrl+C copies the cell; a page of a
+  total (`row-offset`, `total`: `aria-rowcount`, `aria-rowindex`),
+  `row-numbers` and `frozen` columns on the left, `null-label` for null
+  apart from the empty string, sorting as `ray-table`. Only the rows in
+  view are rendered when it has a height, under a sticky header.
 - `ray-tree`: hierarchical data (files, symbols, results by file) as the
   WAI-ARIA tree view, from `items`. The rows are plain elements in one
   shadow root, and with a height of its own the tree renders only the

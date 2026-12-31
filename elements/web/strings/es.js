@@ -62,6 +62,8 @@ const STRINGS = {
   "command-palette.run": "ejecutar",
   "command-palette.close": "cerrar",
   "command-palette.shortcut": "Atajo {shortcut}",
+  "data-grid.null": "NULL",
+  "data-grid.row-number": "Fila",
   "date-picker.placeholder": "Elige una fecha",
   "date-picker.clear": "Borrar fecha",
   "date-picker.dropdown": "Elegir una fecha",

@@ -244,6 +244,10 @@
       "types": "./ray-elements.d.ts",
       "default": "./components/code/code.js"
     },
+    "./data-grid": {
+      "types": "./ray-elements.d.ts",
+      "default": "./components/data-grid/data-grid.js"
+    },
     "./icon": {
       "types": "./ray-elements.d.ts",
       "default": "./components/icon/icon.js"

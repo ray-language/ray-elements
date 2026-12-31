@@ -12,7 +12,8 @@
 // measured from a rendered row (CSS gives the rows a fixed height). With
 // no height of its own the scroller grows with the content and every row is
 // rendered; given a height, it scrolls and only the rows in view (plus
-// `overscan` on each side) are.
+// `overscan` on each side) are. `stickyTop()` is the height of what stays
+// over the rows at the top of the scroller (a sticky header), for reveal().
 
 export class RowWindow {
   #scroller;
@@ -28,8 +29,10 @@ export class RowWindow {
   /** @type {HTMLElement[]} */
   #pool = [];
   #ro = null;
+  #stickyTop;
 
-  constructor(scroller, content, { create, render, overscan = 8 }) {
+  constructor(scroller, content, { create, render, overscan = 8, stickyTop = () => 0 }) {
+    this.#stickyTop = stickyTop;
     this.#scroller = scroller;
     this.#content = content;
     this.#create = create;
@@ -55,6 +58,17 @@ export class RowWindow {
   /** The height of a row in px (measured; 0 until a row was laid out). */
   get rowHeight() {
     return this.#rowHeight;
+  }
+
+  /**
+   * Drops every row element (made by create(): the next render makes new
+   * ones), when what create() builds changed (a grid's columns).
+   */
+  reset() {
+    for (const el of this.#shown.values()) el.remove();
+    this.#shown.clear();
+    this.#pool = [];
+    this.#rowHeight = 0;
   }
 
   /** Renders the rows in view again, now. */
@@ -85,7 +99,8 @@ export class RowWindow {
     const top = index * h;
     const s = this.#scroller;
     const offset = this.#offset();
-    if (top + offset < s.scrollTop) s.scrollTop = top + offset;
+    const sticky = this.#stickyTop();
+    if (top + offset < s.scrollTop + sticky) s.scrollTop = top + offset - sticky;
     else if (top + offset + h > s.scrollTop + s.clientHeight) s.scrollTop = top + offset + h - s.clientHeight;
     this.#paint(false);
   }
@@ -93,7 +108,7 @@ export class RowWindow {
   /** How many rows fit in the view (Page Up / Page Down). */
   get pageSize() {
     const h = this.#measure();
-    return Math.max(1, Math.floor(this.#scroller.clientHeight / h) - 1);
+    return Math.max(1, Math.floor((this.#scroller.clientHeight - this.#stickyTop()) / h) - 1);
   }
 
   disconnect() {
