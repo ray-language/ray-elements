@@ -138,6 +138,7 @@ const STRINGS = {
   "stat.down": "Baja {value}",
   "stat.flat": "Sin cambios {value}",
   "statusbar.label": "Barra de estado",
+  "statusbar.more": "Más",
   "step-dots.label": "Pasos",
   "step-dots.value": "{label} {step} de {count}",
   "step-dots.step": "Paso",

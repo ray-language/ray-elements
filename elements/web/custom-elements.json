@@ -25284,7 +25284,7 @@
           "name": "RayStatusbar",
           "tagName": "ray-statusbar",
           "customElement": true,
-          "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.",
+          "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them).",
           "superclass": {
             "name": "RayElement"
           },
@@ -25306,6 +25306,15 @@
               "description": "The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.",
               "fieldName": "size",
               "default": "sm"
+            },
+            {
+              "name": "overflow",
+              "type": {
+                "text": "\"menu\" | \"hide\" | \"none\""
+              },
+              "description": "When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring).",
+              "fieldName": "overflow",
+              "default": "menu"
             }
           ],
           "members": [
@@ -25330,9 +25339,38 @@
               "attribute": "size",
               "reflects": true,
               "default": "sm"
+            },
+            {
+              "kind": "field",
+              "name": "overflow",
+              "type": {
+                "text": "\"menu\" | \"hide\" | \"none\""
+              },
+              "description": "When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring).",
+              "attribute": "overflow",
+              "reflects": true,
+              "default": "menu"
+            },
+            {
+              "kind": "field",
+              "name": "overflowItems",
+              "description": "The items set aside now."
+            },
+            {
+              "kind": "method",
+              "name": "fit",
+              "description": "Fits the items to the width on the next frame. It already runs on a resize and when an item's text, short, priority, hidden or label changes."
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "ray-overflow",
+              "type": {
+                "text": "CustomEvent<{ items: RayStatusbarItem[] }>"
+              },
+              "description": "The items set aside changed (menu and hide); detail: { items }, in the order they went, empty when all fit again."
+            }
+          ],
           "slots": [
             {
               "name": "",
@@ -25343,14 +25381,19 @@
               "description": "Items on the right."
             }
           ],
-          "cssParts": []
+          "cssParts": [
+            {
+              "name": "more",
+              "description": "The … button of the overflow menu."
+            }
+          ]
         },
         {
           "kind": "class",
           "name": "RayStatusbarItem",
           "tagName": "ray-statusbar-item",
           "customElement": true,
-          "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.",
+          "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them).",
           "superclass": {
             "name": "RayElement"
           },
@@ -25378,6 +25421,23 @@
               },
               "description": "Accessible name and tooltip (for icon-only or terse items).",
               "fieldName": "label"
+            },
+            {
+              "name": "short",
+              "type": {
+                "text": "string"
+              },
+              "description": "A shorter text shown instead of the content when the bar has no room (\"1:1\" for \"Line 1, Column 1\"), before any item goes to the menu.",
+              "fieldName": "short"
+            },
+            {
+              "name": "priority",
+              "type": {
+                "text": "number"
+              },
+              "description": "The higher, the longer it stays in the bar when there is no room.",
+              "fieldName": "priority",
+              "default": "0"
             }
           ],
           "members": [
@@ -25410,6 +25470,27 @@
               "description": "Accessible name and tooltip (for icon-only or terse items).",
               "attribute": "label",
               "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "short",
+              "type": {
+                "text": "string"
+              },
+              "description": "A shorter text shown instead of the content when the bar has no room (\"1:1\" for \"Line 1, Column 1\"), before any item goes to the menu.",
+              "attribute": "short",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "priority",
+              "type": {
+                "text": "number"
+              },
+              "description": "The higher, the longer it stays in the bar when there is no room.",
+              "attribute": "priority",
+              "reflects": true,
+              "default": "0"
             }
           ],
           "events": [],
@@ -25423,7 +25504,12 @@
               "description": "Icon."
             }
           ],
-          "cssParts": []
+          "cssParts": [
+            {
+              "name": "short",
+              "description": "The short text."
+            }
+          ]
         }
       ],
       "exports": [

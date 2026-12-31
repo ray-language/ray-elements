@@ -138,6 +138,7 @@ const ALIASES = {
   "ui.upload": "upload",
   "ui.share": "share",
   "ui.photo": "camera",
+  "ui.more": "more-horizontal",
   "ui.delete": "trash",
   "ui.confirm": "check",
   "ui.avatar": "user",

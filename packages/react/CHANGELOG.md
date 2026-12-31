@@ -20,6 +20,13 @@ change the API.
   interface gets it without wrapping each element. Over an element its
   title is set aside, so the native tooltip does not show too; from one to
   the next while it shows, the next shows at once.
+- `ray-statusbar`: when the items do not fit, the ones with a `short`
+  text show it, then the items go, the lowest `priority` first, to a `…`
+  menu at the end of the left side, where choosing an action item clicks
+  it. `ray-overflow` reports the items set aside; `overflow="hide"` sets
+  them aside with no menu, `overflow="none"` keeps the old shrinking.
+  Before, they shrank and the left side ran over the right one.
+- The icon role `ui.more` (`more-horizontal`).
 
 ### Changed
 

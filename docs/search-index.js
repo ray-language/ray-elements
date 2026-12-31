@@ -914,7 +914,7 @@ export default [
   {
     "label": "Status bar",
     "group": "Components · Layout",
-    "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.",
+    "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them).",
     "href": "components/statusbar.html",
     "keywords": [
       "statusbar",

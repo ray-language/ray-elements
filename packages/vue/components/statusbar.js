@@ -4,10 +4,10 @@ import "@raylang/elements/statusbar";
 import { createComponent } from "../create.js";
 
 export const RayStatusbar = /*#__PURE__*/ createComponent("RayStatusbar", "ray-statusbar", {
-  properties: ["variant", "size"],
+  properties: ["variant", "size", "overflow"],
   booleans: [],
 });
 export const RayStatusbarItem = /*#__PURE__*/ createComponent("RayStatusbarItem", "ray-statusbar-item", {
-  properties: ["action", "color", "label"],
+  properties: ["action", "color", "label", "short", "priority"],
   booleans: ["action"],
 });
