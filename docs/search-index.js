@@ -472,7 +472,7 @@ export default [
   {
     "label": "Menu",
     "group": "Components · Overlays",
-    "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone).",
+    "description": "A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. The pointer moves the focus over the items, so one row is lit. From code, openAt() opens it at a point or beside an element, with no trigger, and the focus comes back to where it was. In a raylang app, native opens it as the system's menu (desktop and phone).",
     "href": "components/menu.html",
     "keywords": [
       "menu",

@@ -2830,7 +2830,7 @@ Texts (`setStrings`; English):
 
 ### Menu
 
-A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. In a raylang app, native opens it as the system's menu (desktop and phone).
+A dropdown menu (menu button pattern: arrows, Home/End, typeahead, Enter, Escape) or, with context, a context menu at the pointer. Opened from the keyboard it marks the first item (ArrowUp: the last); opened by a tap or a click it marks none, as a system menu, and the arrows or typeahead then reach the items. The pointer moves the focus over the items, so one row is lit. From code, openAt() opens it at a point or beside an element, with no trigger, and the focus comes back to where it was. In a raylang app, native opens it as the system's menu (desktop and phone).
 
 Import: `import "@raylang/elements/menu";` · Category: Overlays
 
@@ -2841,7 +2841,7 @@ Properties:
 - `open`: boolean, reflects. Shown.
 - `placement`: `bottom-start` | `bottom` | `bottom-end` | `top-start` | `top` | `top-end` | `right-start` | `left-start`, default `bottom-start`, reflects. Preferred side and alignment: top/bottom/left/right are sides of the screen; on top and bottom, -start/-end follow the writing direction (right to left, "bottom-start" lines up the right edges).
 - `context`: boolean, reflects. Opens on right click (contextmenu) over the trigger area, at the pointer.
-- `keepOpen` (attribute `keep-open`): boolean, reflects. Choosing an item does not close the menu.
+- `keepOpen` (attribute `keep-open`): boolean, reflects. Choosing an item does not close the menu (a single item: keep-open on the ray-menu-item).
 - `native`: boolean, reflects. With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's menu: at the pointer on a desktop; on a phone (raylang 1.27.120+) at the point pressed (context) or under the trigger. Items and dividers (not labels, icons nor nested menus), checkable items with their mark; the same ray-select. Without a host, or when the call fails, the page's menu opens.
 - `anchor` (property only): `Element | DOMRect | (() => DOMRect) | null`. What the panel is placed against instead of the trigger: an element, a DOMRect or a function returning one (a text range, the pointer; read again on every reposition). The trigger still opens it.
 
@@ -2866,6 +2866,7 @@ Parts (`::part()`):
 Methods and properties:
 
 - `popupNative(): Promise<RayMenuItem | null>`: Opens the items as the system's menu (needs a native host): at the pointer on a desktop, at the point pressed or under the trigger on a phone; resolves to the chosen item, or null.
+- `openAt(where: { x: number; y: number } | Element | DOMRect, options?: { focus?: "panel" | "first" | "last" | "checked" }): void`: Opens it from code at a point (the pointer: { x, y } in client coordinates), beside an element or a rect, for this opening only; no trigger needed. focus: panel (none lit; the default from a pointer), first (the default from the keyboard), last, or checked (the first checked item, else the first). Already open, it moves there. On close the focus goes back to the trigger, or to what had it before it opened.
 - `show(): void`: Opens it.
 - `hide(): void`: Closes it.
 - `toggle(): void`: Opens or closes it.
@@ -2884,6 +2885,7 @@ Properties:
 - `type`: `item` | `checkbox` | `radio`, default `item`, reflects. checkbox: choosing it toggles checked (menuitemcheckbox); radio: choosing it checks it and unchecks the radio items of the menu with the same name (menuitemradio). Both show a check mark when checked, in the native menu too.
 - `checked`: boolean, reflects. Checked (checkbox and radio items). Already updated when ray-select fires.
 - `name`: string, reflects. The group of a radio item: one checked per name in the menu.
+- `keepOpen` (attribute `keep-open`): boolean, reflects. Choosing this item does not close the menu (a checkbox among actions, say).
 
 Slots:
 
