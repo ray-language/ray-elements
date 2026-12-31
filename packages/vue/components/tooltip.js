@@ -4,6 +4,6 @@ import "@raylang/elements/tooltip";
 import { createComponent } from "../create.js";
 
 export const RayTooltip = /*#__PURE__*/ createComponent("RayTooltip", "ray-tooltip", {
-  properties: ["label", "placement", "openDelay", "closeDelay", "color", "disabled", "open", "offset"],
-  booleans: ["disabled", "open"],
+  properties: ["label", "placement", "openDelay", "closeDelay", "color", "disabled", "forTitles", "open", "offset"],
+  booleans: ["disabled", "forTitles", "open"],
 });

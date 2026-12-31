@@ -497,7 +497,7 @@ export default [
   {
     "label": "Tooltip",
     "group": "Components · Overlays",
-    "description": "A short hint on hover and focus of its child; the label also becomes the child's accessible description.",
+    "description": "A short hint on hover and focus of its child; the label also becomes the child's accessible description. With for-titles, one per page with no child, it is the tooltip of every element with a title or data-tooltip attribute, with no wrapping.",
     "href": "components/tooltip.html",
     "keywords": [
       "tooltip",

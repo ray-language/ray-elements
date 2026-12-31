@@ -17421,7 +17421,7 @@
           "name": "RayTooltip",
           "tagName": "ray-tooltip",
           "customElement": true,
-          "description": "A short hint on hover and focus of its child; the label also becomes the child's accessible description.",
+          "description": "A short hint on hover and focus of its child; the label also becomes the child's accessible description. With for-titles, one per page with no child, it is the tooltip of every element with a title or data-tooltip attribute, with no wrapping.",
           "superclass": {
             "name": "Floating"
           },
@@ -17476,6 +17476,14 @@
               },
               "description": "Never shows.",
               "fieldName": "disabled"
+            },
+            {
+              "name": "for-titles",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "One per page, with no child: the tooltip of every element with a title or data-tooltip attribute (data-tooltip wins; in open shadow roots too, not inside another ray-tooltip), on pointer hover and keyboard focus. Over an element its title is set aside, so the native tooltip does not show too, and put back on leaving; going from one to the next while it shows, the next shows at once. label and anchor follow the element.",
+              "fieldName": "forTitles"
             },
             {
               "name": "open",
@@ -17558,6 +17566,16 @@
               "description": "Never shows.",
               "attribute": "disabled",
               "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "forTitles",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "One per page, with no child: the tooltip of every element with a title or data-tooltip attribute (data-tooltip wins; in open shadow roots too, not inside another ray-tooltip), on pointer hover and keyboard focus. Over an element its title is set aside, so the native tooltip does not show too, and put back on leaving; going from one to the next while it shows, the next shows at once. label and anchor follow the element.",
+              "attribute": "for-titles",
+              "reflects": true
             },
             {
               "kind": "field",

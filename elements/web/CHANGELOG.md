@@ -14,6 +14,12 @@ change the API.
   the panel, the first or last item, or the checked one; on close the
   focus goes back to where it was, not to `body`. `keep-open` on a
   `ray-menu-item` keeps the menu open for that item only.
+- `ray-tooltip`: `for-titles`, once per page with no child, makes it the
+  tooltip of every element with a `title` or `data-tooltip` attribute (in
+  open shadow roots too), on hover and keyboard focus, so a finished
+  interface gets it without wrapping each element. Over an element its
+  title is set aside, so the native tooltip does not show too; from one to
+  the next while it shows, the next shows at once.
 
 ### Changed
 

@@ -2038,6 +2038,8 @@ export interface RayTooltipOwnProps {
   color?: string;
   /** Never shows. */
   disabled?: boolean;
+  /** One per page, with no child: the tooltip of every element with a title or data-tooltip attribute (data-tooltip wins; in open shadow roots too, not inside another ray-tooltip), on pointer hover and keyboard focus. Over an element its title is set aside, so the native tooltip does not show too, and put back on leaving; going from one to the next while it shows, the next shows at once. label and anchor follow the element. */
+  forTitles?: boolean;
   /** Shown. */
   open?: boolean;
   /** Gap to the anchor in px. */
