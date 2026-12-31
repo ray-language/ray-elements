@@ -14,6 +14,12 @@
 // at the pointer on a desktop; on a phone at the point pressed (context) or
 // under the trigger. Its items and dividers (not labels nor nested menus),
 // with the same ray-select.
+//
+// From code, openAt(point | element | rect, { focus }) opens it there with no
+// trigger (a row of a tree, the pointer): the focus goes to the panel, the
+// first or last item, or the checked one, and comes back on close to where it
+// was. The pointer moves the focus as it goes over the items, so the pointer
+// and the arrow keys light one row, not two.
 
 import { RayElement, css, define } from "../../core/core.js";
 import { Floating, floatingStyles } from "../../core/floating.js";
@@ -49,6 +55,52 @@ export class RayMenu extends Floating {
       const item = e.target.closest?.("ray-menu-item");
       if (item && this.items.includes(item)) this._choose(item);
     });
+    // The pointer moves the focus (the lit row) as on a system menu; leaving
+    // an item, or over a disabled one, the panel keeps it and none is lit.
+    this.addEventListener("pointermove", (e) => {
+      if (!this.open || e.pointerType === "touch") return;
+      const item = e.target.closest?.("ray-menu-item");
+      const own = item && this.items.includes(item);
+      if (own && !item.disabled) {
+        if (document.activeElement !== item) item.focus({ preventScroll: true });
+      } else if (this._lit() && (own || (e.target.closest?.("ray-menu") === this && !this.trigger?.contains(e.target)))) {
+        // A disabled item, a label, a divider or the panel's padding (not a
+        // nested menu, nor the trigger).
+        this.panel.focus({ preventScroll: true });
+      }
+    });
+    this.addEventListener("pointerout", (e) => {
+      if (!this.open || e.pointerType === "touch") return;
+      const item = e.target.closest?.("ray-menu-item");
+      if (!item || !this.items.includes(item) || item.contains(e.relatedTarget)) return;
+      // Out of the menu: none lit (another row's pointermove lights it).
+      if (document.activeElement === item && !this.contains(e.relatedTarget)) this.panel.focus({ preventScroll: true });
+    });
+  }
+
+  /**
+   * Opens the menu at `where` from code, with or without a trigger: a point
+   * ({ x, y }, e.g. the pointer), an element or a DOMRect, for this opening
+   * only (the trigger and `anchor` place it again the next time). `focus`:
+   * "panel" (none lit, the default from a pointer), "first" (the default
+   * from the keyboard), "last" or "checked" (the first checked item, else
+   * the first). Already open, it moves there. On close the focus goes back
+   * to where it was.
+   */
+  openAt(where, { focus } = {}) {
+    if (where instanceof Element) this._at = () => where.getBoundingClientRect();
+    else if (where && typeof where.left === "number") this._at = () => where;
+    else if (where && typeof where.x === "number") {
+      const r = pointRect(where.x, where.y);
+      this._at = () => r;
+    } else this._at = null;
+    this._focusOnOpen = focus ?? (byKeyboard() ? "first" : "panel");
+    if (this.open) {
+      this.reposition();
+      this._focus(this._focusOnOpen);
+    } else {
+      this.open = true;
+    }
   }
 
   connectedCallback() {
@@ -153,6 +205,7 @@ export class RayMenu extends Floating {
   }
 
   anchorRect() {
+    if (this._at) return this._at();
     return this.context && this._point ? this._point : super.anchorRect();
   }
 
@@ -165,12 +218,27 @@ export class RayMenu extends Floating {
 
   toggled(open) {
     if (open) {
+      // Where the focus goes back on close (a menu opened from code, or a
+      // context menu, has no button to return to).
+      const before = deepActive();
+      if (before && !this.contains(before) && before !== document.body) this._returnTo = before;
       this._focus(this._focusOnOpen ?? "first");
     } else {
       this._point = null;
-      // Focus back to the trigger when it was inside the menu.
-      if (this.focusWasInside && !this.context) this.trigger?.focus();
+      this._at = null;
+      const back = this._returnTo;
+      this._returnTo = null;
+      // Focus back when it was inside the menu: to the trigger, else to
+      // where it was before it opened.
+      if (!this.focusWasInside) return;
+      const to = (!this.context && this.trigger) || (back?.isConnected ? back : null);
+      to?.focus({ preventScroll: true });
     }
+  }
+
+  // Whether one of its items has the focus.
+  _lit() {
+    return this.items.includes(document.activeElement);
   }
 
   _enabled() {
@@ -188,7 +256,8 @@ export class RayMenu extends Floating {
     }
     const current = items.indexOf(document.activeElement);
     let i;
-    if (which === "first") i = 0;
+    if (which === "checked") i = Math.max(0, items.findIndex((it) => it.checkable && it.checked));
+    else if (which === "first") i = 0;
     else if (which === "last") i = items.length - 1;
     else if (which === "next") i = current < 0 ? 0 : (current + 1) % items.length;
     else i = current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length;
@@ -240,8 +309,15 @@ export class RayMenu extends Floating {
       item.checked = true;
     }
     this.emit("ray-select", { value: item.value ?? item.textContent.trim(), item });
-    if (!this.keepOpen) this.open = false;
+    if (!this.keepOpen && !item.keepOpen) this.open = false;
   }
+}
+
+// The focused element, inside shadow roots too.
+function deepActive() {
+  let a = document.activeElement;
+  while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
+  return a;
 }
 
 // The text of an item without its left and right sections (icon, shortcut).
@@ -268,9 +344,10 @@ const itemStyles = css`
     user-select: none;
     outline: none;
   }
-  :host(:hover), :host(:focus-visible), :host(:focus) { background: var(--ray-accent); color: var(--ray-accent-foreground); }
+  /* The lit row is the focused one: the pointer moves the focus (ray-menu). */
+  :host(:focus) { background: var(--ray-accent); color: var(--ray-accent-foreground); }
   :host([color]) { color: var(--_light-color); }
-  :host([color]:hover), :host([color]:focus) { background: var(--_light); color: var(--_light-color); }
+  :host([color]:focus) { background: var(--_light); color: var(--_light-color); }
   :host([disabled]) { color: var(--ray-muted-foreground); background: transparent; cursor: not-allowed; opacity: 0.6; }
   .label { flex: 1; white-space: nowrap; }
   /* A checkbox or radio item keeps a column for its mark, checked or not. */
@@ -292,6 +369,7 @@ export class RayMenuItem extends RayElement {
     type: { type: String, reflect: true, default: "item" },
     checked: { type: Boolean, reflect: true },
     name: { type: String, reflect: true },
+    keepOpen: { type: Boolean, reflect: true },
   };
   static styles = [itemStyles];
   static template = `<span class="mark" part="mark" aria-hidden="true" data-ray-icon="ui.checked"></span><span class="section left" part="left-section"><slot name="left"></slot></span><span class="label" part="label"><slot></slot></span><span class="section right" part="right-section"><slot name="right"></slot></span>`;

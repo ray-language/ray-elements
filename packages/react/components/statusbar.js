@@ -5,11 +5,11 @@ import { createComponent } from "../create.js";
 
 export const RayStatusbar = /*#__PURE__*/ createComponent("ray-statusbar", {
   displayName: "RayStatusbar",
-  properties: ["variant", "size"],
-  events: {  },
+  properties: ["variant", "size", "overflow"],
+  events: { onRayOverflow: "ray-overflow" },
 });
 export const RayStatusbarItem = /*#__PURE__*/ createComponent("ray-statusbar-item", {
   displayName: "RayStatusbarItem",
-  properties: ["action", "color", "label"],
+  properties: ["action", "color", "label", "short", "priority"],
   events: {  },
 });

@@ -1946,7 +1946,7 @@ export interface RayMenuOwnProps {
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start";
   /** Opens on right click (contextmenu) over the trigger area, at the pointer. */
   context?: boolean;
-  /** Choosing an item does not close the menu. */
+  /** Choosing an item does not close the menu (a single item: keep-open on the ray-menu-item). */
   keepOpen?: boolean;
   /** With a native host (ray-elements/core/raylang.js in a std/ui window), opens as the system's menu: at the pointer on a desktop; on a phone (raylang 1.27.120+) at the point pressed (context) or under the trigger. Items and dividers (not labels, icons nor nested menus), checkable items with their mark; the same ray-select. Without a host, or when the call fails, the page's menu opens. */
   native?: boolean;
@@ -1980,6 +1980,8 @@ export interface RayMenuItemOwnProps {
   checked?: boolean;
   /** The group of a radio item: one checked per name in the menu. */
   name?: string;
+  /** Choosing this item does not close the menu (a checkbox among actions, say). */
+  keepOpen?: boolean;
 }
 export type RayMenuItemProps = RayMenuItemOwnProps & Omit<React.HTMLAttributes<Ray.RayMenuItem>, keyof RayMenuItemOwnProps> & { children?: React.ReactNode };
 /** <ray-menu-item> as a React component. */
@@ -2036,6 +2038,8 @@ export interface RayTooltipOwnProps {
   color?: string;
   /** Never shows. */
   disabled?: boolean;
+  /** One per page, with no child: the tooltip of every element with a title or data-tooltip attribute (data-tooltip wins; in open shadow roots too, not inside another ray-tooltip), on pointer hover and keyboard focus. Over an element its title is set aside, so the native tooltip does not show too, and put back on leaving; going from one to the next while it shows, the next shows at once. label and anchor follow the element. */
+  forTitles?: boolean;
   /** Shown. */
   open?: boolean;
   /** Gap to the anchor in px. */
@@ -2852,6 +2856,10 @@ export interface RayStatusbarOwnProps {
   variant?: "default" | "accent";
   /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
   size?: "xs" | "sm" | "md" | "lg";
+  /** When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring). */
+  overflow?: "menu" | "hide" | "none";
+  /** The items set aside changed (menu and hide); detail: { items }, in the order they went, empty when all fit again. */
+  onRayOverflow?: (event: CustomEvent<{ items: Ray.RayStatusbarItem[] }>) => void;
 }
 export type RayStatusbarProps = RayStatusbarOwnProps & Omit<React.HTMLAttributes<Ray.RayStatusbar>, keyof RayStatusbarOwnProps> & { children?: React.ReactNode };
 /** <ray-statusbar> as a React component. */
@@ -2864,6 +2872,10 @@ export interface RayStatusbarItemOwnProps {
   color?: string;
   /** Accessible name and tooltip (for icon-only or terse items). */
   label?: string;
+  /** A shorter text shown instead of the content when the bar has no room ("1:1" for "Line 1, Column 1"), before any item goes to the menu. */
+  short?: string;
+  /** The higher, the longer it stays in the bar when there is no room. */
+  priority?: number;
 }
 export type RayStatusbarItemProps = RayStatusbarItemOwnProps & Omit<React.HTMLAttributes<Ray.RayStatusbarItem>, keyof RayStatusbarItemOwnProps> & { children?: React.ReactNode };
 /** <ray-statusbar-item> as a React component. */

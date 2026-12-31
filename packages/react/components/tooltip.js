@@ -5,6 +5,6 @@ import { createComponent } from "../create.js";
 
 export const RayTooltip = /*#__PURE__*/ createComponent("ray-tooltip", {
   displayName: "RayTooltip",
-  properties: ["label", "placement", "openDelay", "closeDelay", "color", "disabled", "open", "offset"],
+  properties: ["label", "placement", "openDelay", "closeDelay", "color", "disabled", "forTitles", "open", "offset"],
   events: {  },
 });

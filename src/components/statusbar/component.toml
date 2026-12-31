@@ -1,9 +1,9 @@
 [component]
 name = "Status bar"
 category = "Layout"
-summary = "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons."
+summary = "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them)."
 files = ["statusbar.js"]
-requires = []
+requires = ["menu"]
 tags = ["ray-statusbar", "ray-statusbar-item"]
 
 [ray-statusbar]
@@ -23,6 +23,28 @@ values = ["xs", "sm", "md", "lg"]
 default = "sm"
 reflect = true
 description = "The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow."
+
+[ray-statusbar.properties.overflow]
+type = "string"
+values = ["menu", "hide", "none"]
+default = "menu"
+reflect = true
+description = "When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring)."
+
+[ray-statusbar.events.ray-overflow]
+description = "The items set aside changed (menu and hide); detail: { items }, in the order they went, empty when all fit again."
+detail = "{ items: RayStatusbarItem[] }"
+
+[ray-statusbar.members.overflowItems]
+ts = "readonly overflowItems: RayStatusbarItem[]"
+description = "The items set aside now."
+
+[ray-statusbar.members.fit]
+ts = "fit(): void"
+description = "Fits the items to the width on the next frame. It already runs on a resize and when an item's text, short, priority, hidden or label changes."
+
+[ray-statusbar.parts.more]
+description = "The … button of the overflow menu."
 
 [ray-statusbar.slots.default]
 description = "Items on the left."
@@ -47,6 +69,20 @@ description = "Text color (red for errors…)."
 [ray-statusbar-item.properties.label]
 type = "string"
 description = "Accessible name and tooltip (for icon-only or terse items)."
+
+[ray-statusbar-item.properties.short]
+type = "string"
+reflect = true
+description = "A shorter text shown instead of the content when the bar has no room (\"1:1\" for \"Line 1, Column 1\"), before any item goes to the menu."
+
+[ray-statusbar-item.properties.priority]
+type = "number"
+default = "0"
+reflect = true
+description = "The higher, the longer it stays in the bar when there is no room."
+
+[ray-statusbar-item.parts.short]
+description = "The short text."
 
 [ray-statusbar-item.slots.default]
 description = "Text."

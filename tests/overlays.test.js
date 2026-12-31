@@ -318,6 +318,62 @@ T.test("tooltip: describes its trigger, opens on focus, closes on Escape", async
   box.remove();
 });
 
+T.test("tooltip: for-titles serves every title and data-tooltip, without wrapping", async (T) => {
+  const box = await mount(`<ray-tooltip for-titles open-delay="0"></ray-tooltip>
+    <div style="position: fixed; top: 80px; left: 40px; display: flex; gap: 8px">
+      <button id="save" title="Save file">S</button>
+      <div id="row" title="A row"><span id="cell">cell</span></div>
+      <button id="data" data-tooltip="From data" title="ignored">D</button>
+      <span id="host"></span>
+      <span id="plain">plain</span>
+    </div>`);
+  const tip = box.querySelector("ray-tooltip");
+  const host = box.querySelector("#host");
+  host.attachShadow({ mode: "open" }).innerHTML = `<b id="inner" title="In a shadow root">i</b>`;
+  const $ = (id) => box.querySelector(`#${id}`);
+  const shown = () => tip.panel.matches(":popover-open");
+  const over = (el) => el.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, composed: true, pointerType: "mouse" }));
+  const out = (el, to) => el.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, composed: true, pointerType: "mouse", relatedTarget: to }));
+  over($("save"));
+  T.ok(await until(shown), "shows over a [title]");
+  T.eq(tip.panel.textContent, "Save file");
+  T.eq($("save").hasAttribute("title"), false, "its title is set aside: no native tooltip on top");
+  T.eq(tip.anchor, $("save"), "placed against it");
+  out($("save"), $("cell"));
+  over($("cell"));
+  T.eq(tip.open, true, "to the next one while it shows: at once");
+  T.eq($("save").getAttribute("title"), "Save file", "the title is back on leaving");
+  await T.settle();
+  T.eq(tip.panel.textContent, "A row", "a child's pointer counts as its titled parent");
+  T.eq(tip.anchor, $("row"));
+  out($("cell"), $("row"));
+  T.eq(tip.anchor, $("row"), "onto the parent itself: it stays");
+  out($("row"), $("plain"));
+  T.ok(await until(() => !shown()), "leaving to an element with no title: it hides");
+  T.eq($("row").getAttribute("title"), "A row");
+  over($("data"));
+  T.ok(await until(shown));
+  T.eq(tip.panel.textContent, "From data", "data-tooltip wins over title");
+  out($("data"), $("plain"));
+  T.ok(await until(() => !shown()));
+  over(host.shadowRoot.querySelector("#inner"));
+  T.ok(await until(shown), "in a shadow root too");
+  T.eq(tip.panel.textContent, "In a shadow root");
+  out(host.shadowRoot.querySelector("#inner"), $("plain"));
+  T.ok(await until(() => !shown()));
+  $("save").focus();
+  T.ok(await until(shown), "keyboard focus shows it");
+  T.eq($("save").getAttribute("title"), "Save file", "by focus the title stays (the accessible description)");
+  $("save").blur();
+  T.ok(await until(() => !shown()), "blur hides it");
+  tip.forTitles = false;
+  await T.settle();
+  over($("save"));
+  await wait(50);
+  T.eq(shown(), false, "without for-titles it no longer listens");
+  box.remove();
+});
+
 // --- menu -------------------------------------------------------------------
 
 T.test("menu: keyboard opens, moves, skips disabled, typeahead, selects", async (T) => {
@@ -461,6 +517,54 @@ T.test("menu: context mode opens at the pointer", async (T) => {
   const top = parseFloat(menu.panel.style.top);
   T.ok(Math.abs(left - (r.left + 50)) <= 1 && Math.abs(top - (r.top + 30 + 4)) <= 1, `at the pointer (${left},${top})`);
   menu.open = false;
+  box.remove();
+});
+
+T.test("menu: openAt from code, focus back, the pointer moves the focus, keep-open on an item", async (T) => {
+  const box = await mount(`<button id="origin" style="position: fixed; top: 40px; left: 300px">Row</button>
+  <ray-menu>
+    <ray-menu-item value="cut">Cut</ray-menu-item>
+    <ray-menu-item value="copy" type="checkbox" checked>Copy path</ray-menu-item>
+    <ray-menu-item value="pin" type="checkbox" keep-open>Pin</ray-menu-item>
+    <ray-menu-item value="gone" disabled>Gone</ray-menu-item>
+  </ray-menu>`);
+  const menu = box.querySelector("ray-menu");
+  const origin = box.querySelector("#origin");
+  const [cut, copy, pin, gone] = menu.items;
+  origin.focus();
+  menu.openAt({ x: 120, y: 80 }, { focus: "checked" });
+  await T.settle();
+  T.eq(menu.open, true, "opens with no trigger");
+  T.eq(document.activeElement, copy, "focus: checked lights the checked item");
+  T.ok(Math.abs(parseFloat(menu.panel.style.left) - 120) <= 1 && Math.abs(parseFloat(menu.panel.style.top) - 84) <= 1, `at the point (${menu.panel.style.left},${menu.panel.style.top})`);
+  // The pointer moves the focus; the arrows then move it on, one row lit.
+  const move = (el) => el.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, composed: true, pointerType: "mouse" }));
+  move(cut);
+  T.eq(document.activeElement, cut, "the pointer focuses the row under it");
+  key(cut, "ArrowDown");
+  T.eq(document.activeElement, copy);
+  const bg = (el) => getComputedStyle(el).backgroundColor;
+  T.ok(bg(cut) !== bg(copy), "the row under the still pointer is no longer lit");
+  move(gone);
+  T.eq(deepActive(), menu.panel, "over a disabled row none is lit");
+  // keep-open on one item only.
+  pin.click();
+  await T.settle();
+  T.eq(menu.open, true, "a keep-open item leaves it open");
+  T.eq(pin.checked, true);
+  cut.focus();
+  menu.open = false;
+  T.ok(await until(() => !menu.panel.matches(":popover-open")), "closes");
+  T.eq(document.activeElement, origin, "focus back to where it was");
+  // Beside an element, the first item from the option.
+  menu.openAt(origin, { focus: "first" });
+  await T.settle();
+  T.eq(document.activeElement, cut, "focus: first");
+  const r = origin.getBoundingClientRect();
+  T.ok(Math.abs(parseFloat(menu.panel.style.top) - (r.bottom + 4)) <= 1, `under the element (${menu.panel.style.top} vs ${r.bottom + 4})`);
+  cut.click();
+  T.ok(await until(() => !menu.panel.matches(":popover-open")), "an item without keep-open closes it");
+  T.eq(document.activeElement, origin, "and the focus comes back");
   box.remove();
 });
 
