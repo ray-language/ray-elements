@@ -58,7 +58,7 @@ Types:
 - `{ key: string | number; label?: string; description?: string; icon?: string | Node; children?: TreeNode[] | null; hasChildren?: boolean; disabled?: boolean; [field: string]: unknown }`: A node of ray-tree. children: an array, or null to ask for them with ray-load on opening (hasChildren: true does the same when children is left out). icon: a registered icon name, text or a Node. Other fields are the app's.
 - `{ id: string; label: string; icon?: string }`: A button of a row, shown on hover and on the cursor row (ray-row-action).
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.48.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.49.0.
 
 ## Example
 
