@@ -3190,14 +3190,28 @@ export declare class RayStack extends RayElement {
 }
 
 // --- Status bar (statusbar)
-/** <ray-statusbar> The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. */
+/** <ray-statusbar> The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them). */
 export declare class RayStatusbar extends RayElement {
   /** accent: the primary color (e.g. while debugging). */
   variant: "default" | "accent";
   /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
   size: "xs" | "sm" | "md" | "lg";
+  /** When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring). */
+  overflow: "menu" | "hide" | "none";
+  /** The items set aside now. */
+  readonly overflowItems: RayStatusbarItem[];
+  /** Fits the items to the width on the next frame. It already runs on a resize and when an item's text, short, priority, hidden or label changes. */
+  fit(): void;
+  addEventListener<K extends keyof RayStatusbarEventMap>(type: K, listener: (this: RayStatusbar, ev: RayStatusbarEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+  removeEventListener<K extends keyof RayStatusbarEventMap>(type: K, listener: (this: RayStatusbar, ev: RayStatusbarEventMap[K]) => unknown, options?: boolean | EventListenerOptions): void;
+  removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
 }
-/** <ray-statusbar-item> The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. */
+export interface RayStatusbarEventMap extends HTMLElementEventMap {
+  /** The items set aside changed (menu and hide); detail: { items }, in the order they went, empty when all fit again. */
+  "ray-overflow": CustomEvent<{ items: RayStatusbarItem[] }>;
+}
+/** <ray-statusbar-item> The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them). */
 export declare class RayStatusbarItem extends RayElement {
   /** A button (listen to click). */
   action: boolean | undefined;
@@ -3205,6 +3219,10 @@ export declare class RayStatusbarItem extends RayElement {
   color: string | undefined;
   /** Accessible name and tooltip (for icon-only or terse items). */
   label: string | undefined;
+  /** A shorter text shown instead of the content when the bar has no room ("1:1" for "Line 1, Column 1"), before any item goes to the menu. */
+  short: string | undefined;
+  /** The higher, the longer it stays in the bar when there is no room. */
+  priority: number;
 }
 
 // --- Theme toggle (theme-toggle)

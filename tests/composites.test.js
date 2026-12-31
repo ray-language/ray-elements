@@ -121,6 +121,69 @@ T.test("empty state and status bar", async (T) => {
   box.remove();
 });
 
+T.test("status bar: when the items do not fit, short texts first, then a … menu by priority", async (T) => {
+  const box = await mount(`<div style="width: 1400px"><ray-statusbar>
+      <ray-statusbar-item action id="branch" priority="5">main ↑2 ↓1</ray-statusbar-item>
+      <ray-statusbar-item action id="errors" priority="10" label="2 errors">✕ 2  ⚠ 5</ray-statusbar-item>
+      <ray-statusbar-item id="task">Indexing the project files…</ray-statusbar-item>
+      <ray-statusbar-item id="sel" short="12 sel">12 characters selected</ray-statusbar-item>
+      <ray-statusbar-item slot="right" id="pos" priority="10" short="1:1">Line 1, Column 1</ray-statusbar-item>
+      <ray-statusbar-item slot="right" id="spaces">Spaces: 4</ray-statusbar-item>
+      <ray-statusbar-item slot="right" id="enc">UTF-8</ray-statusbar-item>
+      <ray-statusbar-item slot="right" id="eol">LF</ray-statusbar-item>
+      <ray-statusbar-item slot="right" id="lang" action>Plain Text</ray-statusbar-item>
+      <ray-statusbar-item slot="right" id="bell" action label="Notifications">🔔</ray-statusbar-item>
+    </ray-statusbar></div>`);
+  const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const wrap = box.firstElementChild;
+  const bar = box.querySelector("ray-statusbar");
+  const $ = (id) => box.querySelector(`#${id}`);
+  const more = bar.shadowRoot.querySelector(".more");
+  let reported = null;
+  bar.addEventListener("ray-overflow", (e) => { reported = e.detail.items.map((el) => el.id); });
+  await frame();
+  T.eq(bar.overflowItems.length, 0, "wide: everything shows");
+  T.eq(more.hidden, true, "no … button");
+  wrap.style.width = "400px";
+  await frame();
+  await frame();
+  const aside = bar.overflowItems.map((el) => el.id);
+  T.ok(aside.length > 0, `some go to the menu (${aside})`);
+  T.eq(more.hidden, false, "the … button shows");
+  T.eq($("sel").hasAttribute("data-short"), true, "a short text first");
+  T.eq($("pos").hasAttribute("data-short"), true);
+  T.eq(aside.includes("errors") || aside.includes("pos"), false, "the highest priority stays");
+  T.eq(aside.slice(0, 3).join(), "sel,task,spaces", "on a tie, nearest the middle first, the sides in turn");
+  T.eq(JSON.stringify(reported), JSON.stringify(aside), "ray-overflow reports them");
+  // Nothing overlaps: the left side ends before the right one starts.
+  const parts = (n) => bar.shadowRoot.querySelector(`[part="${n}"]`).getBoundingClientRect();
+  T.ok(parts("left").right <= parts("right").left + 0.5, "no overlap");
+  T.ok(bar.scrollWidth <= bar.clientWidth + 1, "it fits");
+  // The menu: the items set aside, in the bar's order; an action one clicks it.
+  const menu = bar.shadowRoot.querySelector("ray-menu");
+  const entries = menu.items;
+  T.eq(entries.map((mi) => mi._source.id).join(), bar.overflowItems.filter(() => true).sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1)).map((el) => el.id).join(), "in the bar's order");
+  const lang = entries.find((mi) => mi._source.id === "lang");
+  if (lang) {
+    let clicked = 0;
+    $("lang").addEventListener("click", () => clicked++);
+    lang.click();
+    T.eq(clicked, 1, "choosing an action item clicks it");
+  }
+  wrap.style.width = "1400px";
+  await frame();
+  await frame();
+  T.eq(bar.overflowItems.length, 0, "wide again: all back");
+  T.eq($("sel").hasAttribute("data-short"), false, "and the full texts");
+  T.eq(JSON.stringify(reported), "[]");
+  bar.overflow = "none";
+  wrap.style.width = "400px";
+  await frame();
+  await frame();
+  T.eq(bar.overflowItems.length, 0, "overflow=none: nothing set aside");
+  box.remove();
+});
+
 T.test("status bar: size sets the height in small steps", async (T) => {
   const box = await mount(`<ray-statusbar><ray-statusbar-item>Ln 1</ray-statusbar-item></ray-statusbar>`);
   const bar = box.firstElementChild;

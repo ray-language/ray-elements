@@ -2851,6 +2851,10 @@ export interface RayStatusbarProps {
   variant?: "default" | "accent";
   /** The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow. */
   size?: "xs" | "sm" | "md" | "lg";
+  /** When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring). */
+  overflow?: "menu" | "hide" | "none";
+  /** The items set aside changed (menu and hide); detail: { items }, in the order they went, empty when all fit again. */
+  onRayOverflow?: (event: CustomEvent<{ items: Ray.RayStatusbarItem[] }>) => void;
 }
 /** <ray-statusbar> as a Vue component. */
 export declare const RayStatusbar: DefineComponent<RayStatusbarProps>;
@@ -2862,6 +2866,10 @@ export interface RayStatusbarItemProps {
   color?: string;
   /** Accessible name and tooltip (for icon-only or terse items). */
   label?: string;
+  /** A shorter text shown instead of the content when the bar has no room ("1:1" for "Line 1, Column 1"), before any item goes to the menu. */
+  short?: string;
+  /** The higher, the longer it stays in the bar when there is no room. */
+  priority?: number;
 }
 /** <ray-statusbar-item> as a Vue component. */
 export declare const RayStatusbarItem: DefineComponent<RayStatusbarItemProps>;

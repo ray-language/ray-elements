@@ -8785,7 +8785,7 @@
     },
     {
       "name": "ray-statusbar",
-      "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.",
+      "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them).",
       "attributes": [
         {
           "name": "variant",
@@ -8816,12 +8816,27 @@
               "name": "lg"
             }
           ]
+        },
+        {
+          "name": "overflow",
+          "description": "When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring).",
+          "values": [
+            {
+              "name": "menu"
+            },
+            {
+              "name": "hide"
+            },
+            {
+              "name": "none"
+            }
+          ]
         }
       ]
     },
     {
       "name": "ray-statusbar-item",
-      "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.",
+      "description": "The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them).",
       "attributes": [
         {
           "name": "action",
@@ -8835,6 +8850,14 @@
         {
           "name": "label",
           "description": "Accessible name and tooltip (for icon-only or terse items)."
+        },
+        {
+          "name": "short",
+          "description": "A shorter text shown instead of the content when the bar has no room (\"1:1\" for \"Line 1, Column 1\"), before any item goes to the menu."
+        },
+        {
+          "name": "priority",
+          "description": "The higher, the longer it stays in the bar when there is no room."
         }
       ]
     },

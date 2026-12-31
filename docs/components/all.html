@@ -6555,7 +6555,7 @@ hello from raylang
 </section>
 <section id="statusbar" class="component">
 <h2>Status bar</h2>
-<p class="summary">The bar at the bottom of an app window: items on the left and on the right; items with action are buttons.</p>
+<p class="summary">The bar at the bottom of an app window: items on the left and on the right; items with action are buttons. When they do not fit, the items with a short text show it, then the lowest priority go to a … menu (ray-overflow reports them).</p>
 <div class="example"><div style="display: grid; gap: 1rem">
   <ray-statusbar>
     <ray-statusbar-item action label="Branch main">⎇ main</ray-statusbar-item>
@@ -6590,25 +6590,38 @@ hello from raylang
     <ray-statusbar-item slot="right">lg · 32px</ray-statusbar-item>
   </ray-statusbar>
 </div>
+
+<div class="demo-caption">Not enough room: short texts first, then a … menu (drag the corner to narrow it)</div>
+<div style="resize: horizontal; overflow: hidden; width: 520px; max-width: 100%; min-width: 120px; border: 1px dashed var(--ray-border)">
+  <ray-statusbar>
+    <ray-statusbar-item action label="Branch main" priority="5">⎇ main</ray-statusbar-item>
+    <ray-statusbar-item action color="red" label="2 errors" priority="10">✕ 2</ray-statusbar-item>
+    <ray-statusbar-item>Indexing 1,204 files…</ray-statusbar-item>
+    <ray-statusbar-item slot="right" priority="10" short="12:5">Ln 12, Col 5</ray-statusbar-item>
+    <ray-statusbar-item slot="right" action short="⇥ 4">Spaces: 4</ray-statusbar-item>
+    <ray-statusbar-item slot="right" action>UTF-8</ray-statusbar-item>
+    <ray-statusbar-item slot="right" action>raylang</ray-statusbar-item>
+  </ray-statusbar>
+</div>
 </div>
 <details class="source" data-code-src="code/statusbar.html"><summary>Code</summary>
 <div class="source-switch"><ray-segmented-control size="xs" aria-label="Language" value="html" data-source-switch><option value="html">HTML</option><option value="react">React</option><option value="vue">Vue</option></ray-segmented-control></div>
 <div class="source-body"><p class="source-status"><a href="../code/statusbar.html">Open the code</a></p></div></details>
 <h3><code>&lt;ray-statusbar&gt;</code></h3>
-<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>accent</code></td><td><code>default</code></td><td>accent: the primary color (e.g. while debugging).</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td><code>xs</code> | <code>sm</code> | <code>md</code> | <code>lg</code></td><td><code>sm</code></td><td>The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>variant</code> <span class="reflects">reflects</span></td><td><code>default</code> | <code>accent</code></td><td><code>default</code></td><td>accent: the primary color (e.g. while debugging).</td></tr><tr><td><code>size</code></td><td><code>size</code> <span class="reflects">reflects</span></td><td><code>xs</code> | <code>sm</code> | <code>md</code> | <code>lg</code></td><td><code>sm</code></td><td>The bar's height, in small steps: xs 22px (a dense editor), sm 24px, md 28px, lg 32px (a touch-friendly app; a larger text). The items' padding and icons follow.</td></tr><tr><td><code>overflow</code></td><td><code>overflow</code> <span class="reflects">reflects</span></td><td><code>menu</code> | <code>hide</code> | <code>none</code></td><td><code>menu</code></td><td>When the items do not fit: menu, the items with a short text show it, then the items go, the lowest priority first (on a tie, the nearest the middle, the sides in turn), to a … menu at the end of the left side, where choosing an action item clicks it; hide, the same with no menu (the app shows them its way, from ray-overflow); none, they shrink as before (no measuring).</td></tr></tbody></table></div>
 
-
+<div class="api"><table><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td><code>ray-overflow</code></td><td>The items set aside changed (menu and hide); detail: { items }, in the order they went, empty when all fit again.</td></tr></tbody></table></div>
 <div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>Items on the left.</td></tr><tr><td><code>right</code></td><td>Items on the right.</td></tr></tbody></table></div>
-
+<div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>more</code></td><td>The … button of the overflow menu.</td></tr></tbody></table></div>
 <h3><code>&lt;ray-statusbar-item&gt;</code></h3>
-<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>action</code></td><td><code>action</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>A button (listen to click).</td></tr><tr><td><code>color</code></td><td><code>color</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Text color (red for errors…).</td></tr><tr><td><code>label</code></td><td><code>label</code></td><td>string</td><td></td><td>Accessible name and tooltip (for icon-only or terse items).</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>action</code></td><td><code>action</code> <span class="reflects">reflects</span></td><td>boolean</td><td></td><td>A button (listen to click).</td></tr><tr><td><code>color</code></td><td><code>color</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>Text color (red for errors…).</td></tr><tr><td><code>label</code></td><td><code>label</code></td><td>string</td><td></td><td>Accessible name and tooltip (for icon-only or terse items).</td></tr><tr><td><code>short</code></td><td><code>short</code> <span class="reflects">reflects</span></td><td>string</td><td></td><td>A shorter text shown instead of the content when the bar has no room (&quot;1:1&quot; for &quot;Line 1, Column 1&quot;), before any item goes to the menu.</td></tr><tr><td><code>priority</code></td><td><code>priority</code> <span class="reflects">reflects</span></td><td>number</td><td><code>0</code></td><td>The higher, the longer it stays in the bar when there is no room.</td></tr></tbody></table></div>
 
 
 <div class="api"><table><thead><tr><th>Slot</th><th>Description</th></tr></thead><tbody><tr><td>(default)</td><td>Text.</td></tr><tr><td><code>icon</code></td><td>Icon.</td></tr></tbody></table></div>
-
+<div class="api"><table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>short</code></td><td>The short text.</td></tr></tbody></table></div>
 <h3 id="statusbar-texts">Texts</h3>
 <p class="note">What it writes itself, in English; <code>setStrings()</code> translates them (Getting started: Languages).</p>
-<div class="api"><table><thead><tr><th>Key</th><th>English</th></tr></thead><tbody><tr><td><code>statusbar.label</code></td><td>Status bar</td></tr></tbody></table></div>
+<div class="api"><table><thead><tr><th>Key</th><th>English</th></tr></thead><tbody><tr><td><code>statusbar.label</code></td><td>Status bar</td></tr><tr><td><code>statusbar.more</code></td><td>More</td></tr></tbody></table></div>
 </section>
 <section id="theme-toggle" class="component">
 <h2>Theme toggle</h2>
