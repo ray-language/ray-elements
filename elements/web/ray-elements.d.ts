@@ -2253,7 +2253,7 @@ export interface RayPopoverEventMap extends HTMLElementEventMap {
 }
 
 // --- Tooltip (tooltip)
-/** <ray-tooltip> A short hint on hover and focus of its child; the label also becomes the child's accessible description. */
+/** <ray-tooltip> A short hint on hover and focus of its child; the label also becomes the child's accessible description. With for-titles, one per page with no child, it is the tooltip of every element with a title or data-tooltip attribute, with no wrapping. */
 export declare class RayTooltip extends Floating {
   /** Tooltip text. */
   label: string | undefined;
@@ -2267,6 +2267,8 @@ export declare class RayTooltip extends Floating {
   color: string | undefined;
   /** Never shows. */
   disabled: boolean | undefined;
+  /** One per page, with no child: the tooltip of every element with a title or data-tooltip attribute (data-tooltip wins; in open shadow roots too, not inside another ray-tooltip), on pointer hover and keyboard focus. Over an element its title is set aside, so the native tooltip does not show too, and put back on leaving; going from one to the next while it shows, the next shows at once. label and anchor follow the element. */
+  forTitles: boolean | undefined;
   /** Opens it. */
   show(): void;
   /** Closes it. */

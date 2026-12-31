@@ -7,6 +7,15 @@ change the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ray-tooltip`: `for-titles`, once per page with no child, makes it the
+  tooltip of every element with a `title` or `data-tooltip` attribute (in
+  open shadow roots too), on hover and keyboard focus, so a finished
+  interface gets it without wrapping each element. Over an element its
+  title is set aside, so the native tooltip does not show too; from one to
+  the next while it shows, the next shows at once.
+
 ## [0.47.0] - 2026-12-30
 
 ### Added
