@@ -54,6 +54,7 @@ export { RayBadge } from "./components/badge.js";
 export { RayBlockquote } from "./components/blockquote.js";
 export { RayCarousel } from "./components/carousel.js";
 export { RayCode } from "./components/code.js";
+export { RayDataGrid } from "./components/data-grid.js";
 export { RayIcon } from "./components/icon.js";
 export { RayIndicator } from "./components/indicator.js";
 export { RayKbd } from "./components/kbd.js";

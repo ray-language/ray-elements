@@ -6521,6 +6521,42 @@
       ]
     },
     {
+      "name": "ray-data-grid",
+      "description": "A data sheet (SQL results, a CSV, SQLite tables) as the WAI-ARIA grid, from columns and rows: a cell cursor (arrows, Home/End, ⌘/Ctrl+Home/End, Page Up/Down), ray-cell-activate and ray-cell-menu with the row and the column, ⌘/Ctrl+C copies the cell; a page of a total (row-offset, total: aria-rowcount, aria-rowindex), row numbers and frozen columns on the left, NULL apart from the empty string. Only the rows in view are rendered when it has a height. For a plain table of records, ray-table.",
+      "attributes": [
+        {
+          "name": "row-offset",
+          "description": "The index of the first row in the whole result: aria-rowindex and the row numbers start after it."
+        },
+        {
+          "name": "total",
+          "description": "How many rows the whole result has (aria-rowcount), when rows is a page of it."
+        },
+        {
+          "name": "row-numbers",
+          "description": "A column of row numbers on the left (row-offset + 1…), frozen.",
+          "valueSet": "v"
+        },
+        {
+          "name": "manual-sort",
+          "description": "Do not sort here (a page of a larger result: sort in the query): listen to ray-sort and pass sorted rows.",
+          "valueSet": "v"
+        },
+        {
+          "name": "null-label",
+          "description": "What a null or undefined value shows, dimmed (an empty string stays empty)."
+        },
+        {
+          "name": "label",
+          "description": "Accessible name."
+        },
+        {
+          "name": "empty-label",
+          "description": "Text without rows."
+        }
+      ]
+    },
+    {
       "name": "ray-icon",
       "description": "setIcons({ name: '<svg…>' }) replaces or adds icons; it and iconNames(), iconAliases() and getIcon() come from @raylang/elements/core (import { setIcons } from \"@raylang/elements/core\"), not from this subpath, which only defines the element. setIcons() takes SVG markup or an SVGElement, drawn with currentColor; iconNames() lists them. An icon may have a filled version for a state (filled; \"<name>:filled\" in setIcons; iconNames({ filled: true }) lists them). The components draw roles (\"ui.close\", \"ui.remove\", \"ui.expand\"…; iconAliases()), each its glyph until the app registers the role: setIcons({ \"ui.remove\": … }) changes only the chips' ×. Sizes follow the font unless size; --ray-icon-size and --ray-icon-stroke tune the whole system.",
       "attributes": [

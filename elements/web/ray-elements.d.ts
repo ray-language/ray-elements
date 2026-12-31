@@ -2508,6 +2508,55 @@ export interface RayCodeEventMap extends HTMLElementEventMap {
   "ray-copy": CustomEvent<{ code: string }>;
 }
 
+// --- Data grid (data-grid)
+/** A column of ray-data-grid. width: px or any CSS length (default 10rem). frozen: stays on the left while scrolling sideways (a leading run of frozen columns). format: the text of a value that is not null (render: the whole cell, any value). */
+export type DataGridColumn = { key: string; label?: string; width?: number | string; align?: "left" | "center" | "right"; frozen?: boolean; sortable?: boolean; part?: string; format?: (value: unknown, row: any) => string; render?: (row: any, rowIndex: number) => string | number | Node | null | undefined; sort?: (a: any, b: any) => number };
+/** A cell in the events of ray-data-grid: the row object, its index in rows, its index in the whole result (row-offset + index), the column's key and the value. */
+export type DataGridCell = { row: any; index: number; rowIndex: number; column: string; value: unknown };
+/** <ray-data-grid> A data sheet (SQL results, a CSV, SQLite tables) as the WAI-ARIA grid, from columns and rows: a cell cursor (arrows, Home/End, ⌘/Ctrl+Home/End, Page Up/Down), ray-cell-activate and ray-cell-menu with the row and the column, ⌘/Ctrl+C copies the cell; a page of a total (row-offset, total: aria-rowcount, aria-rowindex), row numbers and frozen columns on the left, NULL apart from the empty string. Only the rows in view are rendered when it has a height. For a plain table of records, ray-table. */
+export declare class RayDataGrid extends RayElement {
+  /** The columns. */
+  columns: DataGridColumn[] | undefined;
+  /** The rows shown (objects): a whole result, or a page of one (row-offset, total). */
+  rows: any[] | undefined;
+  /** The index of the first row in the whole result: aria-rowindex and the row numbers start after it. */
+  rowOffset: number;
+  /** How many rows the whole result has (aria-rowcount), when rows is a page of it. */
+  total: number | undefined;
+  /** A column of row numbers on the left (row-offset + 1…), frozen. */
+  rowNumbers: boolean | undefined;
+  /** The cursor cell: an index in the rows as shown and a column key; it follows the user. */
+  cursor: { row: number; column: string } | null;
+  /** The sort; set it, or let a click on a sortable header change it. */
+  sort: { key: string; direction: "asc" | "desc" } | null;
+  /** Do not sort here (a page of a larger result: sort in the query): listen to ray-sort and pass sorted rows. */
+  manualSort: boolean | undefined;
+  /** What a null or undefined value shows, dimmed (an empty string stays empty). */
+  nullLabel: string;
+  /** Accessible name. */
+  label: string | undefined;
+  /** Text without rows. */
+  emptyLabel: string | undefined;
+  /** The rows in display order (sorted unless manual-sort). */
+  readonly displayRows: any[];
+  addEventListener<K extends keyof RayDataGridEventMap>(type: K, listener: (this: RayDataGrid, ev: RayDataGridEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+  removeEventListener<K extends keyof RayDataGridEventMap>(type: K, listener: (this: RayDataGrid, ev: RayDataGridEventMap[K]) => unknown, options?: boolean | EventListenerOptions): void;
+  removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+}
+export interface RayDataGridEventMap extends HTMLElementEventMap {
+  /** The cursor moved to another cell; detail: the cell. */
+  "ray-cursor": CustomEvent<DataGridCell>;
+  /** Enter, F2 or a double click on a cell (open an editor, show the value); detail: the cell. */
+  "ray-cell-activate": CustomEvent<DataGridCell>;
+  /** A right click, Shift+F10 or the menu key on a cell; detail: the cell and { x, y }, the point for menu.openAt({ x, y }). */
+  "ray-cell-menu": CustomEvent<DataGridCell & { x: number; y: number }>;
+  /** ⌘/Ctrl+C copied the cursor cell; detail: the cell and { text } (null copies as empty). */
+  "ray-copy": CustomEvent<DataGridCell & { text: string }>;
+  /** A header changed the sort; detail: { key, direction } (direction null: unsorted). */
+  "ray-sort": CustomEvent<{ key: string; direction: "asc" | "desc" | null }>;
+}
+
 // --- Icon (icon)
 /** An icon name: one of the default set, or any name an app registers with setIcons(). */
 export type IconName = "close" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-right" | "chevron-left" | "chevrons-left" | "chevrons-right" | "search" | "arrow-up-right" | "arrow-down-right" | "sun" | "moon" | "monitor" | "user" | "info" | "circle-check" | "alert-triangle" | "circle-x" | "menu" | "more-horizontal" | "file" | "folder" | "pause" | "play" | "terminal" | "calendar" | "image" | "download" | "eye" | "eye-off" | "bell" | "copy" | "quote" | "pipette" | "star" | "upload" | "share" | "paperclip" | "panel-left" | "settings" | "home" | "arrow-left" | "message-circle" | "camera" | "trash" | "none" | (string & {});
@@ -3387,6 +3436,7 @@ declare global {
     "ray-blockquote": RayBlockquote;
     "ray-carousel": RayCarousel;
     "ray-code": RayCode;
+    "ray-data-grid": RayDataGrid;
     "ray-icon": RayIcon;
     "ray-indicator": RayIndicator;
     "ray-kbd": RayKbd;

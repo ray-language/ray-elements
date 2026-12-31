@@ -1,0 +1,38 @@
+<pre class="code" data-source="html"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-data-grid</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-grid&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Query result&quot;</span> <span class="tk-attr">row-numbers</span> <span class="tk-attr">style</span>=<span class="tk-string">&quot;height: 18rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); overflow: hidden&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-data-grid</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;module&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-keyword">const</span> grid = document.getElementById(<span class="tk-string">&quot;demo-grid&quot;</span>);
+  <span class="tk-keyword">const</span> cities = [<span class="tk-string">&quot;Lima&quot;</span>, <span class="tk-string">&quot;Quito&quot;</span>, <span class="tk-string">&quot;Bogotá&quot;</span>, <span class="tk-string">&quot;Santiago&quot;</span>, <span class="tk-string">&quot;Montevideo&quot;</span>, <span class="tk-keyword">null</span>, <span class="tk-string">&quot;&quot;</span>];
+  grid.columns = [
+    { key: <span class="tk-string">&quot;id&quot;</span>, label: <span class="tk-string">&quot;id&quot;</span>, width: <span class="tk-number">72</span>, align: <span class="tk-string">&quot;right&quot;</span>, frozen: <span class="tk-keyword">true</span>, sortable: <span class="tk-keyword">true</span> },
+    { key: <span class="tk-string">&quot;name&quot;</span>, label: <span class="tk-string">&quot;name&quot;</span>, width: <span class="tk-number">180</span>, sortable: <span class="tk-keyword">true</span> },
+    { key: <span class="tk-string">&quot;city&quot;</span>, label: <span class="tk-string">&quot;city&quot;</span>, width: <span class="tk-number">140</span>, sortable: <span class="tk-keyword">true</span> },
+    { key: <span class="tk-string">&quot;amount&quot;</span>, label: <span class="tk-string">&quot;amount&quot;</span>, width: <span class="tk-number">120</span>, align: <span class="tk-string">&quot;right&quot;</span>, format: (v) =&gt; v.toFixed(<span class="tk-number">2</span>) },
+    { key: <span class="tk-string">&quot;created&quot;</span>, label: <span class="tk-string">&quot;created_at&quot;</span>, width: <span class="tk-number">200</span> },
+    { key: <span class="tk-string">&quot;note&quot;</span>, label: <span class="tk-string">&quot;note&quot;</span>, width: <span class="tk-number">260</span> },
+  ];
+  grid.rows = Array.<span class="tk-keyword">from</span>({ length: <span class="tk-number">2000</span> }, (_, i) =&gt; ({
+    id: i + <span class="tk-number">1</span>,
+    name: <span class="tk-string">`customer ${i + 1}`</span>,
+    city: cities[i % cities.length],
+    amount: (i * <span class="tk-number">37.5</span>) % <span class="tk-number">1000</span>,
+    created: <span class="tk-keyword">new</span> Date(Date.UTC(<span class="tk-number">2026</span>, <span class="tk-number">0</span>, <span class="tk-number">1</span> + (i % <span class="tk-number">365</span>))).toISOString(),
+    note: i % <span class="tk-number">5</span> ? <span class="tk-keyword">null</span> : <span class="tk-string">&quot;follow up&quot;</span>,
+  }));
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">script</span><span class="tk-punctuation">&gt;</span></code></pre>
+<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> <span class="tk-keyword">type</span> { CSSProperties } <span class="tk-keyword">from</span> <span class="tk-string">&quot;react&quot;</span>;
+<span class="tk-keyword">import</span> { RayDataGrid } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
+
+<span class="tk-comment">// The live example's &lt;script&gt;/&lt;style&gt; is left out: pass data as props</span>
+<span class="tk-comment">// and listen with the on* handlers (onRayCursor, onRayCellActivate, onRayCellMenu…).</span>
+<span class="tk-keyword">export</span> <span class="tk-keyword">function</span> DataGridExample() {
+  <span class="tk-keyword">return</span> (
+    &lt;&gt;
+      &lt;RayDataGrid id=<span class="tk-string">&quot;demo-grid&quot;</span> label=<span class="tk-string">&quot;Query result&quot;</span> rowNumbers style={{ height: <span class="tk-string">&quot;18rem&quot;</span>, border: <span class="tk-string">&quot;1px solid var(--ray-border)&quot;</span>, borderRadius: <span class="tk-string">&quot;var(--ray-radius-md)&quot;</span>, overflow: <span class="tk-string">&quot;hidden&quot;</span> } <span class="tk-keyword">as</span> CSSProperties} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<pre class="code" data-source="vue" hidden><code><span class="tk-comment">&lt;!-- app.use(RayElements) (from &quot;@raylang/vue&quot;) registers the components. --&gt;</span>
+<span class="tk-comment">&lt;!-- The live example's &lt;script&gt;/&lt;style&gt; is left out: bind data with :prop and listen with @event. --&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayDataGrid</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-grid&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Query result&quot;</span> <span class="tk-attr">row-numbers</span> <span class="tk-attr">style</span>=<span class="tk-string">&quot;height: 18rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); overflow: hidden&quot;</span> /<span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span></code></pre>

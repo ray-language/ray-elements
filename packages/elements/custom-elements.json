@@ -19576,6 +19576,275 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/data-grid/data-grid.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RayDataGrid",
+          "tagName": "ray-data-grid",
+          "customElement": true,
+          "description": "A data sheet (SQL results, a CSV, SQLite tables) as the WAI-ARIA grid, from columns and rows: a cell cursor (arrows, Home/End, ⌘/Ctrl+Home/End, Page Up/Down), ray-cell-activate and ray-cell-menu with the row and the column, ⌘/Ctrl+C copies the cell; a page of a total (row-offset, total: aria-rowcount, aria-rowindex), row numbers and frozen columns on the left, NULL apart from the empty string. Only the rows in view are rendered when it has a height. For a plain table of records, ray-table.",
+          "superclass": {
+            "name": "RayElement"
+          },
+          "attributes": [
+            {
+              "name": "row-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "The index of the first row in the whole result: aria-rowindex and the row numbers start after it.",
+              "fieldName": "rowOffset",
+              "default": "0"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many rows the whole result has (aria-rowcount), when rows is a page of it.",
+              "fieldName": "total"
+            },
+            {
+              "name": "row-numbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A column of row numbers on the left (row-offset + 1…), frozen.",
+              "fieldName": "rowNumbers"
+            },
+            {
+              "name": "manual-sort",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not sort here (a page of a larger result: sort in the query): listen to ray-sort and pass sorted rows.",
+              "fieldName": "manualSort"
+            },
+            {
+              "name": "null-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What a null or undefined value shows, dimmed (an empty string stays empty).",
+              "fieldName": "nullLabel",
+              "default": "NULL"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "fieldName": "label"
+            },
+            {
+              "name": "empty-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text without rows.",
+              "fieldName": "emptyLabel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "DataGridColumn[]"
+              },
+              "description": "The columns."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "any[]"
+              },
+              "description": "The rows shown (objects): a whole result, or a page of one (row-offset, total)."
+            },
+            {
+              "kind": "field",
+              "name": "rowOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "The index of the first row in the whole result: aria-rowindex and the row numbers start after it.",
+              "attribute": "row-offset",
+              "reflects": false,
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many rows the whole result has (aria-rowcount), when rows is a page of it.",
+              "attribute": "total",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "rowNumbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A column of row numbers on the left (row-offset + 1…), frozen.",
+              "attribute": "row-numbers",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "cursor",
+              "type": {
+                "text": "{ row: number; column: string } | null"
+              },
+              "description": "The cursor cell: an index in the rows as shown and a column key; it follows the user."
+            },
+            {
+              "kind": "field",
+              "name": "sort",
+              "type": {
+                "text": "{ key: string; direction: \"asc\" | \"desc\" } | null"
+              },
+              "description": "The sort; set it, or let a click on a sortable header change it."
+            },
+            {
+              "kind": "field",
+              "name": "manualSort",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not sort here (a page of a larger result: sort in the query): listen to ray-sort and pass sorted rows.",
+              "attribute": "manual-sort",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "nullLabel",
+              "type": {
+                "text": "string"
+              },
+              "description": "What a null or undefined value shows, dimmed (an empty string stays empty).",
+              "attribute": "null-label",
+              "reflects": false,
+              "default": "NULL"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "attribute": "label",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text without rows.",
+              "attribute": "empty-label",
+              "reflects": false
+            },
+            {
+              "kind": "field",
+              "name": "displayRows",
+              "description": "The rows in display order (sorted unless manual-sort)."
+            }
+          ],
+          "events": [
+            {
+              "name": "ray-cursor",
+              "type": {
+                "text": "CustomEvent<DataGridCell>"
+              },
+              "description": "The cursor moved to another cell; detail: the cell."
+            },
+            {
+              "name": "ray-cell-activate",
+              "type": {
+                "text": "CustomEvent<DataGridCell>"
+              },
+              "description": "Enter, F2 or a double click on a cell (open an editor, show the value); detail: the cell."
+            },
+            {
+              "name": "ray-cell-menu",
+              "type": {
+                "text": "CustomEvent<DataGridCell & { x: number; y: number }>"
+              },
+              "description": "A right click, Shift+F10 or the menu key on a cell; detail: the cell and { x, y }, the point for menu.openAt({ x, y })."
+            },
+            {
+              "name": "ray-copy",
+              "type": {
+                "text": "CustomEvent<DataGridCell & { text: string }>"
+              },
+              "description": "⌘/Ctrl+C copied the cursor cell; detail: the cell and { text } (null copies as empty)."
+            },
+            {
+              "name": "ray-sort",
+              "type": {
+                "text": "CustomEvent<{ key: string; direction: \"asc\" | \"desc\" | null }>"
+              },
+              "description": "A header changed the sort; detail: { key, direction } (direction null: unsorted)."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "grid",
+              "description": "The scroller (role grid): give the ray-data-grid a height, so only the rows in view are rendered."
+            },
+            {
+              "name": "head",
+              "description": "The header row."
+            },
+            {
+              "name": "th",
+              "description": "Every header cell (also named by its column's part)."
+            },
+            {
+              "name": "row",
+              "description": "Every row; its height is --ray-data-grid-row-height (1.75rem)."
+            },
+            {
+              "name": "td",
+              "description": "Every cell (also named by its column's part)."
+            },
+            {
+              "name": "number",
+              "description": "A row number."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "RayDataGrid",
+          "declaration": {
+            "name": "RayDataGrid",
+            "module": "components/data-grid/data-grid.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ray-data-grid",
+          "declaration": {
+            "name": "RayDataGrid",
+            "module": "components/data-grid/data-grid.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/icon/icon.js",
       "declarations": [
         {

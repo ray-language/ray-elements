@@ -1,0 +1,21 @@
+<ray-data-grid id="demo-grid" label="Query result" row-numbers style="height: 18rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); overflow: hidden"></ray-data-grid>
+<script type="module">
+  const grid = document.getElementById("demo-grid");
+  const cities = ["Lima", "Quito", "Bogotá", "Santiago", "Montevideo", null, ""];
+  grid.columns = [
+    { key: "id", label: "id", width: 72, align: "right", frozen: true, sortable: true },
+    { key: "name", label: "name", width: 180, sortable: true },
+    { key: "city", label: "city", width: 140, sortable: true },
+    { key: "amount", label: "amount", width: 120, align: "right", format: (v) => v.toFixed(2) },
+    { key: "created", label: "created_at", width: 200 },
+    { key: "note", label: "note", width: 260 },
+  ];
+  grid.rows = Array.from({ length: 2000 }, (_, i) => ({
+    id: i + 1,
+    name: `customer ${i + 1}`,
+    city: cities[i % cities.length],
+    amount: (i * 37.5) % 1000,
+    created: new Date(Date.UTC(2026, 0, 1 + (i % 365))).toISOString(),
+    note: i % 5 ? null : "follow up",
+  }));
+</script>

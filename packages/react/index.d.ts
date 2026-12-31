@@ -2249,6 +2249,44 @@ export type RayCodeProps = RayCodeOwnProps & Omit<React.HTMLAttributes<Ray.RayCo
 /** <ray-code> as a React component. */
 export declare const RayCode: React.ForwardRefExoticComponent<RayCodeProps & React.RefAttributes<Ray.RayCode>>;
 
+export interface RayDataGridOwnProps {
+  /** The columns. */
+  columns?: Ray.DataGridColumn[];
+  /** The rows shown (objects): a whole result, or a page of one (row-offset, total). */
+  rows?: any[];
+  /** The index of the first row in the whole result: aria-rowindex and the row numbers start after it. */
+  rowOffset?: number;
+  /** How many rows the whole result has (aria-rowcount), when rows is a page of it. */
+  total?: number;
+  /** A column of row numbers on the left (row-offset + 1…), frozen. */
+  rowNumbers?: boolean;
+  /** The cursor cell: an index in the rows as shown and a column key; it follows the user. */
+  cursor?: { row: number; column: string } | null;
+  /** The sort; set it, or let a click on a sortable header change it. */
+  sort?: { key: string; direction: "asc" | "desc" } | null;
+  /** Do not sort here (a page of a larger result: sort in the query): listen to ray-sort and pass sorted rows. */
+  manualSort?: boolean;
+  /** What a null or undefined value shows, dimmed (an empty string stays empty). */
+  nullLabel?: string;
+  /** Accessible name. */
+  label?: string;
+  /** Text without rows. */
+  emptyLabel?: string;
+  /** The cursor moved to another cell; detail: the cell. */
+  onRayCursor?: (event: CustomEvent<Ray.DataGridCell>) => void;
+  /** Enter, F2 or a double click on a cell (open an editor, show the value); detail: the cell. */
+  onRayCellActivate?: (event: CustomEvent<Ray.DataGridCell>) => void;
+  /** A right click, Shift+F10 or the menu key on a cell; detail: the cell and { x, y }, the point for menu.openAt({ x, y }). */
+  onRayCellMenu?: (event: CustomEvent<Ray.DataGridCell & { x: number; y: number }>) => void;
+  /** ⌘/Ctrl+C copied the cursor cell; detail: the cell and { text } (null copies as empty). */
+  onRayCopy?: (event: CustomEvent<Ray.DataGridCell & { text: string }>) => void;
+  /** A header changed the sort; detail: { key, direction } (direction null: unsorted). */
+  onRaySort?: (event: CustomEvent<{ key: string; direction: "asc" | "desc" | null }>) => void;
+}
+export type RayDataGridProps = RayDataGridOwnProps & Omit<React.HTMLAttributes<Ray.RayDataGrid>, keyof RayDataGridOwnProps> & { children?: React.ReactNode };
+/** <ray-data-grid> as a React component. */
+export declare const RayDataGrid: React.ForwardRefExoticComponent<RayDataGridProps & React.RefAttributes<Ray.RayDataGrid>>;
+
 export interface RayIconOwnProps {
   /** Registered icon name (iconNames()); "none" draws nothing, a blank that keeps the alignment (a menu item without its check). */
   name?: Ray.IconName;
