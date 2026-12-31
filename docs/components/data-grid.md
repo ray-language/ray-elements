@@ -51,7 +51,7 @@ Texts (`setStrings`; English):
 - `data-grid.null`: NULL
 - `data-grid.row-number`: Row
 
-Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.48.0.
+Shared rules (loading, slots, forms, events, theme, React and Vue): https://elements.raylang.dev/llms.txt. This page describes ray-elements 0.49.0.
 
 ## Example
 

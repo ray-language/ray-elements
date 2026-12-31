@@ -7,6 +7,8 @@ change the API.
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-31
+
 ### Added
 
 - `ray-command-palette` as a picker (themes, files, symbols): `filter`
