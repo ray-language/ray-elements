@@ -2755,6 +2755,65 @@ export declare class RayTimelineItem extends RayElement {
   lineVariant: "solid" | "dashed" | "dotted";
 }
 
+// --- Tree (tree)
+/** A node of ray-tree. children: an array, or null to ask for them with ray-load on opening (hasChildren: true does the same when children is left out). icon: a registered icon name, text or a Node. Other fields are the app's. */
+export type TreeNode = { key: string | number; label?: string; description?: string; icon?: string | Node; children?: TreeNode[] | null; hasChildren?: boolean; disabled?: boolean; [field: string]: unknown };
+/** A button of a row, shown on hover and on the cursor row (ray-row-action). */
+export type TreeAction = { id: string; label: string; icon?: string };
+/** <ray-tree> Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu. */
+export declare class RayTree extends RayElement {
+  /** The top-level nodes. Assign a new array when the data changes (what is open, selected and the cursor are kept by key), or change nodes in place and call refresh(). */
+  items: TreeNode[] | undefined;
+  /** The keys of the open nodes; it follows the user. */
+  expanded: Array<string | number> | undefined;
+  /** The selected key (selection=single) or keys (multiple); it follows the user. */
+  selected: string | number | Array<string | number> | null;
+  /** The key of the cursor row (the tree's aria-activedescendant); it follows the user. */
+  active: string | number | undefined;
+  /** single: the cursor selects as it moves; multiple: Space and ⌘/Ctrl+click toggle, Shift extends; none: no selection, only the cursor and ray-activate. */
+  selection: "single" | "multiple" | "none";
+  /** Accessible name. */
+  label: string | undefined;
+  /** The content of a row instead of label and description: text or a Node (return null for the default). Called for the rows in view, again when they come back into view. */
+  render: ((node: TreeNode, row: { key: string | number; level: number; open: boolean }) => string | Node | null | undefined) | null;
+  /** The buttons of a row (new file, delete…), shown on hover and on the cursor row. */
+  actions: ((node: TreeNode) => TreeAction[]) | null;
+  /** Opens a node (ray-load when its children are null). */
+  expand(key: string | number): void;
+  /** Closes a node. */
+  collapse(key: string | number): void;
+  /** Opens or closes a node. */
+  toggle(key: string | number): void;
+  /** Opens the parents of a node, puts the cursor on it and scrolls it into view. */
+  reveal(key: string | number): void;
+  /** The children of a node: the answer to ray-load, or new ones; null forgets them, so the next opening asks again. */
+  setChildren(key: string | number, children: TreeNode[] | null): void;
+  /** Renders the rows again, after changing nodes in place. */
+  refresh(): void;
+  /** The node of a key, if the tree has seen it. */
+  node(key: string | number): TreeNode | undefined;
+  /** The keys of the visible rows (under open parents), in order. */
+  readonly visibleKeys: Array<string | number>;
+  addEventListener<K extends keyof RayTreeEventMap>(type: K, listener: (this: RayTree, ev: RayTreeEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+  removeEventListener<K extends keyof RayTreeEventMap>(type: K, listener: (this: RayTree, ev: RayTreeEventMap[K]) => unknown, options?: boolean | EventListenerOptions): void;
+  removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+}
+export interface RayTreeEventMap extends HTMLElementEventMap {
+  /** The user changed the selection; detail: { key, node, keys }. */
+  "ray-select": CustomEvent<{ key: string | number; node: TreeNode; keys: Array<string | number> }>;
+  /** Enter or a double click on a row; detail: { key, node }. Cancelable: the default opens or closes a parent. */
+  "ray-activate": CustomEvent<{ key: string | number; node: TreeNode }>;
+  /** The user opened or closed a node; detail: { key, node, open }. */
+  "ray-toggle": CustomEvent<{ key: string | number; node: TreeNode; open: boolean }>;
+  /** A node with children: null was opened: answer with setChildren(key, children), now or later (the row shows it is busy until then). */
+  "ray-load": CustomEvent<{ key: string | number; node: TreeNode }>;
+  /** A right click, Shift+F10 or the menu key on a row; detail: { key, node, x, y }, the point for menu.openAt({ x, y }). */
+  "ray-row-menu": CustomEvent<{ key: string | number; node: TreeNode; x: number; y: number }>;
+  /** A row's button was pressed; detail: { key, node, action } (the action's id). */
+  "ray-row-action": CustomEvent<{ key: string | number; node: TreeNode; action: string }>;
+}
+
 // --- Alert (alert)
 /** <ray-alert> Announced as an alert. The icon follows the color (info, circle-check, alert-triangle, circle-x) unless icon or slot=icon. */
 export declare class RayAlert extends RayElement {
@@ -3327,6 +3386,7 @@ declare global {
     "ray-table": RayTable;
     "ray-timeline": RayTimeline;
     "ray-timeline-item": RayTimelineItem;
+    "ray-tree": RayTree;
     "ray-alert": RayAlert;
     "ray-empty-state": RayEmptyState;
     "ray-notification": RayNotification;

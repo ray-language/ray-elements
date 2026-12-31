@@ -1,0 +1,143 @@
+[component]
+name = "Tree"
+category = "Data display"
+summary = "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu."
+files = ["tree.js"]
+requires = []
+tags = ["ray-tree"]
+
+[component.types.TreeNode]
+ts = "{ key: string | number; label?: string; description?: string; icon?: string | Node; children?: TreeNode[] | null; hasChildren?: boolean; disabled?: boolean; [field: string]: unknown }"
+description = "A node of ray-tree. children: an array, or null to ask for them with ray-load on opening (hasChildren: true does the same when children is left out). icon: a registered icon name, text or a Node. Other fields are the app's."
+
+[component.types.TreeAction]
+ts = "{ id: string; label: string; icon?: string }"
+description = "A button of a row, shown on hover and on the cursor row (ray-row-action)."
+
+[ray-tree]
+class = "RayTree"
+extends = "RayElement"
+
+[ray-tree.properties.items]
+attribute = false
+type = "array"
+ts = "TreeNode[]"
+description = "The top-level nodes. Assign a new array when the data changes (what is open, selected and the cursor are kept by key), or change nodes in place and call refresh()."
+
+[ray-tree.properties.expanded]
+attribute = false
+type = "array"
+ts = "Array<string | number>"
+description = "The keys of the open nodes; it follows the user."
+
+[ray-tree.properties.selected]
+attribute = false
+type = "object"
+ts = "string | number | Array<string | number> | null"
+description = "The selected key (selection=single) or keys (multiple); it follows the user."
+
+[ray-tree.properties.active]
+attribute = false
+type = "object"
+ts = "string | number | undefined"
+description = "The key of the cursor row (the tree's aria-activedescendant); it follows the user."
+
+[ray-tree.properties.selection]
+type = "string"
+values = ["single", "multiple", "none"]
+default = "single"
+reflect = true
+description = "single: the cursor selects as it moves; multiple: Space and ⌘/Ctrl+click toggle, Shift extends; none: no selection, only the cursor and ray-activate."
+
+[ray-tree.properties.label]
+type = "string"
+description = "Accessible name."
+
+[ray-tree.properties.render]
+attribute = false
+type = "object"
+ts = "((node: TreeNode, row: { key: string | number; level: number; open: boolean }) => string | Node | null | undefined) | null"
+description = "The content of a row instead of label and description: text or a Node (return null for the default). Called for the rows in view, again when they come back into view."
+
+[ray-tree.properties.actions]
+attribute = false
+type = "object"
+ts = "((node: TreeNode) => TreeAction[]) | null"
+description = "The buttons of a row (new file, delete…), shown on hover and on the cursor row."
+
+[ray-tree.events.ray-select]
+description = "The user changed the selection; detail: { key, node, keys }."
+detail = "{ key: string | number; node: TreeNode; keys: Array<string | number> }"
+
+[ray-tree.events.ray-activate]
+description = "Enter or a double click on a row; detail: { key, node }. Cancelable: the default opens or closes a parent."
+detail = "{ key: string | number; node: TreeNode }"
+
+[ray-tree.events.ray-toggle]
+description = "The user opened or closed a node; detail: { key, node, open }."
+detail = "{ key: string | number; node: TreeNode; open: boolean }"
+
+[ray-tree.events.ray-load]
+description = "A node with children: null was opened: answer with setChildren(key, children), now or later (the row shows it is busy until then)."
+detail = "{ key: string | number; node: TreeNode }"
+
+[ray-tree.events.ray-row-menu]
+description = "A right click, Shift+F10 or the menu key on a row; detail: { key, node, x, y }, the point for menu.openAt({ x, y })."
+detail = "{ key: string | number; node: TreeNode; x: number; y: number }"
+
+[ray-tree.events.ray-row-action]
+description = "A row's button was pressed; detail: { key, node, action } (the action's id)."
+detail = "{ key: string | number; node: TreeNode; action: string }"
+
+[ray-tree.members.expand]
+ts = "expand(key: string | number): void"
+description = "Opens a node (ray-load when its children are null)."
+
+[ray-tree.members.collapse]
+ts = "collapse(key: string | number): void"
+description = "Closes a node."
+
+[ray-tree.members.toggle]
+ts = "toggle(key: string | number): void"
+description = "Opens or closes a node."
+
+[ray-tree.members.reveal]
+ts = "reveal(key: string | number): void"
+description = "Opens the parents of a node, puts the cursor on it and scrolls it into view."
+
+[ray-tree.members.setChildren]
+ts = "setChildren(key: string | number, children: TreeNode[] | null): void"
+description = "The children of a node: the answer to ray-load, or new ones; null forgets them, so the next opening asks again."
+
+[ray-tree.members.refresh]
+ts = "refresh(): void"
+description = "Renders the rows again, after changing nodes in place."
+
+[ray-tree.members.node]
+ts = "node(key: string | number): TreeNode | undefined"
+description = "The node of a key, if the tree has seen it."
+
+[ray-tree.members.visibleKeys]
+ts = "readonly visibleKeys: Array<string | number>"
+description = "The keys of the visible rows (under open parents), in order."
+
+[ray-tree.parts.tree]
+description = "The scroller (role tree): give the ray-tree a height for a long tree, so only the rows in view are rendered."
+
+[ray-tree.parts.row]
+description = "Every row (treeitem); its height is --ray-tree-row-height (1.75rem), the indent per level --ray-tree-indent (1rem), a selected row --ray-tree-selected-background."
+
+[ray-tree.parts.twisty]
+description = "The open/closed arrow."
+
+[ray-tree.parts.icon]
+description = "The node's icon."
+
+[ray-tree.parts.label]
+description = "The label."
+
+[ray-tree.parts.description]
+description = "The description."
+
+[ray-tree.parts.action]
+description = "A row's button."

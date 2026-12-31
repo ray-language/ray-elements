@@ -17,6 +17,16 @@ change the API.
   says why ({ reason: "select", "cancel" or "code" }); `header` and
   `footer` slots. `limit="0"` lists everything, and when `limit` cuts,
   the end of the list says so ("50 of 312").
+- `ray-tree`: hierarchical data (files, symbols, results by file) as the
+  WAI-ARIA tree view, from `items`. The rows are plain elements in one
+  shadow root, and with a height of its own the tree renders only the
+  rows in view (5000 rows in a few ms). Children can be asked for on
+  opening (`children: null`, `ray-load`, `setChildren`); what is open,
+  selected and the cursor are kept by key across new `items`. One tab
+  stop with `aria-activedescendant`; arrows, Home/End, Page Up/Down,
+  typeahead, `*`, Enter, Space; single or multiple selection; `render()`
+  for a row's content, `actions()` for its buttons, `ray-row-menu` for
+  `menu.openAt()`, and `reveal(key)`.
 
 ### Fixed
 

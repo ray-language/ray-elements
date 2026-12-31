@@ -1,0 +1,37 @@
+<pre class="code" data-source="html"><code><span class="tk-punctuation">&lt;</span><span class="tk-tag">ray-tree</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tree&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Files&quot;</span> <span class="tk-attr">style</span>=<span class="tk-string">&quot;height: 16rem; max-width: 22rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); padding: var(--ray-space-1)&quot;</span><span class="tk-punctuation">&gt;</span><span class="tk-punctuation">&lt;/</span><span class="tk-tag">ray-tree</span><span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">type</span>=<span class="tk-string">&quot;module&quot;</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-keyword">const</span> tree = document.getElementById(<span class="tk-string">&quot;demo-tree&quot;</span>);
+  tree.items = [
+    { key: <span class="tk-string">&quot;src&quot;</span>, label: <span class="tk-string">&quot;src&quot;</span>, icon: <span class="tk-string">&quot;folder&quot;</span>, children: [
+      { key: <span class="tk-string">&quot;src/main.ray&quot;</span>, label: <span class="tk-string">&quot;main.ray&quot;</span>, icon: <span class="tk-string">&quot;file&quot;</span>, description: <span class="tk-string">&quot;entry&quot;</span> },
+      { key: <span class="tk-string">&quot;src/ui&quot;</span>, label: <span class="tk-string">&quot;ui&quot;</span>, icon: <span class="tk-string">&quot;folder&quot;</span>, children: [
+        { key: <span class="tk-string">&quot;src/ui/app.ray&quot;</span>, label: <span class="tk-string">&quot;app.ray&quot;</span>, icon: <span class="tk-string">&quot;file&quot;</span> },
+        { key: <span class="tk-string">&quot;src/ui/theme.ray&quot;</span>, label: <span class="tk-string">&quot;theme.ray&quot;</span>, icon: <span class="tk-string">&quot;file&quot;</span> },
+      ] },
+    ] },
+    { key: <span class="tk-string">&quot;deps&quot;</span>, label: <span class="tk-string">&quot;deps (loaded on opening)&quot;</span>, icon: <span class="tk-string">&quot;folder&quot;</span>, children: <span class="tk-keyword">null</span> },
+    { key: <span class="tk-string">&quot;ray.toml&quot;</span>, label: <span class="tk-string">&quot;ray.toml&quot;</span>, icon: <span class="tk-string">&quot;file&quot;</span> },
+  ];
+  tree.expanded = [<span class="tk-string">&quot;src&quot;</span>];
+  tree.actions = (node) =&gt; (node.children !== <span class="tk-keyword">undefined</span> ? [{ id: <span class="tk-string">&quot;new&quot;</span>, label: <span class="tk-string">&quot;New file&quot;</span>, icon: <span class="tk-string">&quot;plus&quot;</span> }] : []);
+  tree.addEventListener(<span class="tk-string">&quot;ray-load&quot;</span>, (e) =&gt; {
+    setTimeout(() =&gt; tree.setChildren(e.detail.key, Array.<span class="tk-keyword">from</span>({ length: <span class="tk-number">200</span> }, (_, i) =&gt; ({ key: <span class="tk-string">`deps/${i}`</span>, label: <span class="tk-string">`package-${i}`</span>, icon: <span class="tk-string">&quot;file&quot;</span> }))), <span class="tk-number">400</span>);
+  });
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">script</span><span class="tk-punctuation">&gt;</span></code></pre>
+<pre class="code" data-source="react" hidden><code><span class="tk-keyword">import</span> <span class="tk-keyword">type</span> { CSSProperties } <span class="tk-keyword">from</span> <span class="tk-string">&quot;react&quot;</span>;
+<span class="tk-keyword">import</span> { RayTree } <span class="tk-keyword">from</span> <span class="tk-string">&quot;@raylang/react&quot;</span>;
+
+<span class="tk-comment">// The live example's &lt;script&gt;/&lt;style&gt; is left out: pass data as props</span>
+<span class="tk-comment">// and listen with the on* handlers (onRaySelect, onRayActivate, onRayToggle…).</span>
+<span class="tk-keyword">export</span> <span class="tk-keyword">function</span> TreeExample() {
+  <span class="tk-keyword">return</span> (
+    &lt;&gt;
+      &lt;RayTree id=<span class="tk-string">&quot;demo-tree&quot;</span> label=<span class="tk-string">&quot;Files&quot;</span> style={{ height: <span class="tk-string">&quot;16rem&quot;</span>, maxWidth: <span class="tk-string">&quot;22rem&quot;</span>, border: <span class="tk-string">&quot;1px solid var(--ray-border)&quot;</span>, borderRadius: <span class="tk-string">&quot;var(--ray-radius-md)&quot;</span>, padding: <span class="tk-string">&quot;var(--ray-space-1)&quot;</span> } <span class="tk-keyword">as</span> CSSProperties} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<pre class="code" data-source="vue" hidden><code><span class="tk-comment">&lt;!-- app.use(RayElements) (from &quot;@raylang/vue&quot;) registers the components. --&gt;</span>
+<span class="tk-comment">&lt;!-- The live example's &lt;script&gt;/&lt;style&gt; is left out: bind data with :prop and listen with @event. --&gt;</span>
+<span class="tk-punctuation">&lt;</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span>
+  <span class="tk-punctuation">&lt;</span><span class="tk-tag">RayTree</span> <span class="tk-attr">id</span>=<span class="tk-string">&quot;demo-tree&quot;</span> <span class="tk-attr">label</span>=<span class="tk-string">&quot;Files&quot;</span> <span class="tk-attr">style</span>=<span class="tk-string">&quot;height: 16rem; max-width: 22rem; border: 1px solid var(--ray-border); border-radius: var(--ray-radius-md); padding: var(--ray-space-1)&quot;</span> /<span class="tk-punctuation">&gt;</span>
+<span class="tk-punctuation">&lt;/</span><span class="tk-tag">template</span><span class="tk-punctuation">&gt;</span></code></pre>

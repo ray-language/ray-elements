@@ -680,6 +680,17 @@ export default [
     "icon": "layers"
   },
   {
+    "label": "Tree",
+    "group": "Components · Data display",
+    "description": "Hierarchical data (files, symbols, results by file) as the WAI-ARIA tree view, from data: rows in one shadow root, only those in view rendered when the tree has a height; children asked for on opening (ray-load); what is open, selected and the cursor kept by key across new items. One tab stop; arrows, Home/End, Page Up/Down, typeahead, *, Enter, Space, Shift+F10 for the row's menu.",
+    "href": "components/tree.html",
+    "keywords": [
+      "tree",
+      "ray-tree"
+    ],
+    "icon": "layers"
+  },
+  {
     "label": "Alert",
     "group": "Components · Feedback",
     "description": "An inline message: title, text, an icon of the registry, the color variants and an optional close button.",

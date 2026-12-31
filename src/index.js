@@ -58,6 +58,7 @@ import "./components/qr/qr.js";
 import "./components/stat/stat.js";
 import "./components/table/table.js";
 import "./components/timeline/timeline.js";
+import "./components/tree/tree.js";
 import "./components/alert/alert.js";
 import "./components/empty-state/empty-state.js";
 import "./components/notification/notification.js";

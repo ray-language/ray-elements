@@ -276,6 +276,10 @@
       "types": "./ray-elements.d.ts",
       "default": "./components/timeline/timeline.js"
     },
+    "./tree": {
+      "types": "./ray-elements.d.ts",
+      "default": "./components/tree/tree.js"
+    },
     "./alert": {
       "types": "./ray-elements.d.ts",
       "default": "./components/alert/alert.js"
